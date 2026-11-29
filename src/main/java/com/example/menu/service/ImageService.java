@@ -12,7 +12,7 @@ import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
 import javax.imageio.ImageWriter;
 import javax.imageio.stream.MemoryCacheImageInputStream;//MemoryCacheImageInputStream类是Java中用于从内存缓存中读取图像数据的输入流，它可以将字节数组或其他输入源包装为图像输入流，以便进行图像处理和读取。
-import javax.imageio.stream.MemoryCacheImageOutputStream;
+import javax.imageio.stream.MemoryCacheImageOutputStream;//MemoryCacheImageOutputStream类是Java中用于将图像数据写入内存缓存的输出流，它可以将图像数据写入字节数组或其他输出目标，以便进行图像处理和保存。
 import java.awt.AlphaComposite;//AlphaComposite类用于在图形上下文中设置透明度和混合模式，以便在绘制图像时实现透明效果。
 import java.awt.Graphics2D;//Graphics2D类是Java 2D API中的一个类，用于在图形上下文中进行高级绘图操作，如绘制形状、文本和图像。
 import java.awt.image.BufferedImage;//BufferedImage类是Java中用于表示图像的类，它提供了对图像像素数据的访问和操作。
