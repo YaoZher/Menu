@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.imageio.IIOImage;
+import javax.imageio.IIOImage;//IIOImage类是Java中用于表示图像的类，它封装了图像数据、缩略图和元数据等信息，常用于图像的读取和写入操作。
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
 import javax.imageio.ImageWriter;
