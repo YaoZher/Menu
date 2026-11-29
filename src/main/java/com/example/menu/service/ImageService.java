@@ -9,7 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.IIOImage;//IIOImage类是Java中用于表示图像的类，它封装了图像数据、缩略图和元数据等信息，常用于图像的读取和写入操作。
 import javax.imageio.ImageIO;//ImageIO类是Java中用于处理图像的类，提供了读取、写入和操作图像的功能，支持多种图像格式，如PNG、JPEG等。
-import javax.imageio.ImageReader;
+import javax.imageio.ImageReader;//ImageReader类是Java中用于读取图像的类，它提供了从输入源中读取图像数据的方法，并支持多种图像格式的读取。
 import javax.imageio.ImageWriter;
 import javax.imageio.stream.MemoryCacheImageInputStream;//MemoryCacheImageInputStream类是Java中用于从内存缓存中读取图像数据的输入流，它可以将字节数组或其他输入源包装为图像输入流，以便进行图像处理和读取。
 import javax.imageio.stream.MemoryCacheImageOutputStream;//MemoryCacheImageOutputStream类是Java中用于将图像数据写入内存缓存的输出流，它可以将图像数据写入字节数组或其他输出目标，以便进行图像处理和保存。
