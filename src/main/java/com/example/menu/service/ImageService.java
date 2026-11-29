@@ -13,9 +13,9 @@ import javax.imageio.ImageReader;
 import javax.imageio.ImageWriter;
 import javax.imageio.stream.MemoryCacheImageInputStream;
 import javax.imageio.stream.MemoryCacheImageOutputStream;
-import java.awt.AlphaComposite;
-import java.awt.Graphics2D;
-import java.awt.image.BufferedImage;
+import java.awt.AlphaComposite;//AlphaComposite类用于在图形上下文中设置透明度和混合模式，以便在绘制图像时实现透明效果。
+import java.awt.Graphics2D;//Graphics2D类是Java 2D API中的一个类，用于在图形上下文中进行高级绘图操作，如绘制形状、文本和图像。
+import java.awt.image.BufferedImage;//BufferedImage类是Java中用于表示图像的类，它提供了对图像像素数据的访问和操作。
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
