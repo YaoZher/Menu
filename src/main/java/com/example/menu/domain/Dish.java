@@ -58,7 +58,7 @@ public class Dish {
     public String getVideoUrl() { return videoUrl; }
     public String getNotes() { return notes; }
     public List<NoteLine> getNoteLines() { return noteLines == null ? NoteLines.parse(notes) : noteLines; }
-    public List<TagRef> getTags() { return tags == null ? List.of() : tags; }
+    public List<TagRef> getTags() { return tags == null ? List.of() : tags; }//getTags() 方法返回菜品的标签列表，如果 tags 字段为 null，则返回一个空的不可变列表。这样可以避免在访问标签时出现 NullPointerException。
     public long getVersion() { return version; }
     public Instant getUpdatedAt() { return updatedAt; }
 }
