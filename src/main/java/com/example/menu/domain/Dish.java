@@ -1,6 +1,8 @@
 package com.example.menu.domain;
 
-import jakarta.persistence.*;
+import jakarta.persistence.*;//jakarta.persistence 包是 Jakarta EE（以前称为 Java EE）中的一个包，
+                             // 提供了用于对象关系映射（ORM）的注解和接口，
+                             // 用于将 Java 对象映射到关系数据库中的表和列。
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
