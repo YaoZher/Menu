@@ -51,7 +51,7 @@ public class Dish {
         updatedAt = now;
     }
 
-    public DishSnapshot snapshot() { return new DishSnapshot(name, imageId, videoUrl, notes, getNoteLines(), getTags()); }
+    public DishSnapshot snapshot() { return new DishSnapshot(name, imageId, videoUrl, notes, getNoteLines(), getTags()); }//Dishsnapshot是一个不可变的对象，包含了Dish的所有属性的快照。它用于在不直接暴露Dish对象的情况下传递数据。
     public Long getId() { return id; }
     public String getName() { return name; }
     public UUID getImageId() { return imageId; }
