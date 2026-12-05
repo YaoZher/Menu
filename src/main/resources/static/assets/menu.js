@@ -1,5 +1,5 @@
 import { $, element, icon, api, writeApi, safeVideoUrl, safeImageUrl, toast, showError, loading, emptyState, setDialogBusy, setButtonPending, authExpired } from './common.js';
-import { getNoteLines, insertNoteMarker } from './notes.js';
+import { getNoteLines, insertNoteMarker, renderNoteContent } from './notes.js';
 import { ImageValidationError, prepareUploadImage, validateImageDimensions, extractVideoUrl } from './submission-input.js';
 import { createTagPicker, loadTagCatalog, matchesTagFilters, renderTagChips } from './tags.js';
 import { createDishImage } from './dish-image.js';
@@ -195,8 +195,8 @@ function renderDishDetail(dish) {
   const heading = element('div', 'dish-detail-heading');
   heading.append(element('h1', '', dish.name));
   body.append(heading, renderTagChips(dish.tags));
-  const notes = plainNotes(dish);
-  if (notes) body.append(element('p', 'dish-notes', notes));
+  const notes = renderNoteContent(dish, { headingTag: 'h2' });
+  if (notes) body.append(notes);
   const video = safeVideoUrl(dish.videoUrl);
   if (video) {
     const link = element('a', 'video-link');

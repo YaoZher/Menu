@@ -12,7 +12,7 @@ export function getNoteLines(data) {
   });
 }
 
-export function renderNoteContent(data) {
+export function renderNoteContent(data, { headingTag = 'h5' } = {}) {
   const lines = getNoteLines(data);
   if (!lines.length) return null;
   const content = element('div', 'prep-notes');
@@ -20,7 +20,7 @@ export function renderNoteContent(data) {
     const selected = lines.filter(line => line.type === type);
     if (!selected.length) continue;
     const section = element('section', `prep-section prep-${type.toLowerCase()}`);
-    section.append(element('h5', '', label));
+    section.append(element(headingTag, 'prep-heading', label));
     const list = element(listTag, 'prep-list');
     selected.forEach(line => list.append(element('li', '', line.text)));
     section.append(list);

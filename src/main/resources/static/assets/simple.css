@@ -110,7 +110,7 @@ body { font-size: 14px; line-height: 1.6; }
 .note-tool:hover { border-color: var(--green); }
 .prep-notes { min-width: 0; font-size: 13px; line-height: 1.75; color: #667061; overflow-wrap: anywhere; }
 .prep-section + .prep-section { margin-top: 16px; }
-.prep-section > h5 { margin: 0 0 6px; font: inherit; font-weight: 600; color: var(--ink); }
+.prep-section > .prep-heading { margin: 0 0 6px; font: inherit; font-weight: 600; color: var(--ink); }
 .prep-list { margin: 0; padding-left: 21px; }
 ul.prep-list { list-style: disc; }
 ol.prep-list { list-style: decimal; }

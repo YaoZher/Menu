@@ -66,7 +66,7 @@
 .dish-detail-body { min-width: 0; padding-top: 14px; }
 .dish-detail-heading h1 { margin: 0; font-size: 30px; line-height: 1.4; letter-spacing: 0; overflow-wrap: anywhere; }
 .dish-detail-body .dish-tags { margin-top: 16px; }
-.dish-detail-body .dish-notes { max-height: none; overflow: visible; margin-top: 24px; font-size: 15px; line-height: 1.9; }
+.dish-detail-body > .prep-notes { margin-top: 24px; font-size: 15px; line-height: 1.9; }
 .dish-detail-body .video-link { min-height: 44px; margin-top: 20px; font-size: 14px; }
 .dish-detail-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid #526d4e24; }
 .dish-detail-actions .text-button { min-height: 44px; font-size: 14px; }
