@@ -1,6 +1,6 @@
 package com.example.menu.domain;
 
-import jakarta.persistence.LockModeType; //LockModeType
+import jakarta.persistence.LockModeType; //LockModeType这是一个枚举类，用于指定数据库访问时使用什么锁，主要解决并发访问产生的数据一致性问题。
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
