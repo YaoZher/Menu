@@ -9,7 +9,7 @@ import jakarta.persistence.LockModeType;
 //PESSIMISTIC_READ	                悲观读锁
 //PESSIMISTIC_WRITE	                悲观写锁
 //PESSIMISTIC_FORCE_INCREMENT	    悲观写锁并强制增加版本号
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaRepository;//Spring Data JPA 中非常核心的接口。继承它之后，不需要自己编写基础的 SQL，就能直接进行数据库操作。
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
