@@ -27,7 +27,9 @@ public class MenuOrder {
         return Arrays.stream(orderedIds.split(",")).map(Long::valueOf).toList();
     }
     public void replace(List<Long> ids) {
-        orderedIds = ids.stream().map(String::valueOf).collect(Collectors.joining(","));
+        orderedIds = ids.stream()
+                        .map(String::valueOf)
+                        .collect(Collectors.joining(","));
         revision++;
     }
 }
