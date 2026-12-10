@@ -7,7 +7,9 @@ public final class NoteLines {
     private NoteLines() { }
 
     public static List<NoteLine> parse(String notes) {
-        if (notes == null || notes.isBlank()) return List.of();
+        if (notes == null || notes.isBlank()) return List.of(); //import org.springframework.util.StringUtils;
+                                                                //
+                                                                //if (!StringUtils.hasText(notes)) return List.of();
         List<NoteLine> result = new ArrayList<>();
         for (String rawLine : notes.split("\\R", -1)) {
             String text = rawLine.strip();
