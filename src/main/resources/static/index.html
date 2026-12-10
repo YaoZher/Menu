@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/assets/expressive.css">
   <link rel="stylesheet" href="/assets/menu-sort.css">
   <link rel="stylesheet" href="/assets/dish-editor.css">
+  <link rel="stylesheet" href="/assets/menu-catalog.css">
   <script type="module" src="/assets/app.js"></script>
 </head>
 <body class="menu-page">
@@ -27,9 +28,10 @@
       <a href="/" data-view="menu" aria-current="page">菜单</a>
       <a href="/shopping" data-view="shopping">待采购</a>
       <a href="/chef" data-view="review" hidden>审核</a>
+      <a href="/chef/login" class="mobile-chef-login" data-chef-login hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chef"/></svg>厨师登录</a>
     </nav>
     <div class="header-actions">
-      <a class="icon-button chef-link" id="chef-login" href="/chef/login" aria-label="厨师登录" title="厨师登录" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chef"/></svg></a>
+      <a class="icon-button chef-link" id="chef-login" href="/chef/login" aria-label="厨师登录" title="厨师登录" data-chef-login hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chef"/></svg></a>
       <button type="button" class="text-button" id="logout" hidden>退出</button>
       <button type="button" class="add-button" id="add-dish" aria-label="添加菜品" title="添加菜品" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     </div>
@@ -40,24 +42,30 @@
       <button type="button" class="text-button" id="cancel-menu-sort" hidden>撤销</button>
       <button type="button" class="button secondary" id="toggle-menu-sort" aria-pressed="false">开启排序</button>
     </div>
-    <div class="menu-toolbar">
-      <label class="search-field"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><input type="search" id="menu-search" placeholder="搜索菜品" aria-label="搜索菜名或备注" maxlength="100"></label>
-      <div class="filter-tabs" role="group" aria-label="筛选菜单">
-        <button class="filter-button active" data-filter="all" aria-pressed="true">全部 <span id="menu-count">—</span></button>
-        <button class="filter-button" data-filter="主食" aria-pressed="false">主食</button>
-        <button class="filter-button" data-filter="前菜" aria-pressed="false">前菜</button>
-        <button class="filter-button" data-filter="主菜" aria-pressed="false">主菜</button>
-        <button class="filter-button" data-filter="配菜" aria-pressed="false">配菜</button>
-        <button class="filter-button" data-filter="汤" aria-pressed="false">汤</button>
-        <button class="filter-button" data-filter="水果" aria-pressed="false">水果</button>
+    <div class="menu-catalog">
+      <div class="menu-toolbar">
+        <label class="search-field"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><input type="search" id="menu-search" placeholder="搜索菜品" aria-label="搜索菜名或备注" maxlength="100"></label>
+        <div class="menu-filter-rail">
+          <div class="filter-tabs" role="group" aria-label="筛选菜单">
+            <button class="filter-button active" data-filter="all" aria-pressed="true">全部 <span id="menu-count">—</span></button>
+            <button class="filter-button" data-filter="主食" aria-pressed="false">主食</button>
+            <button class="filter-button" data-filter="前菜" aria-pressed="false">前菜</button>
+            <button class="filter-button" data-filter="主菜" aria-pressed="false">主菜</button>
+            <button class="filter-button" data-filter="配菜" aria-pressed="false">配菜</button>
+            <button class="filter-button" data-filter="汤" aria-pressed="false">汤</button>
+            <button class="filter-button" data-filter="水果" aria-pressed="false">水果</button>
+          </div>
+          <details class="menu-tag-filter" id="menu-tag-filter">
+            <summary id="menu-tag-filter-summary"><span>标签</span><span id="tag-filter-count" class="tag-filter-count">全部</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></summary>
+            <div class="menu-tag-panel">
+              <div class="tag-filter-heading"><button type="button" class="text-button tag-filter-clear" id="clear-tag-filter" disabled>清除</button><button type="button" class="text-button" id="finish-tag-filter">完成</button></div>
+              <div class="tag-picker" id="menu-tag-picker"></div>
+            </div>
+          </details>
+        </div>
       </div>
+      <div id="menu-content" aria-live="polite" aria-busy="true"><div class="loading-state"><span class="spinner"></span><span class="visually-hidden">加载中</span></div></div>
     </div>
-    <details class="menu-tag-filter" id="menu-tag-filter">
-      <summary id="menu-tag-filter-summary"><span>标签</span><span id="tag-filter-count" class="tag-filter-count">全部</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></summary>
-      <div class="tag-filter-heading"><button type="button" class="text-button tag-filter-clear" id="clear-tag-filter" disabled>清除</button></div>
-      <div class="tag-picker" id="menu-tag-picker"></div>
-    </details>
-    <div id="menu-content" aria-live="polite" aria-busy="true"><div class="loading-state"><span class="spinner"></span><span class="visually-hidden">加载中</span></div></div>
   </main>
   <main class="wrap app-view dish-detail-view dish-detail-main" id="dish-detail-view" aria-label="菜品详情" tabindex="-1" hidden>
     <div class="detail-toolbar"><button type="button" class="text-button" id="detail-back">← 菜单</button></div>

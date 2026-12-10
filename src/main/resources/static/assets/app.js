@@ -15,7 +15,9 @@ const views = {
 const scrollPositions = new Map();
 const navigationMotion = createNavigationMotion($('#chef-nav'));
 const backgroundMotion = createBackgroundMotion();
-backgroundMotion.play({ kind: 'initial', view: viewFromPath(), key: viewFromPath() === 'review' ? 'PENDING' : 'all' });
+const firstView = viewFromPath();
+document.body.dataset.view = firstView;
+backgroundMotion.play({ kind: 'initial', view: firstView, key: firstView === 'review' ? 'PENDING' : 'all' });
 const interfaceMotion = createInterfaceMotion();
 const filterMotions = {
   menu: createFilterMotion($('.menu-toolbar .filter-tabs')),
@@ -108,7 +110,7 @@ async function initializeApp() {
   $('#session-status').hidden = true;
   $('#chef-nav').hidden = false;
   $('#chef-nav [data-view="review"]').hidden = !authenticated;
-  $('#chef-login').hidden = authenticated;
+  document.querySelectorAll('[data-chef-login]').forEach(link => { link.hidden = authenticated; });
   $('#logout').hidden = !authenticated;
   $('#logout').title = session.username ? `退出 ${session.username}` : '退出';
   document.body.classList.toggle('chef-session', authenticated);
@@ -157,8 +159,15 @@ document.addEventListener('menu:filter-changed', event => {
   interfaceMotion.filter(scope === 'review' ? $('#reviews-content') : $('#menu-content'), { direction });
 });
 $('#detail-back').addEventListener('click', () => showView('menu'));
-$('#menu-tag-filter-summary').addEventListener('click', event => {
-  if (!event.defaultPrevented) signalBackground($('#menu-tag-filter').open ? 'tags-close' : 'tags-open');
+const tagFilter = $('#menu-tag-filter');
+const tagSummary = $('#menu-tag-filter-summary');
+$('#finish-tag-filter').addEventListener('click', () => {
+  tagFilter.open = false;
+  tagSummary.focus();
+  signalBackground('tags-close');
+});
+tagSummary.addEventListener('click', event => {
+  if (!event.defaultPrevented) signalBackground(tagFilter.open ? 'tags-close' : 'tags-open');
 });
 // Keep the shared order visible to a chef who already has the shopping page open.
 setInterval(() => {
