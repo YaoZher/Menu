@@ -22,20 +22,23 @@
 </head>
 <body class="menu-page">
   <a class="skip-link" id="skip-content" href="#menu">跳到内容</a>
-  <header class="site-header wrap">
-    <a class="brand" href="/" data-view="menu" aria-label="菜单首页"><img src="/assets/mark.svg" width="32" height="32" alt=""><span>菜单</span></a>
-    <nav class="chef-nav" id="chef-nav" aria-label="页面导航" hidden>
-      <a href="/" data-view="menu" aria-current="page">菜单</a>
-      <a href="/shopping" data-view="shopping">待采购</a>
-      <a href="/chef" data-view="review" hidden>审核</a>
-      <a href="/chef/login" class="mobile-chef-login" data-chef-login hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chef"/></svg>厨师登录</a>
-    </nav>
-    <div class="header-actions">
-      <a class="icon-button chef-link" id="chef-login" href="/chef/login" aria-label="厨师登录" title="厨师登录" data-chef-login hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chef"/></svg></a>
-      <button type="button" class="text-button" id="logout" hidden>退出</button>
-      <button type="button" class="add-button" id="add-dish" aria-label="添加菜品" title="添加菜品" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-    </div>
-  </header>
+  <div class="menu-top">
+    <div class="menu-hero" aria-hidden="true"></div>
+    <header class="site-header wrap">
+      <a class="brand" href="/" data-view="menu" aria-label="菜单首页"><img src="/assets/mark.svg" width="32" height="32" alt=""><span>菜单</span></a>
+      <nav class="chef-nav" id="chef-nav" aria-label="页面导航" hidden>
+        <a href="/" data-view="menu" aria-current="page">菜单</a>
+        <a href="/shopping" data-view="shopping">待采购</a>
+        <a href="/chef" data-view="review" hidden>审核</a>
+        <a href="/chef/login" class="mobile-chef-login" data-chef-login hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chef"/></svg>厨师登录</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button chef-link" id="chef-login" href="/chef/login" aria-label="厨师登录" title="厨师登录" data-chef-login hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#chef"/></svg></a>
+        <button type="button" class="text-button" id="logout" hidden>退出</button>
+        <button type="button" class="add-button" id="add-dish" aria-label="添加菜品" title="添加菜品" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </header>
+  </div>
   <div class="session-status wrap" id="session-status" role="alert" hidden><p id="session-error"></p><button class="button secondary" type="button" id="retry-session">重试</button></div>
   <main class="menu-section wrap app-view" id="menu" aria-label="菜单" tabindex="-1">
     <div class="menu-sort-actions" id="menu-sort-actions" hidden>
