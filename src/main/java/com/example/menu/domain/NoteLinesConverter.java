@@ -1,7 +1,7 @@
 package com.example.menu.domain;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.core.JsonProcessingException;  // ： Jackson 是一个流行的 Java 库，用于处理 JSON 数据。它提供了用于将 Java 对象序列化为 JSON 字符串以及将 JSON 字符串反序列化为 Java 对象的功能。
+import com.fasterxml.jackson.core.type.TypeReference;       // TypeReference： Jackson 提供的一个类，用于在反序列化 JSON 数据时指定目标类型。它允许你在运行时捕获泛型类型信息，从而正确地将 JSON 数据转换为复杂的 Java 类型（如 List<NoteLine>）。
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
