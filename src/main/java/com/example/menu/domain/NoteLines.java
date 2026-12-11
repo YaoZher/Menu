@@ -6,7 +6,7 @@ import java.util.List;
 public final class NoteLines {
     private NoteLines() { }
 
-    public static List<NoteLine> parse(String notes) {
+    public static List<NoteLine> parse(String notes) {          //将整段备注拆分出“配料”和“步骤”
         if (notes == null || notes.isBlank()) return List.of(); //import org.springframework.util.StringUtils;
                                                                 //
                                                                 //if (!StringUtils.hasText(notes)) return List.of();
