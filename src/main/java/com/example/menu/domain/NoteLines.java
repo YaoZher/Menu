@@ -11,7 +11,7 @@ public final class NoteLines {
                                                                 //
                                                                 //if (!StringUtils.hasText(notes)) return List.of();
         List<NoteLine> result = new ArrayList<>();
-        for (String rawLine : notes.split("\\R", -1)) {  //"//R" 是一个正则表达式模式，表示匹配任何换行符，包括 \n、\r 和 \r\n。它用于将多行文本拆分为单独的行。
+        for (String rawLine : notes.split("\\R", -1)) {  //"\\R" 是一个正则表达式模式，表示匹配任何换行符，包括 \n、\r 和 \r\n。它用于将多行文本拆分为单独的行。
             String text = rawLine.strip();
             NoteLine.Type type = NoteLine.Type.NOTE;
             if (text.startsWith("•") || text.startsWith("·")) {
