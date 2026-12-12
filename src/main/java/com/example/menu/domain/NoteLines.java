@@ -7,7 +7,7 @@ public final class NoteLines {
     private NoteLines() { }
 
     public static List<NoteLine> parse(String notes) {          //将整段备注拆分出“配料”和“步骤”
-        if (notes == null || notes.isBlank()) return List.of(); 
+        if (notes == null || notes.isBlank()) return List.of(); //.isBlank() 方法用于检查字符串是否为空或仅包含空白字符（如空格、制表符、换行符等）。如果 notes 为 null 或者是空白字符串，则返回一个空的不可变列表 List.of()。
                                                                 //import org.springframework.util.StringUtils;
                                                                 //
                                                                 //if (!StringUtils.hasText(notes)) return List.of();
