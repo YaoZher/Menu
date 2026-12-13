@@ -26,7 +26,8 @@ public class ChefMenuController {
             @RequestParam(required = false) String imageAction,
             @RequestParam(required = false) String tagIds,
             @RequestPart(required = false) MultipartFile image,
-            Principal principal //Principal 对象表示当前经过身份验证的用户。它提供了有关用户身份的信息，例如用户名、角色和权限。在 Spring Security 中，Principal 通常用于获取当前登录用户的详细信息，以便在应用程序中进行访问控制和个性化处理。
+            Principal principal //Principal 对象表示当前经过身份验证的用户。
+                                // 它提供了有关用户身份的信息，例如用户名、角色和权限。在 Spring Security 中，Principal 通常用于获取当前登录用户的详细信息，以便在应用程序中进行访问控制和个性化处理。
         ) {
         return menu.saveAsChef(new SubmissionCommand(operation, dishId, expectedVersion, name,
                 videoUrl, notes, imageAction, image, tagIds), principal.getName());
