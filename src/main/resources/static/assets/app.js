@@ -48,7 +48,8 @@ function showView(name, { historyMode = 'push', refresh = true, focus = true, di
   const previousView = activeView;
   const changed = previousView !== name || (name === 'detail' && activeDishId !== selectedDishId);
   const direction = Math.sign(viewOrder.indexOf(name) - viewOrder.indexOf(activeView)) || 1;
-  scrollPositions.set(activeView, window.scrollY);
+  const previousKey = activeView === 'detail' ? `/dish/${activeDishId}` : activeView;
+  scrollPositions.set(previousKey, window.scrollY);
   activeView = name;
   activeDishId = name === 'detail' ? selectedDishId : null;
   if (historyMode === 'replace') history.replaceState({ menuView: name }, '', path);
@@ -67,7 +68,11 @@ function showView(name, { historyMode = 'push', refresh = true, focus = true, di
   document.title = next.title;
   document.body.dataset.view = name;
   if (name === 'detail') void showDishDetail(selectedDishId);
-  if (changed) window.scrollTo({ top: scrollPositions.get(name) || 0, behavior: 'instant' });
+  if (changed) {
+    const key = name === 'detail' ? path : name;
+    const openFromStart = name === 'detail' && historyMode !== 'none';
+    window.scrollTo({ top: openFromStart ? 0 : scrollPositions.get(key) || 0, behavior: 'instant' });
+  }
   if (focus) next.node.focus({ preventScroll: true });
   filterMotions[name]?.sync({ animate: false });
   if (focus && changed) {
