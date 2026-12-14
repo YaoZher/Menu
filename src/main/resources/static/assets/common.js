@@ -164,6 +164,9 @@ export function setDialogBusy(dialog, busy) {
   dialog.querySelectorAll('button, input, textarea, select').forEach(control => { control.disabled = busy; });
 }
 export function authExpired(error) {
-  if (error.status === 401 || error.status === 403) { location.assign('/chef/login?expired=1'); return true; }
-  return false;
+  if (error.status !== 401 && error.status !== 403) return false;
+  if (document.dispatchEvent(new Event('menu:session-expired', { cancelable: true }))) {
+    location.assign('/chef/login?expired=1');
+  }
+  return true;
 }

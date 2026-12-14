@@ -122,7 +122,7 @@ async function initializeApp() {
     initializeShopping({ isChef: authenticated, onEditDish: openDishEditor });
     const initialView = viewFromPath();
     // Show the requested page and its own loading state without waiting for other pages.
-    void initializeMenu({ isChef: authenticated, addToShopping, isInShopping });
+    void initializeMenu({ isChef: authenticated, username: session.username, addToShopping, isInShopping });
     void loadShopping({ interactive: initialView === 'shopping' });
     if (authenticated && initialView === 'review') void loadReviews();
     showView(initialView, { historyMode: 'replace', refresh: false, focus: false });

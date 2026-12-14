@@ -18,6 +18,9 @@ let readingImage = false;
 let imageValidationError = '';
 let initialized = false;
 let chefMode = false;
+const draftKey = 'menu.chef.dishDraft';
+let chefName;
+let staleDraft = false;
 let addToShopping = null;
 let isInShopping = () => false;
 let menuLoaded = false;
@@ -58,6 +61,7 @@ function setTagFilters(selected, animate = true) {
 export function initializeMenu(options) {
   if (initialized) return Promise.resolve();
   chefMode = Boolean(options.isChef);
+  chefName = options.username;
   addToShopping = options.addToShopping;
   isInShopping = options.isInShopping || (() => false);
   tagEditor = createTagPicker($('#dish-tag-picker'), { isChef: chefMode });
@@ -292,6 +296,7 @@ export function refreshMenu({ afterWrite = false } = {}) {
       if (sequence !== menuLoadSequence || sorter?.isActive()) return;
       if (!Array.isArray(result)) throw new Error('菜单暂时无法读取，请重试。');
       dishes = result; menuLoaded = true; renderMenu();
+      if (chefMode && !dishDialog.open) restoreDishDraft();
       if (detailDishId !== null && !$('#dish-detail-view').hidden) renderDishDetail(dishes.find(dish => dish.id === detailDishId));
     } catch (error) {
       if (sequence !== menuLoadSequence) return;
@@ -335,10 +340,56 @@ function setImagePreview(url, caption = '') {
   $('#image-caption').textContent = caption;
 }
 
+// Keep only the interrupted editor in this tab. File inputs must be selected again.
+document.addEventListener('menu:session-expired', event => {
+  if (!chefMode || !dishDialog.open) return;
+  try {
+    sessionStorage.setItem(draftKey, JSON.stringify({
+      owner: chefName, id: editDish?.id, version: editDish?.version,
+      name: $('#dish-name').value, video: $('#dish-video').value, notes: $('#dish-notes').value,
+      tags: tagEditor.getSelection(), imageAction
+    }));
+  } catch {
+    event.preventDefault();
+    showError(dishError, '无法暂存草稿，请在新标签页登录后回来保存。');
+  }
+});
+
+function restoreDishDraft() {
+  let draft;
+  try {
+    const value = sessionStorage.getItem(draftKey);
+    if (!value) return;
+    sessionStorage.removeItem(draftKey);
+    draft = JSON.parse(value);
+  } catch { return; }
+  if (!draft || draft.owner !== chefName || !Array.isArray(draft.tags)) return;
+  const dish = dishes.find(item => item.id === draft.id);
+  openDishEditor(dish);
+  $('#dish-name').value = draft.name;
+  $('#dish-video').value = draft.video;
+  $('#dish-notes').value = draft.notes;
+  $('#dish-notes').dispatchEvent(new Event('input'));
+  tagEditor.setSelection(draft.tags);
+  if (draft.id != null && (!dish || dish.version !== draft.version)) {
+    staleDraft = true;
+    $('#dish-dialog-title').textContent = '原菜品已变更';
+    $('#dish-submit').disabled = true;
+    showError(dishError, '草稿已恢复。请先复制需要的内容，再从菜单重新编辑。');
+    return;
+  }
+  if (draft.imageAction === 'REMOVE') {
+    imageAction = 'REMOVE';
+    setImagePreview(null);
+  }
+  $('#dish-dialog-title').textContent = draft.imageAction === 'REPLACE' ? '草稿已恢复，请重新选择图片' : '草稿已恢复';
+}
+
 export function openDishEditor(dish = null) {
   if (!initialized || dishDialog.dataset.busy) return;
   if (sorter?.isActive()) { toast('请先保存或撤销排序'); return; }
   editDish = dish;
+  staleDraft = false;
   imageSequence += 1; readingImage = false; imageValidationError = '';
   dishForm.reset(); releasePreview(); selectedFile = null; imageAction = 'KEEP';
   setDialogBusy(dishDialog, false);
@@ -444,7 +495,7 @@ dishDialog.addEventListener('close', () => { imageSequence += 1; readingImage = 
 
 dishForm.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!initialized || dishDialog.dataset.busy) return;
+  if (!initialized || dishDialog.dataset.busy || staleDraft) return;
   showError(dishError, '');
   if (readingImage) { showError(dishError, '正在读取图片，请稍等一下再提交。'); return; }
   if (tagEditor?.isBusy()) { showError(dishError, '正在添加标签，请稍后保存。'); return; }
