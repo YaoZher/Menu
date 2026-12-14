@@ -90,6 +90,12 @@
   .menu-backdrop-rings:last-child { width: 900px; height: 900px; bottom: -580px; left: -670px; }
   .dish-detail-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .dish-detail-cover { aspect-ratio: 4 / 3; max-height: none; }
+  .dish-detail-cover:has(> .bowl-icon) { grid-area: 1 / 1; width: 48px; aspect-ratio: 1; border-radius: 12px; }
+  .dish-detail-cover .bowl-icon { width: 32px; height: 32px; opacity: .85; }
+  .dish-detail-cover:has(> .bowl-icon) + .dish-detail-body { grid-area: 1 / 1; }
+  .dish-detail-cover:has(> .bowl-icon) + .dish-detail-body .dish-detail-heading {
+    display: grid; align-items: center; min-height: 48px; padding-left: 60px;
+  }
   .dish-detail-body { padding-top: 0; }
   .dish-detail-heading h1 { font-size: 26px; }
   .dish-detail-body .dish-tags { margin-top: 12px; }
