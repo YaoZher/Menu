@@ -160,6 +160,11 @@ document.addEventListener('menu:filter-changed', event => {
   filterKeys[scope] = key;
   filterMotions[scope]?.sync({ animate });
   if (!animate || activeView !== scope) return;
+  if (scope === 'menu' && window.matchMedia('(max-width: 700px)').matches) {
+    // Reveal the first results without expanding an already collapsed header.
+    const offset = $('.menu-catalog').getBoundingClientRect().top - $('.site-header').getBoundingClientRect().bottom - 8;
+    if (offset < 0) window.scrollBy({ top: offset, behavior: 'instant' });
+  }
   const kind = scope === 'review' ? 'review-filter' : mode === 'tags' ? 'tag-filter' : 'filter';
   backgroundMotion.play({ kind, view: scope, key, direction });
   interfaceMotion.filter(scope === 'review' ? $('#reviews-content') : $('#menu-content'), { direction });
