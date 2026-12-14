@@ -11,12 +11,18 @@ export function flattenTags(groups) {
   return groups.flatMap(group => group.tags.map(tag => ({ ...tag, categoryId: group.id, categoryName: group.name })));
 }
 
-export function matchesTagFilters(tags, selected) {
+export function matchesTagFilters(tags, selected, dishType = 'all') {
   const groups = new Map();
   for (const tag of selected) {
     const key = String(tag.categoryId);
     if (!groups.has(key)) groups.set(key, new Set());
     groups.get(key).add(String(tag.id));
+  }
+  if (dishType !== 'all') {
+    // A rail match satisfies the entire dish-type group, leaving other categories required.
+    const railMatch = tags?.find(tag => tag.categoryName === '菜品类型' && tag.name === dishType);
+    if (railMatch) groups.delete(String(railMatch.categoryId));
+    else if (!selected.some(tag => tag.categoryName === '菜品类型')) return false;
   }
   const ids = new Set((tags || []).map(tag => String(tag.id)));
   return [...groups.values()].every(group => [...group].some(id => ids.has(id)));

@@ -247,8 +247,7 @@ function renderMenu() {
   $('#menu-count').textContent = String(dishes.length);
   const query = menuSearch.value.trim().toLocaleLowerCase('zh-CN');
   const visible = dishes.filter(dish => (!query || `${dish.name} ${dish.notes || ''}`.toLocaleLowerCase('zh-CN').includes(query))
-    && (activeFilter === 'all' || dish.tags?.some(tag => tag.name === activeFilter && tag.categoryName === '菜品类型'))
-    && matchesTagFilters(dish.tags, activeTagFilters));
+    && matchesTagFilters(dish.tags, activeTagFilters, activeFilter));
   const availableIds = new Set(dishes.map(dish => dish.id));
   for (const id of cardsById.keys()) if (!availableIds.has(id)) cardsById.delete(id);
   if (!dishes.length) {

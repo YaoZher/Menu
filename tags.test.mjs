@@ -26,6 +26,26 @@ test('filter choices in one category are alternatives', () => {
   assert.equal(matchesTagFilters([protein], [main, starter]), false);
 });
 
+test('rail and panel dish types match the same dishes as choosing both in the panel', () => {
+  for (const tags of [[main], [starter], [main, starter], [protein], [], undefined]) {
+    assert.equal(matchesTagFilters(tags, [starter], '主食'), matchesTagFilters(tags, [main, starter]));
+    assert.equal(matchesTagFilters(tags, [main], '主食'), matchesTagFilters(tags, [main]));
+    assert.equal(matchesTagFilters(tags, [], '主食'), matchesTagFilters(tags, [main]));
+    assert.equal(matchesTagFilters(tags, [starter], 'all'), matchesTagFilters(tags, [starter]));
+  }
+  assert.equal(matchesTagFilters([{ ...protein, name: '主食' }], [], '主食'), false);
+});
+
+test('nutrition stays required when dish types are selected from either control', () => {
+  const selected = [starter, protein];
+  assert.equal(matchesTagFilters([main, protein], selected, '主食'), true);
+  assert.equal(matchesTagFilters([starter, protein], selected, '主食'), true);
+  assert.equal(matchesTagFilters([main, carbs], selected, '主食'), false);
+  assert.equal(matchesTagFilters([protein], selected, '主食'), false);
+  assert.equal(matchesTagFilters([starter, protein], [protein], '主食'), false);
+  assert.equal(matchesTagFilters([main, protein], [protein], '主食'), true);
+});
+
 test('filters across categories must all match while each category allows alternatives', () => {
   const selected = [main, starter, protein];
   assert.equal(matchesTagFilters([main, protein], selected), true);
