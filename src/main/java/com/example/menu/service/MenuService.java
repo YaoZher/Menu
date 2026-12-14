@@ -66,7 +66,7 @@ public class MenuService {
             if (name == null) throw ApiException.badRequest("请填写菜名");
             if (name.codePoints().anyMatch(Character::isISOControl)) throw ApiException.badRequest("菜名不能包含换行或控制字符");
             String videoUrl = VideoLinks.extract(command.videoUrl());
-            String notes = clean(command.notes(), 2000, "备注");
+            String notes = cleanNotes(command.notes());
             boolean hasFile = command.image() != null && !command.image().isEmpty();
             String rawAction = command.imageAction();
             if (rawAction == null || rawAction.isBlank()) rawAction = hasFile ? "REPLACE" : "KEEP";
@@ -155,6 +155,12 @@ public class MenuService {
             throw ApiException.conflict("原菜品已更新，无法批准旧版本申请，请驳回并重新提交");
         }
         return dish;
+    }
+
+    private static String cleanNotes(String value) {
+        if (value == null) return null;
+        // A textarea counts one LF per line break, but multipart forms transmit CRLF.
+        return clean(value.replace("\r\n", "\n").replace('\r', '\n'), 2000, "备注");
     }
 
     private static String clean(String value, int limit, String label) {

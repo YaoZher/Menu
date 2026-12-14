@@ -10,6 +10,8 @@ import jakarta.persistence.EntityManager;
 import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -94,6 +96,28 @@ class StructuredNotesTest {
         JsonNode published = find(mapper.readTree(mvc.perform(get("/api/menu")).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString()), dishId);
         assertThat(published.path("noteLines")).isEqualTo(pending.path("after").path("noteLines"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1999, 2000})
+    void countsEachLineBreakOnceAndStoresNormalizedNotes(int length) throws Exception {
+        String prefix = "• 鸡蛋\n// 打散\n";
+        String plain = "字".repeat(length - prefix.length());
+        JsonNode saved = mapper.readTree(mvc.perform(multipart("/api/chef/dishes").with(user("chef").roles("CHEF")).with(csrf())
+                        .param("operation", "CREATE").param("name", uniqueName()).param("notes", "• 鸡蛋\r\n// 打散\r" + plain))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsByteArray());
+        Dish dish = dishes.findById(saved.path("dishId").asLong()).orElseThrow();
+        assertThat(saved.path("after").path("notes").asText()).isEqualTo(prefix + plain);
+        assertThat(dish.getNotes()).isEqualTo(prefix + plain);
+        assertThat(dish.getNoteLines()).containsExactly(
+                new NoteLine(INGREDIENT, "鸡蛋"), new NoteLine(STEP, "打散"), new NoteLine(NOTE, plain));
+    }
+
+    @Test void rejectsMultilineNotesOverLimitAfterNormalization() throws Exception {
+        String notes = "甲".repeat(1000) + "\r\n" + "乙".repeat(1000);
+        mvc.perform(multipart("/api/submissions").with(csrf())
+                        .param("operation", "CREATE").param("name", uniqueName()).param("notes", notes))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("备注不能超过 2000 个字符"));
     }
 
     @Test void approvalUpdatesStructuredNotesWhileRejectionLeavesThemUntouched() {
