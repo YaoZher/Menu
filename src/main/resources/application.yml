@@ -36,6 +36,8 @@ spring:
       enabled: false
   servlet:
     multipart:
+      # Keep short fields and small thumbnails in memory instead of writing a temp file per part.
+      file-size-threshold: 32KB
       max-file-size: 5MB
       max-request-size: 6MB
 app:
