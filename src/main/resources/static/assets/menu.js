@@ -91,6 +91,7 @@ export function initializeMenu(options) {
 function updateShoppingButton(button) {
   const id = Number(button.dataset.dishId);
   const selected = isInShopping(id);
+  const selectionChanged = button.classList.contains('is-selected') !== selected;
   const busy = addingDishIds.has(id);
   setButtonPending(button, busy);
   button.disabled = selected || busy || Boolean(sorter?.isActive());
@@ -100,7 +101,7 @@ function updateShoppingButton(button) {
   const label = `${action}：${button.dataset.dishName}`;
   button.setAttribute('aria-label', label);
   button.title = action;
-  if (!button.firstChild || !busy) button.replaceChildren(icon(selected ? 'check' : 'plus'));
+  if (!button.firstChild || selectionChanged) button.replaceChildren(icon(selected ? 'check' : 'plus'));
 }
 
 function updateShoppingButtons() {

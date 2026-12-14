@@ -91,9 +91,9 @@ export async function loadShopping({ interactive = false } = {}) {
       if (!Array.isArray(data)) throw new Error('清单读取失败，请重试。');
       if (epoch !== sessionEpoch) return entries;
       if (version !== revision) { refreshRequested = true; return entries; }
-      const unchanged = ready && JSON.stringify(entries) === JSON.stringify(data);
+      if (ready && JSON.stringify(entries) === JSON.stringify(data)) return entries;
       entries = data; ready = true;
-      if (!unchanged) renderShopping();
+      renderShopping();
       changed();
     } catch (error) {
       if (epoch !== sessionEpoch) return entries;
