@@ -2,9 +2,12 @@ package com.example.menu.service;
 
 import com.example.menu.domain.*;
 import com.example.menu.service.MenuViews.*;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.UUID;
 
@@ -94,10 +97,31 @@ public class MenuService {
 
     @Transactional(readOnly = true)
     public List<SubmissionView> listSubmissions(String status) {
-        if (status == null || status.isBlank()) status = "PENDING";
-        List<Submission> found = "ALL".equals(status)
-                ? submissions.findAllByOrderByCreatedAtDescIdDesc()
-                : submissions.findByStatusOrderByCreatedAtDescIdDesc(parseEnum(SubmissionStatus.class, status, "审核状态无效"));
+        return submissionRows(reviewStatus(status), Pageable.unpaged());
+    }
+
+    @Transactional(readOnly = true)
+    public SubmissionPage submissionPage(String status, int page, int size) {
+        if (page < 0 || size < 1 || size > 50) throw ApiException.badRequest("审核分页参数无效");
+        SubmissionStatus filter = reviewStatus(status);
+        var counts = new EnumMap<SubmissionStatus, Long>(SubmissionStatus.class);
+        for (SubmissionStatus state : SubmissionStatus.values()) counts.put(state, 0L);
+        for (var row : submissions.countByReviewStatus()) counts.put(row.getStatus(), row.getTotal());
+        long total = filter == null ? counts.values().stream().mapToLong(Long::longValue).sum() : counts.get(filter);
+        // A decision can remove the last pending item on the requested page.
+        int current = (int) Math.min(page, Math.max(0, total - 1) / size);
+        return new SubmissionPage(submissionRows(filter, PageRequest.of(current, size)), current, size, counts);
+    }
+
+    private SubmissionStatus reviewStatus(String status) {
+        if (status == null || status.isBlank()) return SubmissionStatus.PENDING;
+        return "ALL".equals(status) ? null : parseEnum(SubmissionStatus.class, status, "审核状态无效");
+    }
+
+    private List<SubmissionView> submissionRows(SubmissionStatus filter, Pageable page) {
+        List<Submission> found = filter == null
+                ? submissions.findAllByOrderByCreatedAtDescIdDesc(page)
+                : submissions.findByStatusOrderByCreatedAtDescIdDesc(filter, page);
         return found.stream().map(SubmissionView::from).toList();
     }
 

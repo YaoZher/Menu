@@ -2,6 +2,7 @@ package com.example.menu.web;
 
 import com.example.menu.service.ApiException;
 import com.example.menu.service.MenuService;
+import com.example.menu.service.MenuViews.SubmissionPage;
 import com.example.menu.service.MenuViews.SubmissionView;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +19,13 @@ public class ReviewController {
     @GetMapping
     public List<SubmissionView> list(@RequestParam(defaultValue = "PENDING") String status) {
         return menu.listSubmissions(status);
+    }
+
+    @GetMapping("/page")
+    public SubmissionPage page(@RequestParam(defaultValue = "PENDING") String status,
+                               @RequestParam(defaultValue = "0") int page,
+                               @RequestParam(defaultValue = "10") int size) {
+        return menu.submissionPage(status, page, size);
     }
 
     @PostMapping("/{id}/approve")

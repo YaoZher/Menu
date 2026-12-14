@@ -5,8 +5,11 @@ import { captureBackground, signalBackground } from './background-motion.js';
 
 let submissions = [];
 let activeStatus = 'PENDING';
+let counts = {};
+let currentPage = 0;
+let pageSize = 10;
 let deleteApproval = null;
-let refreshing = false;
+let activeLoad = null;
 let initialized = false;
 let reviewsLoaded = false;
 let reviewRevision = 0;
@@ -15,6 +18,10 @@ const drafts = new Map();
 const busyCards = new Map();
 const openReviews = new Set();
 const content = $('#reviews-content');
+const pager = element('nav', 'review-pagination');
+const previous = element('button', 'text-button', '上一页');
+const next = element('button', 'text-button', '下一页');
+const pageNumber = element('span', 'review-page-number');
 const deleteDialog = $('#approve-delete-dialog');
 const operations = { CREATE: '新增', UPDATE: '修改', DELETE: '删除' };
 const statuses = { PENDING: '待审核', APPROVED: '已通过', REJECTED: '已驳回' };
@@ -113,13 +120,22 @@ function reviewCard(submission) {
   return card;
 }
 
+function syncPagination() {
+  const total = activeStatus === 'ALL' ? Object.values(counts).reduce((sum, count) => sum + count, 0) : counts[activeStatus];
+  const pages = Math.ceil(total / pageSize);
+  const blocked = Boolean(activeLoad) || busyCards.size > 0;
+  pager.hidden = !reviewsLoaded || pages < 2;
+  previous.disabled = blocked || currentPage === 0;
+  next.disabled = blocked || currentPage + 1 >= pages;
+  if (!pager.hidden) pageNumber.textContent = `${currentPage + 1} / ${pages}`;
+  $('#review-count').textContent = reviewsLoaded ? `${total} 条` : '';
+}
+
 function renderReviews() {
-  if (!reviewsLoaded && refreshing) return;
-  $('#stat-pending').textContent = String(submissions.filter(item => item.status === 'PENDING').length);
-  $('#stat-approved').textContent = String(submissions.filter(item => item.status === 'APPROVED').length);
-  $('#stat-rejected').textContent = String(submissions.filter(item => item.status === 'REJECTED').length);
+  $('#stat-pending').textContent = String(counts.PENDING);
+  $('#stat-approved').textContent = String(counts.APPROVED);
+  $('#stat-rejected').textContent = String(counts.REJECTED);
   const visible = submissions.filter(item => activeStatus === 'ALL' || item.status === activeStatus);
-  $('#review-count').textContent = `${visible.length} 条`;
   if (!visible.length) {
     const pending = activeStatus === 'PENDING';
     content.replaceChildren(emptyState({ title: pending ? '暂无待审核' : '暂无记录', symbol: pending ? 'check' : 'bowl' }));
@@ -133,12 +149,15 @@ function renderReviews() {
   content.replaceChildren(list);
 }
 
-export async function loadReviews({ manual = false } = {}) {
+export async function loadReviews({ manual = false, page = currentPage, switchStatus = false } = {}) {
   if (busyCards.size) { refreshAfterDecision = true; return; }
-  if (refreshing) return;
+  if (activeLoad && !switchStatus) return;
+  activeLoad?.abort();
+  const request = new AbortController();
+  activeLoad = request;
+  syncPagination();
   const motion = manual ? captureBackground() : null;
   motion?.('refresh');
-  refreshing = true;
   const revision = reviewRevision;
   const refreshButton = $('#refresh-reviews');
   setButtonPending(refreshButton, true);
@@ -146,14 +165,24 @@ export async function loadReviews({ manual = false } = {}) {
   if (!reviewsLoaded) loading(content, '加载中…');
   else content.setAttribute('aria-busy', 'true');
   try {
-    const data = await api('/api/chef/submissions?status=ALL');
+    const params = new URLSearchParams({ status: activeStatus, page, size: pageSize });
+    const data = await api(`/api/chef/submissions/page?${params}`, { signal: request.signal });
+    if (request.signal.aborted) return;
     if (revision !== reviewRevision) { refreshAfterDecision = true; return; }
-    if (!Array.isArray(data)) throw new Error('记录读取失败，请重试。');
-    const unchanged = reviewsLoaded && JSON.stringify(submissions) === JSON.stringify(data);
-    submissions = data; reviewsLoaded = true;
+    if (!Array.isArray(data?.items) || !data.counts) throw new Error('记录读取失败，请重试。');
+    const direction = Math.sign(data.page - currentPage);
+    const unchanged = reviewsLoaded && JSON.stringify(submissions) === JSON.stringify(data.items)
+      && JSON.stringify(counts) === JSON.stringify(data.counts);
+    submissions = data.items; counts = data.counts;
+    currentPage = data.page; pageSize = data.size; reviewsLoaded = true;
     if (!unchanged) renderReviews();
-    else content.setAttribute('aria-busy', 'false');
+    if (direction && content.getClientRects().length) {
+      $('.review-toolbar').scrollIntoView({ block: 'start' });
+      $('.review-summary', content)?.focus({ preventScroll: true });
+      document.dispatchEvent(new CustomEvent('menu:filter-changed', { detail: { scope: 'review', key: activeStatus, direction } }));
+    }
   } catch (error) {
+    if (request.signal.aborted) return;
     if (revision !== reviewRevision) { refreshAfterDecision = true; return; }
     if (authExpired(error)) return;
     content.setAttribute('aria-busy', 'false');
@@ -161,17 +190,20 @@ export async function loadReviews({ manual = false } = {}) {
     if (reviewsLoaded) toast('刷新失败', error.message);
     else content.replaceChildren(emptyState({ title: '加载失败', message: error.message, actionText: '重试', action: () => loadReviews({ manual: true }), symbol: 'refresh' }));
   } finally {
-    refreshing = false;
-    content.removeAttribute('data-page-loading');
-    content.setAttribute('aria-busy', 'false');
-    setButtonPending(refreshButton, false);
-    refreshButton.disabled = busyCards.size > 0;
-    flushReviewRefresh();
+    if (activeLoad === request) {
+      activeLoad = null;
+      content.removeAttribute('data-page-loading');
+      content.setAttribute('aria-busy', 'false');
+      setButtonPending(refreshButton, false);
+      refreshButton.disabled = busyCards.size > 0;
+      syncPagination();
+      flushReviewRefresh();
+    }
   }
 }
 
 function flushReviewRefresh() {
-  if (refreshAfterDecision && !refreshing && !busyCards.size) {
+  if (refreshAfterDecision && !activeLoad && !busyCards.size) {
     refreshAfterDecision = false;
     void loadReviews();
   }
@@ -182,6 +214,7 @@ async function decide(submission, decision, card, button, dialog = null) {
   const motion = captureBackground();
   reviewRevision += 1;
   busyCards.set(submission.id, card);
+  syncPagination();
   card.setAttribute('aria-busy', 'true');
   $('.review-summary', card).setAttribute('aria-disabled', 'true');
   document.querySelectorAll('[data-status], #refresh-reviews').forEach(control => { control.disabled = true; });
@@ -198,9 +231,18 @@ async function decide(submission, decision, card, button, dialog = null) {
     drafts.delete(submission.id);
     openReviews.delete(submission.id);
     const index = submissions.findIndex(item => item.id === submission.id);
-    if (index !== -1 && updated?.id) submissions[index] = updated;
     toast(decision === 'approve' ? '已通过' : '已驳回');
-    if (updated?.id) renderReviews(); else await loadReviews();
+    if (index !== -1 && updated?.id) {
+      submissions[index] = updated;
+      counts.PENDING -= 1;
+      counts[updated.status] += 1;
+      renderReviews();
+      // Refill the page after a pending row moves to history.
+      if (activeStatus === 'PENDING' && counts.PENDING > 0) {
+        refreshAfterDecision = true;
+        if (!submissions.some(item => item.status === 'PENDING')) reviewsLoaded = false;
+      }
+    } else refreshAfterDecision = true;
     if (decision === 'approve') {
       document.dispatchEvent(new CustomEvent('menu:changed', { detail: { approved: true } }));
     }
@@ -214,7 +256,8 @@ async function decide(submission, decision, card, button, dialog = null) {
     card.removeAttribute('aria-busy');
     $('.review-summary', card).removeAttribute('aria-disabled');
     document.querySelectorAll('[data-status]').forEach(control => { control.disabled = busyCards.size > 0; });
-    $('#refresh-reviews').disabled = refreshing || busyCards.size > 0;
+    $('#refresh-reviews').disabled = Boolean(activeLoad) || busyCards.size > 0;
+    syncPagination();
     setButtonPending(button, false);
     card.querySelectorAll('button, textarea').forEach(control => { control.disabled = false; });
     if (dialog) setDialogBusy(dialog, false);
@@ -225,13 +268,23 @@ async function decide(submission, decision, card, button, dialog = null) {
 export function initializeReviews() {
   if (initialized) return;
   initialized = true;
+  pager.hidden = true;
+  pager.setAttribute('aria-label', '审核记录分页');
+  pageNumber.setAttribute('aria-live', 'polite');
+  previous.type = next.type = 'button';
+  previous.addEventListener('click', () => loadReviews({ page: currentPage - 1 }));
+  next.addEventListener('click', () => loadReviews({ page: currentPage + 1 }));
+  pager.append(previous, pageNumber, next);
+  content.after(pager);
   document.querySelectorAll('[data-status]').forEach(button => button.addEventListener('click', () => {
     if (activeStatus === button.dataset.status) return;
     const options = [...document.querySelectorAll('[data-status]')].map(tab => tab.dataset.status);
     const direction = Math.sign(options.indexOf(button.dataset.status) - options.indexOf(activeStatus)) || 1;
     activeStatus = button.dataset.status;
     document.querySelectorAll('[data-status]').forEach(tab => { const active = tab === button; tab.classList.toggle('active', active); tab.setAttribute('aria-pressed', String(active)); });
-    renderReviews();
+    currentPage = 0;
+    reviewsLoaded = false;
+    void loadReviews({ switchStatus: true });
     document.dispatchEvent(new CustomEvent('menu:filter-changed', { detail: { scope: 'review', key: activeStatus, direction } }));
   }));
   $('#refresh-reviews').addEventListener('click', () => loadReviews({ manual: true }));

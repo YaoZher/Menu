@@ -85,7 +85,11 @@ body { font-size: 14px; line-height: 1.6; }
 .stat-card > span { font-size: 13px; }
 .stat-card > strong { font-size: 28px; margin-top: 4px; }
 .stat-card.featured:after { display: none; }
-.review-toolbar { margin-bottom: 16px; }
+.review-toolbar { margin-bottom: 16px; scroll-margin-top: 90px; }
+.review-pagination:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
+.review-pagination .text-button { min-height: 44px; padding-inline: 12px; color: var(--green); }
+.review-pagination .text-button:disabled { opacity: .45; }
+.review-page-number { min-width: 48px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
 .review-list { gap: 16px; }
 .review-card { padding: 20px; border-radius: 12px; }
 .review-title-row { gap: 8px; }

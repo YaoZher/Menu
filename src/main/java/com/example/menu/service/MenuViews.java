@@ -3,6 +3,7 @@ package com.example.menu.service;
 import com.example.menu.domain.*;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public final class MenuViews {
@@ -33,6 +34,9 @@ public final class MenuViews {
                     submission.getReviewedAt(), submission.getReviewedBy(), submission.getReviewNote());
         }
     }
+
+    public record SubmissionPage(List<SubmissionView> items, int page, int size,
+                                 Map<SubmissionStatus, Long> counts) { }
 
     public record SubmissionReceipt(Long id, SubmissionStatus status, Instant createdAt) {
         public static SubmissionReceipt from(Submission submission) {
