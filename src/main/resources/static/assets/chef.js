@@ -201,7 +201,9 @@ async function decide(submission, decision, card, button, dialog = null) {
     if (index !== -1 && updated?.id) submissions[index] = updated;
     toast(decision === 'approve' ? '已通过' : '已驳回');
     if (updated?.id) renderReviews(); else await loadReviews();
-    document.dispatchEvent(new CustomEvent('menu:changed'));
+    if (decision === 'approve') {
+      document.dispatchEvent(new CustomEvent('menu:changed', { detail: { approved: true } }));
+    }
   } catch (error) {
     if (!authExpired(error)) {
       showError(errorNode, error.message);

@@ -143,7 +143,8 @@ $('#retry-session').addEventListener('click', () => {
   signalBackground('refresh');
   void initializeApp();
 });
-document.addEventListener('menu:changed', () => {
+document.addEventListener('menu:changed', event => {
+  if (event.detail?.approved) void refreshMenu({ afterWrite: true, invalidate: true });
   if (activeView === 'shopping') void loadShopping();
 });
 document.addEventListener('menu:open-dish', event => showView('detail', { dishId: event.detail.id }));

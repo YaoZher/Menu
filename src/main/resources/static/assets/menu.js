@@ -283,9 +283,11 @@ function renderMenu() {
 
 export function updateSortingVisibility(isMenu) { sorter?.setVisible(isMenu); }
 
-export function refreshMenu({ afterWrite = false } = {}) {
+export function refreshMenu({ afterWrite = false, invalidate = false } = {}) {
   if (sorter?.isActive()) { renderMenu(); return; }
   if (menuRequest && !afterWrite) return menuRequest;
+  // Back navigation must wait for an approved change, even if the refresh is still in flight.
+  if (invalidate) menuLoaded = false;
   const sequence = ++menuLoadSequence;
   // Restore the public menu from its own cache when returning from shopping; keep it visible while refreshing.
   if (menuLoaded) renderMenu(); else loading(content, '');
