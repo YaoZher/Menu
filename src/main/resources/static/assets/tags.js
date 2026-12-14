@@ -101,6 +101,12 @@ export function createTagPicker(root, { mode = 'editor', isChef = false, onChang
   const retry = element('button', 'text-button', '重试'); retry.type = 'button'; retry.hidden = true;
   retry.addEventListener('click', () => loadTagCatalog());
   root.replaceChildren(selectedRow, tabs, search, choices, error, retry);
+  // An Enter in a tag field must not trigger the parent dish form's default submit.
+  if (!filter) root.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229 && event.target.matches('input')) {
+      event.preventDefault();
+    }
+  });
   const fallback = () => flattenTags(catalog).find(tag => tag.name === '未分类' && tag.categoryName === '其他');
   const controlsDisabled = () => !catalogReady || creating || Boolean(root.closest('dialog')?.dataset.busy);
   const nodeValues = new WeakMap();
