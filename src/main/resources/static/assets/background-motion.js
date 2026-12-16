@@ -68,7 +68,8 @@ const effects = {
 };
 
 export function createBackgroundMotion() {
-  const { backdrop, layers, banner } = createKitchenArt();
+  const art = createKitchenArt();
+  const { backdrop, layers } = art;
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const animations = new Map();
   const keys = new Map();
@@ -150,8 +151,7 @@ export function createBackgroundMotion() {
       stop();
       document.removeEventListener(actionEvent, onAction);
       preference.removeEventListener('change', preferenceChanged);
-      banner.remove();
-      backdrop.remove();
+      art.destroy();
     }
   };
 }

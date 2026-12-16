@@ -59,6 +59,53 @@
   }
   .garden-banner .garden-item[data-art="bowl"] { width: min(32%, 94cqh); }
 }
+.garden-steam {
+  fill: none;
+  stroke: #57826c;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: .34;
+}
+/* SVG motion is local to each drawing. The parent stays free for navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  .garden-item[data-art="herb"] svg {
+    transform-origin: 12% 90%;
+    animation: garden-sway 4.8s ease-in-out infinite alternate;
+  }
+  .garden-item[data-art="leaf"] svg { animation: garden-drift 3.7s ease-in-out infinite alternate; }
+  .garden-item[data-art="flower"] svg { animation: garden-spin 25s linear infinite; }
+  .garden-item[data-art="seeds"] svg { animation: garden-drift 2.9s ease-in-out infinite alternate-reverse; }
+  .garden-item[data-art="citrus"] svg { animation: garden-roll 6.5s ease-in-out infinite alternate; }
+  .garden-south .garden-item svg, .garden-banner .garden-item:nth-child(even) svg { animation-delay: -3.2s; }
+  .garden-item:nth-child(n+6) svg { animation-delay: -1.7s; }
+  .garden-steam {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: garden-rise 2.8s ease-in-out infinite;
+  }
+  .garden-steam:nth-of-type(2) { animation-delay: -1s; }
+  .garden-steam:nth-of-type(3) { animation-delay: -1.9s; }
+  .garden-paused .garden-item svg, .garden-paused .garden-steam { animation-play-state: paused; }
+}
+@keyframes garden-sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(5deg); }
+}
+@keyframes garden-drift {
+  from { transform: translate(-6%, 12%) rotate(-12deg); }
+  58% { transform: translate(9%, -3%) rotate(4deg); }
+  to { transform: translate(4%, -14%) rotate(18deg); }
+}
+@keyframes garden-spin { to { transform: rotate(1turn); } }
+@keyframes garden-roll {
+  from { transform: translateY(2%) rotate(-10deg); }
+  to { transform: translateY(-3%) rotate(13deg); }
+}
+@keyframes garden-rise {
+  0% { opacity: 0; transform: translateY(4px) scaleY(.32); }
+  38% { opacity: .65; transform: translate(4px, -5px) scaleY(.9); }
+  100% { opacity: 0; transform: translate(-4px, -29px) scaleY(1.05); }
+}
 .menu-page .chef-nav {
   padding: 5px;
   border-color: #607a561d;

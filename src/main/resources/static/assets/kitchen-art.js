@@ -6,6 +6,24 @@ function group(className) {
   return node;
 }
 
+function illustration(name) {
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', '0 0 200 200');
+  svg.setAttribute('focusable', 'false');
+  const use = document.createElementNS(svgNS, 'use');
+  use.setAttribute('href', '/assets/kitchen.svg#' + name);
+  svg.append(use);
+  if (name === 'bowl') {
+    for (const x of [56, 80, 104]) {
+      const steam = document.createElementNS(svgNS, 'path');
+      steam.setAttribute('class', 'garden-steam');
+      steam.setAttribute('d', 'M' + x + ' 67c12-14-13-20 1-36');
+      svg.append(steam);
+    }
+  }
+  return svg;
+}
+
 // Coordinates mark the centre of each motif, in percent of its own composition.
 function arrange(parent, pieces) {
   for (const [name, x, y, size, angle] of pieces) {
@@ -13,13 +31,7 @@ function arrange(parent, pieces) {
     item.dataset.art = name;
     item.style.setProperty('--size', size + '%');
     Object.assign(item.style, { left: x + '%', top: y + '%', rotate: angle + 'deg' });
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 200 200');
-    svg.setAttribute('focusable', 'false');
-    const use = document.createElementNS(svgNS, 'use');
-    use.setAttribute('href', '/assets/kitchen.svg#' + name);
-    svg.append(use);
-    item.append(svg);
+    item.append(illustration(name));
     parent.append(item);
   }
 }
@@ -68,5 +80,27 @@ export function createKitchenArt() {
     ]);
     hero.append(banner);
   }
-  return { backdrop, layers: [north, south, glow], banner };
+  let visible = true;
+  const sync = () => {
+    backdrop.classList.toggle('garden-paused', document.hidden);
+    banner.classList.toggle('garden-paused', document.hidden || !visible);
+  };
+  // The sticky header can remain on screen even after its illustration is fully clipped.
+  let observer;
+  if (hero && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio > 0;
+      sync();
+    }, { threshold: .001 });
+    observer.observe(banner);
+  }
+  document.addEventListener('visibilitychange', sync);
+  sync();
+  function destroy() {
+    observer?.disconnect();
+    document.removeEventListener('visibilitychange', sync);
+    banner.remove();
+    backdrop.remove();
+  }
+  return { backdrop, layers: [north, south, glow], banner, destroy };
 }
