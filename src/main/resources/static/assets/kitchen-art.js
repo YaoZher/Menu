@@ -36,6 +36,38 @@ function arrange(parent, pieces) {
   }
 }
 
+// Each view has two focal ingredients. Other pieces stay in place between scenes.
+const ingredients = {
+  menu: ['citrus', 'tomato'],
+  shopping: ['carrot', 'pod'],
+  review: ['pod', 'mushroom'],
+  detail: ['mushroom', 'citrus'],
+  login: ['tomato', 'bowl']
+};
+
+function changeIngredient(item, name, direction, animate, delay) {
+  if (item.dataset.art === name) return;
+  const old = item.firstElementChild;
+  item.dataset.art = name;
+  const svg = illustration(name);
+  item.prepend(svg);
+  if (!animate) {
+    old.remove();
+    return;
+  }
+  // Web Animations uses the individual properties so sway and steam can continue.
+  old.style.position = 'absolute';
+  old.style.inset = '0';
+  animate(old, [{ opacity: 1 }, {
+    opacity: 0, translate: (-direction * 50) + '% -28%', rotate: (-direction * 50) + 'deg', scale: '.4'
+  }], { duration: 255, easing: 'ease-in' }, () => old.remove());
+  animate(svg, [
+    { opacity: 0, translate: (direction * 55) + '% 42%', rotate: (direction * 64) + 'deg', scale: '.44' },
+    { opacity: 1, translate: '0 -5%', rotate: (-direction * 6) + 'deg', scale: '1.06', offset: .68 },
+    { opacity: 1, translate: '0 0', rotate: '0deg', scale: '1' }
+  ], { duration: 620, delay, fill: 'backwards', easing: 'cubic-bezier(.24,.55,.31,1)' });
+}
+
 export function createKitchenArt() {
   const backdrop = group('menu-backdrop menu-backdrop-expressive');
   backdrop.setAttribute('aria-hidden', 'true');
@@ -80,6 +112,32 @@ export function createKitchenArt() {
     ]);
     hero.append(banner);
   }
+  const focus = [north.querySelector('[data-art="citrus"]'), south.querySelector('[data-art="tomato"]')];
+  function enter(view, direction, animate, initial) {
+    const pair = ingredients[view];
+    focus.forEach((item, i) => changeIngredient(item, pair[i], i ? -direction : direction,
+      initial ? null : animate, 70 + i * 85));
+    if (!animate) return;
+    const groups = [north, south];
+    if (view === 'menu' && banner.clientHeight) groups.push(banner);
+    groups.forEach((parent, index) => {
+      const sign = index === 1 ? -direction : direction;
+      let order = 0;
+      for (const item of parent.children) {
+        const motif = item.dataset.art;
+        if (motif === 'bank' || (!initial && focus.includes(item))) continue;
+        const sprout = motif === 'herb' || motif === 'leaf';
+        const transform = sprout ? 'rotate(' + (sign * 36) + 'deg) scale(.4)'
+          : 'translate(' + (sign * 24) + '%, 46%) rotate(' + (-sign * 45) + 'deg) scale(.3)';
+        animate(item, [
+          { transform, opacity: 0 },
+          { transform: 'translateY(-4%) scale(1.06)', opacity: 1, offset: .67 },
+          { transform: 'none', opacity: 1 }
+        ], { duration: 550, delay: order++ * 21, fill: 'backwards', easing: 'cubic-bezier(.23,.58,.31,1)' });
+      }
+    });
+  }
+
   let visible = true;
   const sync = () => {
     backdrop.classList.toggle('garden-paused', document.hidden);
@@ -102,5 +160,5 @@ export function createKitchenArt() {
     banner.remove();
     backdrop.remove();
   }
-  return { backdrop, layers: [north, south, glow], banner, destroy };
+  return { backdrop, layers: [north, south, glow], enter, destroy };
 }

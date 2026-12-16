@@ -79,4 +79,43 @@
     <path fill="#6b987f" d="M119 0H200V93C175 40 134 58 119 0"/>
     <path fill="none" stroke="#f6f4db" stroke-width="1.2" d="M17 0C74 58 47 73 102 81S161 144 200 166"/>
   </symbol>
+  <symbol id="carrot" viewBox="0 0 200 200">
+    <path fill="#407c55" d="M122 88Q85 26 114 10Q129 5 121 55Q156 -1 174 16Q187 30 139 62Q187 35 195 58Q198 80 122 88Z"/>
+    <path fill="#88ae66" d="M131 68Q137 16 165 14Q169 34 131 68M139 74Q164 53 187 64Q177 82 139 74"/>
+    <path fill="none" stroke="#27624d" stroke-width="3.7" stroke-linecap="round" d="M116 81Q149 52 162 26M119 78Q110 46 114 27M124 79Q153 67 175 67"/>
+    <path fill="#d37437" d="M16 174Q28 129 83 65C112 31 174 84 142 119Q111 151 25 186 10 192 16 174"/>
+    <path fill="#f59140" d="M16 174Q29 121 83 65C106 42 157 71 139 101Q96 151 16 180Z"/>
+    <path fill="#ffba63" d="M29 154Q70 78 91 69Q109 63 114 76Q83 81 29 154"/>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#cb622a" stroke-width="4" d="m72 79 19 10m-4 28 19 21m-65-14 13 6m76-49 10 8M46 161l4 5"/>
+      <path stroke="#ffe79a" stroke-width="4" d="m63 100-7 8m29-33 10-7m15 46 3 2M55 143l-3-1"/>
+    </g>
+  </symbol>
+  <symbol id="mushroom" viewBox="0 0 200 200">
+    <path fill="#d2925c" d="M11 113Q73 77 189 114Q182 144 95 138 20 141 11 113"/>
+    <path fill="#ffedb5" d="M24 115Q112 95 177 117Q147 142 78 132 45 134 24 115"/>
+    <path fill="#fff4d5" stroke="#a86645" stroke-width="3" d="M79 110Q82 136 65 166C59 196 149 197 139 165Q123 137 125 108Z"/>
+    <path fill="#edc28c" d="M80 121 124 119Q119 142 137 168Q135 179 116 180L104 144Q102 138 74 150Z"/>
+    <path fill="#a24f35" d="M9 115C5 62 51 14 107 17 167 20 197 82 190 115Q88 103 9 115"/>
+    <path fill="#c87145" d="M10 108Q12 48 71 23 143 -2 169 86Q63 79 10 108"/>
+    <path fill="#e5925c" d="M24 84Q39 39 84 25Q113 18 127 35 60 43 24 84"/>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#ffdf9e" stroke-width="7" d="m81 53 41 27m-6-33-33 39"/>
+      <path stroke="#ffedbe" stroke-width="4" d="M33 77q8-16 21-23m7-6 3-2m22 113-3 8m7-33-3 10"/>
+      <path stroke="#873b32" stroke-width="4" d="m148 68 4 9m-96 9 5-5m105 11 2 4"/>
+    </g>
+  </symbol>
+  <symbol id="pod" viewBox="0 0 200 200">
+    <path fill="none" stroke="#377252" stroke-width="5" stroke-linecap="round" d="M142 47Q157 10 177 17 195 23 184 36 175 42 175 30"/>
+    <path fill="#457454" d="M11 169C38 143 20 68 144 34Q163 34 165 55C167 147 117 186 11 169"/>
+    <path fill="#88b468" d="M17 164Q25 74 139 37Q158 35 145 57Q94 151 17 164"/>
+    <path fill="#245745" d="M24 164Q64 83 155 44Q139 157 24 164"/>
+    <g fill="#bad773" stroke="#60944f" stroke-width="3">
+      <circle cx="54" cy="142" r="17"/><circle cx="85" cy="117" r="22"/>
+      <circle cx="118" cy="85" r="21"/><circle cx="146" cy="56" r="15"/>
+    </g>
+    <path fill="#699f58" d="M7 170Q104 155 164 49C178 168 89 187 7 170"/>
+    <path fill="none" stroke-linecap="round" stroke="#eff5ae" stroke-width="4" d="M43 167Q112 152 157 72M46 140l4-5m24-21 6-7m27-26 6-6m27-19 2-3"/>
+    <path fill="#407758" d="M122 29Q150 23 159 39 182 39 179 66L162 46 132 44 145 39Z"/>
+  </symbol>
 </svg>

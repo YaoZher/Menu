@@ -14,10 +14,10 @@ export function captureBackground() {
 
 const compositions = {
   menu: [[0, 0, -8, 1], [0, 0, 19, 1], [0, 0, 0, 1]],
-  shopping: [[-8, 8, 14, .94], [14, -10, -8, 1.08], [-5, 7, 0, 1.05]],
-  review: [[-13, 16, 27, 1.1], [10, -18, -25, .98], [-9, 12, 0, 1.1]],
-  detail: [[4, -8, -20, 1.04], [-6, -4, 8, 1.04], [6, -5, 0, 1.02]],
-  login: [[-11, 11, 6, 1.08], [8, -7, 28, 1.02], [0, 4, 0, 1.08]]
+  shopping: [[-6, 6, 6, 1.08], [2, -4, 12, 1.08], [-5, 7, 0, 1.05]],
+  review: [[-6, 7, 15, 1], [0, -8, 4, 1], [-9, 12, 0, 1.1]],
+  detail: [[2, 10, -7, 1.05], [1, 0, 14, 1.06], [6, -5, 0, 1.02]],
+  login: [[-5, 6, 4, 1.05], [5, -6, 0, 1.16], [0, 4, 0, 1.08]]
 };
 
 // Offsets from the resting composition: x, y, rotation, scale and light.
@@ -100,30 +100,47 @@ export function createBackgroundMotion() {
       };
     });
   }
-  function stop() {
-    for (const animation of animations.values()) animation.cancel();
-    animations.clear();
+  function animate(node, frames, timing, cleanup) {
+    const animation = node.animate(frames, timing);
+    animations.set(node, { animation, cleanup });
+    animation.onfinish = () => {
+      if (animations.get(node)?.animation !== animation) return;
+      animations.delete(node);
+      cleanup?.();
+    };
+  }
+  function stop(layersOnly = false) {
+    for (const [node, { animation, cleanup }] of animations) {
+      if (layersOnly && !layers.includes(node)) continue;
+      animation.cancel();
+      animations.delete(node);
+      cleanup?.();
+    }
   }
   function play({ kind = 'initial', view: destination, key, direction = 1 } = {}) {
     if (destroyed) return;
     if (kind !== 'initial' && !Object.hasOwn(effects, kind)) return;
+    const navigation = Object.hasOwn(compositions, destination) &&
+      (view !== destination || ['initial', 'page', 'history', 'detail-open', 'detail-back'].includes(kind));
     if (Object.hasOwn(compositions, destination)) {
-      if (view !== destination || ['initial', 'page', 'history', 'detail-open', 'detail-back'].includes(kind)) sceneRevision += 1;
+      if (navigation) sceneRevision += 1;
       view = destination;
     }
     if (key !== undefined) keys.set(view, String(key));
     const initial = !initialized || kind === 'initial';
-    const canAnimate = !preference.matches && typeof backdrop.animate === 'function';
+    const canAnimate = !document.hidden && !preference.matches && typeof backdrop.animate === 'function';
     // Sample before cancellation so rapid taps continue from the visible frame.
     const previous = canAnimate && !initial ? layers.map(layer => {
       const style = animations.has(layer) ? getComputedStyle(layer) : layer.style;
       return { transform: style.transform, opacity: style.opacity };
     }) : null;
-    stop();
+    // A tap during a scene entrance should only redirect the underlying layers.
+    stop(canAnimate && !initial && !navigation);
     const next = poses();
     layers.forEach((layer, index) => { Object.assign(layer.style, next[index]); });
     backdrop.dataset.scene = view;
     backdrop.dataset.motionKind = kind;
+    if (initial || navigation) art.enter(view, direction, canAnimate ? animate : null, initial);
     initialized = true;
     if (canAnimate) {
       const [duration, ...steps] = initial ? [820] : effects[kind];
@@ -132,11 +149,7 @@ export function createBackgroundMotion() {
       layers.forEach((layer, index) => {
         const from = initial ? { ...entrance[index], opacity: '0' } : previous[index];
         const frames = [from, ...peaks.map((peak, step) => ({ ...peak[index], offset: step === 0 ? .37 : .65 })), next[index]];
-        const animation = layer.animate(frames, { duration, easing: 'cubic-bezier(.28, .18, .25, 1)' });
-        animations.set(layer, animation);
-        animation.finished.then(() => {
-          if (animations.get(layer) === animation) animations.delete(layer);
-        }).catch(() => {});
+        animate(layer, frames, { duration, easing: 'cubic-bezier(.28, .18, .25, 1)' });
       });
     }
   }
