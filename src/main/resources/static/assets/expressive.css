@@ -1,4 +1,4 @@
-/* Soft material accents and broad plate arcs behind the working surface. */
+/* Kitchen illustrations sit outside the content column, with a faint wash inside it. */
 .login-page { min-height: 100dvh; isolation: isolate; }
 .menu-backdrop-expressive {
   position: fixed;
@@ -10,15 +10,56 @@
 }
 .menu-backdrop-glow {
   position: absolute;
-  inset: -12%;
+  inset: -10%;
   background:
-    radial-gradient(ellipse at 85% 13%, #c8dbc252, transparent 43%),
-    radial-gradient(ellipse at 5% 87%, #d6ddbd42, transparent 42%);
-  transform-origin: center;
+    radial-gradient(ellipse at 15% 55%, #ecdca045, transparent 45%),
+    radial-gradient(ellipse at 77% 15%, #b3d4ba63, transparent 42%),
+    radial-gradient(ellipse at 82% 96%, #e8cf964d, transparent 50%);
 }
-.menu-orbit { position: absolute; max-width: none; transform-origin: 50% 50%; }
-.menu-orbit--near { width: 1080px; height: 1080px; top: -350px; right: -420px; opacity: .36; }
-.menu-orbit--far { width: 1000px; height: 1000px; bottom: -600px; left: -580px; opacity: .25; }
+.garden-frame {
+  --edge: clamp(0px, 50vw - 526px, 320px);
+  position: absolute;
+  width: clamp(320px, 34vw, 540px);
+  aspect-ratio: 1;
+  mask-image: linear-gradient(var(--fade), #000c, #000a max(0px, var(--edge) - 64px),
+    #0002 calc(var(--edge) + 12px), #0001 78%, transparent),
+    linear-gradient(var(--vertical), #000 65%, transparent 99%);
+  mask-composite: intersect;
+}
+.garden-north { top: 0; right: 0; --fade: to left; --vertical: to bottom; }
+.garden-south { bottom: 0; left: 0; --fade: to right; --vertical: to top; }
+.garden-patch { position: absolute; inset: 0; }
+.garden-item {
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.garden-item svg { display: block; width: 100%; height: 100%; }
+.garden-banner { display: none; }
+@media (max-width: 1170px) {
+  .garden-frame { opacity: .37; }
+  .login-page .garden-frame { opacity: .8; }
+}
+@media (max-width: 700px) {
+  .menu-page .menu-hero { position: relative; overflow: hidden; }
+  .garden-frame { width: min(68vw, 330px); opacity: .27; }
+  .garden-north { top: 5%; }
+  .menu-page[data-view="menu"] .garden-north { top: 24%; }
+  .login-page .garden-frame { opacity: .5; }
+  .garden-banner {
+    display: block;
+    position: absolute;
+    inset: 0 0 var(--hero-compact);
+    pointer-events: none;
+    overflow: hidden;
+    container-type: size;
+    background: linear-gradient(116deg, #e5f0db, #fff6df 50%, #e0edd8);
+    mask-image: linear-gradient(#000 86%, transparent);
+  }
+  .garden-banner .garden-item[data-art="bowl"] { width: min(32%, 94cqh); }
+}
 .menu-page .chef-nav {
   padding: 5px;
   border-color: #607a561d;
@@ -59,11 +100,6 @@
   .motion-filter-group.has-filter-marker > button:not([aria-pressed="true"]):hover { background: #254d4207; }
 }
 .menu-page :is(.icon-button, .add-button, .button, .text-button, .filter-button, .tag-option, .tag-category):not(:disabled):active { transform: scale(.95); transition-duration: 70ms; }
-@media (max-width: 700px) {
-  .menu-orbit--near { width: 760px; height: 760px; top: -220px; right: -440px; }
-  .menu-orbit--far { width: 820px; height: 820px; bottom: -540px; left: -580px; }
-  .menu-backdrop-glow { background: radial-gradient(ellipse at 100% 10%, #c8dbc23d, transparent 55%), radial-gradient(ellipse at 0% 95%, #d6ddbd33, transparent 50%); }
-}
 @media (prefers-reduced-motion: reduce) {
   .menu-page :is(.filter-button, .tag-category, .tag-option, .text-button, .icon-button, .add-button, .button) { transition: none; }
 }

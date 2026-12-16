@@ -1,3 +1,5 @@
+import { createKitchenArt } from './kitchen-art.js';
+
 const actionEvent = 'menu:background-action';
 let sceneRevision = 0;
 
@@ -66,47 +68,7 @@ const effects = {
 };
 
 export function createBackgroundMotion() {
-  const backdrop = document.createElement('div');
-  backdrop.className = 'menu-backdrop menu-backdrop-expressive';
-  backdrop.setAttribute('aria-hidden', 'true');
-  backdrop.inert = true;
-  const namespace = 'http://www.w3.org/2000/svg';
-  const svgNode = (name, attributes = {}) => {
-    const node = document.createElementNS(namespace, name);
-    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
-    return node;
-  };
-  const glow = document.createElement('div');
-  glow.className = 'menu-backdrop-glow';
-  backdrop.append(glow);
-  const arc = (radius, start, end) => {
-    const point = angle => {
-      const radians = angle * Math.PI / 180;
-      return `${600 + radius * Math.cos(radians)} ${600 + radius * Math.sin(radians)}`;
-    };
-    return `M ${point(start)} A ${radius} ${radius} 0 1 1 ${point(end)}`;
-  };
-  const orbits = ['near', 'far'].map((name, index) => {
-    const svg = svgNode('svg', { viewBox: '0 0 1200 1200', focusable: 'false', class: `menu-orbit menu-orbit--${name}` });
-    const defs = svgNode('defs');
-    const gradientId = `menu-orbit-ink-${name}`;
-    const gradient = svgNode('linearGradient', { id: gradientId, x1: '0%', y1: '100%', x2: '100%', y2: '0%' });
-    for (const [offset, color, opacity] of [['0%', '#91ad80', .05], ['38%', '#6b926b', .46], ['72%', '#456f59', .72], ['100%', '#b5c8a0', .08]]) {
-      gradient.append(svgNode('stop', { offset, 'stop-color': color, 'stop-opacity': opacity }));
-    }
-    defs.append(gradient); svg.append(defs);
-    for (const [radius, width, opacity, trim] of [[275, 18, .9, 0], [357, 8, .65, 18], [442, 14, .6, -10], [524, 2, .75, 8]]) {
-      svg.append(svgNode('path', {
-        d: arc(radius, 115 + trim + index * 24, 425 + trim + index * 24),
-        fill: 'none', stroke: `url(#${gradientId})`, 'stroke-width': width,
-        'stroke-linecap': 'round', opacity
-      }));
-    }
-    backdrop.append(svg);
-    return svg;
-  });
-  document.body.prepend(backdrop);
-  const layers = [...orbits, glow];
+  const { backdrop, layers, banner } = createKitchenArt();
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const animations = new Map();
   const keys = new Map();
@@ -127,7 +89,7 @@ export function createBackgroundMotion() {
     const [shiftX = 0, shiftY = 0, turn = 0, zoom = 0, light = 0] = shift;
     return compositions[view].map(([x, y, rotation, scale], index) => {
       const weight = index === 1 ? -.65 : index === 2 ? .4 : 1;
-      const opacity = index === 0 ? .36 : index === 1 ? .25 : .88;
+      const opacity = index === 2 ? .86 : .94;
       const tx = x + (phase * .85 + shiftX * direction) * weight;
       const ty = y + (-phase * .45 + shiftY) * weight;
       const angle = rotation + (phase * 2.4 + turn * direction) * weight;
@@ -188,6 +150,7 @@ export function createBackgroundMotion() {
       stop();
       document.removeEventListener(actionEvent, onAction);
       preference.removeEventListener('change', preferenceChanged);
+      banner.remove();
       backdrop.remove();
     }
   };
