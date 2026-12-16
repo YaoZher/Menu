@@ -118,4 +118,29 @@
     <path fill="none" stroke-linecap="round" stroke="#eff5ae" stroke-width="4" d="M43 167Q112 152 157 72M46 140l4-5m24-21 6-7m27-26 6-6m27-19 2-3"/>
     <path fill="#407758" d="M122 29Q150 23 159 39 182 39 179 66L162 46 132 44 145 39Z"/>
   </symbol>
+  <symbol id="melon" viewBox="0 0 200 200">
+    <path fill="#2e7054" d="M5 78 165 22Q214 143 111 173 32 197 5 78Z"/>
+    <path fill="#88af63" d="M6 78 164 22Q202 134 104 161 33 178 6 78Z"/>
+    <path fill="#fff3c9" d="M6 78 163 22Q195 110 109 147 37 169 6 78Z"/>
+    <path fill="#e5684c" d="M6 78 163 22C185 66 154 112 111 131S27 134 6 78Z"/>
+    <path fill="#fa936a" d="M10 78 147 31Q98 45 120 72 66 62 54 114Z"/>
+    <g fill="#6b4236">
+      <path d="M52 90q12 11-1 11-6-2 1-11M81 98q13 13 0 12-7-3 0-12M105 70q18 7 8 12-6 3-8-12M132 52q16 4 10 11-8 4-10-11M128 91q15 5 7 11-6 2-7-11M103 104q14 9 5 12-6 0-5-12"/>
+    </g>
+    <path fill="none" stroke="#ffe2ab" stroke-linecap="round" stroke-width="4" d="m29 79 41-15m13-5 6-2"/>
+    <path fill="none" stroke="#37664e" stroke-linecap="round" stroke-width="3" d="m56 154 6 7m28-2 6 12m27-20 8 10m14-26 11 8m5-28 12 5m0-34 6 2"/>
+  </symbol>
+  <symbol id="rice" viewBox="0 0 200 200">
+    <path fill="#efd59a" stroke="#46634e" stroke-width="4" d="M12 133Q13 113 70 33C86 9 112 8 132 34Q189 114 188 138C187 168 168 179 101 180S8 168 12 133Z"/>
+    <path fill="#fff9e5" d="M14 126Q50 52 82 25C98 11 120 22 134 41L176 116Q180 148 140 156C60 172 7 164 14 126Z"/>
+    <path fill="#275646" d="M68 105Q100 99 135 106L138 177 64 178Z"/>
+    <path fill="#44775c" d="M71 109 132 110 133 152 70 159Z"/>
+    <g fill="none" stroke-linecap="round" stroke-width="4">
+      <path stroke="#dcc493" d="m49 97-3 5m5 24-5-1m22-59-5 5m26-18 2-5m33 30 6 2m20 40 1-4m-8-19 6 1M35 140l2 3"/>
+      <path stroke="#769978" d="m83 122-2 6m35-6 1 8m-14 11-4 5m25-7 1 2"/>
+      <path stroke="#a85b36" d="m78 72 7-3m13 12 4-6m13-23 2 3m-70 59 1-2m91-30 3 3"/>
+    </g>
+    <path fill="#c9523f" d="M84 37C88 13 120 15 119 38 111 49 91 46 84 37"/>
+    <path fill="#ffb372" d="M89 34Q96 19 107 27Z"/>
+  </symbol>
 </svg>

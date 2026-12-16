@@ -109,9 +109,10 @@ export function createBackgroundMotion() {
       cleanup?.();
     };
   }
-  function stop(layersOnly = false) {
+  function stop(layersOnly = false, keepEntrance = false) {
     for (const [node, { animation, cleanup }] of animations) {
       if (layersOnly && !layers.includes(node)) continue;
+      if (keepEntrance && node.dataset.art) continue;
       animation.cancel();
       animations.delete(node);
       cleanup?.();
@@ -135,11 +136,16 @@ export function createBackgroundMotion() {
       return { transform: style.transform, opacity: style.opacity };
     }) : null;
     // A tap during a scene entrance should only redirect the underlying layers.
-    stop(canAnimate && !initial && !navigation);
+    const filter = ['filter', 'tag-filter', 'review-filter'].includes(kind);
+    const sameScene = canAnimate && !initial && !navigation;
+    stop(sameScene && !filter, sameScene && filter);
     const next = poses();
     layers.forEach((layer, index) => { Object.assign(layer.style, next[index]); });
     backdrop.dataset.scene = view;
     backdrop.dataset.motionKind = kind;
+    if (initial || navigation || filter) {
+      art.select(view, keys.get(view), direction, canAnimate && !initial ? animate : null);
+    }
     if (initial || navigation) art.enter(view, direction, canAnimate ? animate : null, initial);
     initialized = true;
     if (canAnimate) {

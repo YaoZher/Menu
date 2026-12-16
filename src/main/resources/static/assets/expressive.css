@@ -37,7 +37,6 @@
   pointer-events: none;
 }
 .garden-item svg { display: block; width: 100%; height: 100%; }
-.garden-item[data-art="herb"] { transform-origin: 12% 90%; }
 .garden-banner { display: none; }
 @media (max-width: 1170px) {
   .garden-frame { opacity: .37; }
@@ -58,7 +57,7 @@
     background: linear-gradient(116deg, #e5f0db, #fff6df 50%, #e0edd8);
     mask-image: linear-gradient(#000 86%, transparent);
   }
-  .garden-banner .garden-item[data-art="bowl"] { width: min(32%, 94cqh); }
+  .garden-banner .garden-centre { width: min(29%, 90cqh); }
 }
 @supports not (mask-composite: intersect) {
   .menu-backdrop .garden-frame { opacity: .07; }
@@ -83,6 +82,7 @@
   .garden-item[data-art="flower"] svg { animation: garden-spin 25s linear infinite; }
   .garden-item[data-art="seeds"] svg { animation: garden-drift 2.9s ease-in-out infinite alternate-reverse; }
   .garden-item[data-art="citrus"] svg { animation: garden-roll 6.5s ease-in-out infinite alternate; }
+  .garden-centre:not([data-art="bowl"]) svg { animation: garden-rock 3.6s ease-in-out infinite alternate; }
   .garden-south .garden-item svg, .garden-banner .garden-item:nth-child(even) svg { animation-delay: -3.2s; }
   .garden-item:nth-child(n+6) svg { animation-delay: -1.7s; }
   .garden-steam {
@@ -104,6 +104,10 @@
   to { transform: translate(4%, -14%) rotate(18deg); }
 }
 @keyframes garden-spin { to { transform: rotate(1turn); } }
+@keyframes garden-rock {
+  from { transform: translateY(3%) rotate(-4deg); }
+  to { transform: translateY(-3%) rotate(8deg); }
+}
 @keyframes garden-roll {
   from { transform: translateY(2%) rotate(-10deg); }
   to { transform: translateY(-3%) rotate(13deg); }

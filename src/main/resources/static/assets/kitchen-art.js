@@ -38,11 +38,24 @@ function arrange(parent, pieces) {
 
 // Each view has two focal ingredients. Other pieces stay in place between scenes.
 const ingredients = {
-  menu: ['citrus', 'tomato'],
+  menu: ['citrus', 'tomato', 'bowl'],
   shopping: ['carrot', 'pod'],
   review: ['pod', 'mushroom'],
   detail: ['mushroom', 'citrus'],
   login: ['tomato', 'bowl']
+};
+
+// First two drawings sit in the corners. The third sits in the mobile header.
+const categories = {
+  主食: ['rice', 'pod', 'rice'],
+  前菜: ['pod', 'citrus', 'pod'],
+  主菜: ['mushroom', 'tomato', 'mushroom'],
+  配菜: ['carrot', 'pod', 'carrot'],
+  汤: ['bowl', 'mushroom', 'bowl'],
+  水果: ['melon', 'citrus', 'melon']
+};
+const reviews = {
+  APPROVED: ['pod', 'citrus'], REJECTED: ['tomato', 'carrot'], ALL: ['mushroom', 'pod']
 };
 
 function changeIngredient(item, name, direction, animate, delay) {
@@ -113,10 +126,20 @@ export function createKitchenArt() {
     hero.append(banner);
   }
   const focus = [north.querySelector('[data-art="citrus"]'), south.querySelector('[data-art="tomato"]')];
+  const centre = banner.querySelector('[data-art="bowl"]');
+  centre?.classList.add('garden-centre');
+  function select(view, key, direction, animate) {
+    const category = String(key).split(':')[0];
+    let drawings = ingredients[view];
+    if (view === 'menu' && Object.hasOwn(categories, category)) drawings = categories[category];
+    if (view === 'review' && Object.hasOwn(reviews, key)) drawings = reviews[key];
+    focus.forEach((item, i) => changeIngredient(item, drawings[i], i ? -direction : direction,
+      animate, 70 + i * 85));
+    if (centre && view === 'menu') {
+      changeIngredient(centre, drawings[2], direction, banner.clientHeight ? animate : null, 50);
+    }
+  }
   function enter(view, direction, animate, initial) {
-    const pair = ingredients[view];
-    focus.forEach((item, i) => changeIngredient(item, pair[i], i ? -direction : direction,
-      initial ? null : animate, 70 + i * 85));
     if (!animate) return;
     const groups = [north, south];
     if (view === 'menu' && banner.clientHeight) groups.push(banner);
@@ -160,5 +183,5 @@ export function createKitchenArt() {
     banner.remove();
     backdrop.remove();
   }
-  return { backdrop, layers: [north, south, glow], enter, destroy };
+  return { backdrop, layers: [north, south, glow], enter, select, destroy };
 }
