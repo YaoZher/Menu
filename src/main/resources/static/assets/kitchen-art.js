@@ -162,6 +162,43 @@ export function createKitchenArt() {
   }
 
   let visible = true;
+  // Keep accents behind the controls, including when the mobile header has scrolled away.
+  function react(kind, direction, animate) {
+    const filter = ['filter', 'tag-filter', 'review-filter'].includes(kind);
+    const drop = ['deleted', 'shopping-remove', 'shopping-uncheck', 'review-reject'].includes(kind);
+    const bloom = ['saved', 'submitted', 'sort-save', 'review-approve', 'shopping-check'].includes(kind);
+    const toss = ['shopping-add', 'editor-add', 'recipe'].includes(kind);
+    if (!filter && !drop && !bloom && !toss) return;
+    const inBanner = visible && banner.clientHeight > 0 && banner.getBoundingClientRect().bottom > 68;
+    const parent = inBanner ? banner : backdrop;
+    const fromLeft = drop || (filter && direction < 0);
+    const side = fromLeft ? 1 : -1;
+    const travel = inBanner ? banner.clientWidth * .25 : Math.min(innerWidth * .12, 145);
+    const height = inBanner ? 36 : 62;
+    const spin = filter ? 135 : drop ? -95 : 65;
+    const sprites = bloom ? ['flower', 'leaf', 'flower'] : ['leaf', 'seeds', 'leaf'];
+    sprites.forEach((name, i) => {
+      const node = illustration(name);
+      node.classList.add('garden-accent');
+      node.style.left = (fromLeft ? (inBanner ? 21 : 5) : (inBanner ? 79 : 95)) + '%';
+      node.style.top = (inBanner ? 59 : drop ? 72 : 33) + '%';
+      parent.append(node);
+      const dx = side * travel * (.58 + i * .21);
+      const dy = height * (i === 1 ? 1.25 : .83);
+      const frame = (x, y, rotation, scale, opacity) => ({
+        transform: `translate(${x}px,${y}px) rotate(${rotation * side}deg) scale(${scale})`, opacity
+      });
+      const lift = drop ? .35 : filter ? -.35 : -1;
+      const end = drop ? 1.35 : bloom ? -1.48 : toss ? .07 : -.12;
+      animate(node, [
+        frame(0, 0, -35, .28, 0),
+        frame(dx * .43, dy * lift, spin * .44, 1, inBanner ? .88 : .62),
+        frame(dx, dy * end, spin, .5, 0)
+      ], { duration: filter ? 490 : 610, delay: i * 54, easing: 'ease-in-out', fill: 'backwards' },
+        () => node.remove());
+    });
+  }
+
   const sync = () => {
     backdrop.classList.toggle('garden-paused', document.hidden);
     banner.classList.toggle('garden-paused', document.hidden || !visible);
@@ -183,5 +220,5 @@ export function createKitchenArt() {
     banner.remove();
     backdrop.remove();
   }
-  return { backdrop, layers: [north, south, glow], enter, select, destroy };
+  return { backdrop, layers: [north, south, glow], enter, select, react, destroy };
 }

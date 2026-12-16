@@ -37,9 +37,18 @@
   pointer-events: none;
 }
 .garden-item svg { display: block; width: 100%; height: 100%; }
+.garden-accent {
+  position: absolute;
+  width: clamp(18px, 2.2vw, 34px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: none;
+}
 .garden-banner { display: none; }
 @media (max-width: 1170px) {
   .garden-frame { opacity: .37; }
+  .menu-backdrop .garden-accent { filter: opacity(.42); }
   .login-page .garden-frame { opacity: .8; }
 }
 @media (max-width: 700px) {
@@ -58,6 +67,7 @@
     mask-image: linear-gradient(#000 86%, transparent);
   }
   .garden-banner .garden-centre { width: min(29%, 90cqh); }
+  .garden-banner .garden-accent { width: clamp(14px, 4vw, 21px); }
 }
 @supports not (mask-composite: intersect) {
   .menu-backdrop .garden-frame { opacity: .07; }

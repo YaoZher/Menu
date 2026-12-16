@@ -109,10 +109,10 @@ export function createBackgroundMotion() {
       cleanup?.();
     };
   }
-  function stop(layersOnly = false, keepEntrance = false) {
+  function stop(scope = 'all') {
     for (const [node, { animation, cleanup }] of animations) {
-      if (layersOnly && !layers.includes(node)) continue;
-      if (keepEntrance && node.dataset.art) continue;
+      if (scope === 'action' && !layers.includes(node) && !node.classList.contains('garden-accent')) continue;
+      if (scope === 'filter' && node.dataset.art) continue;
       animation.cancel();
       animations.delete(node);
       cleanup?.();
@@ -138,7 +138,7 @@ export function createBackgroundMotion() {
     // A tap during a scene entrance should only redirect the underlying layers.
     const filter = ['filter', 'tag-filter', 'review-filter'].includes(kind);
     const sameScene = canAnimate && !initial && !navigation;
-    stop(sameScene && !filter, sameScene && filter);
+    stop(!sameScene ? 'all' : filter ? 'filter' : 'action');
     const next = poses();
     layers.forEach((layer, index) => { Object.assign(layer.style, next[index]); });
     backdrop.dataset.scene = view;
@@ -147,6 +147,7 @@ export function createBackgroundMotion() {
       art.select(view, keys.get(view), direction, canAnimate && !initial ? animate : null);
     }
     if (initial || navigation) art.enter(view, direction, canAnimate ? animate : null, initial);
+    else if (canAnimate) art.react(kind, direction, animate);
     initialized = true;
     if (canAnimate) {
       const [duration, ...steps] = initial ? [820] : effects[kind];
