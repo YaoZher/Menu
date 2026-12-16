@@ -44,10 +44,9 @@
 }
 @media (max-width: 700px) {
   .menu-page .menu-hero { position: relative; overflow: hidden; }
-  .garden-frame { width: min(68vw, 330px); opacity: .27; }
-  .garden-north { top: 5%; }
-  .menu-page[data-view="menu"] .garden-north { top: 24%; }
-  .login-page .garden-frame { opacity: .5; }
+  .garden-frame { --edge: 110px; width: min(68vw, 330px); opacity: .13; }
+  .login-page .garden-frame { opacity: .32; }
+  .login-page .garden-south { --edge: 72vw; opacity: .72; }
   .garden-banner {
     display: block;
     position: absolute;
