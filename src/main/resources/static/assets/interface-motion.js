@@ -23,12 +23,37 @@ export function createInterfaceMotion() {
 
   function page(node, { direction = 1, initial = false } = {}) {
     stop();
-    if (!node?.isConnected || !node.getClientRects().length) return;
+    if (destroyed || preference.matches || !node?.isConnected || !node.getClientRects().length) return;
     const sign = direction < 0 ? -1 : 1;
-    animate(node, [
-      { opacity: .72, transform: `translate(${initial ? 0 : sign * 12}px, ${initial ? 14 : 6}px) scale(.994)` },
-      { opacity: 1, transform: 'none' }
-    ], { duration: initial ? 400 : 320 });
+    // Animate stable content slots. Their children may arrive after the request
+    // completes, and sticky navigation and sorting handles keep their geometry.
+    function reveal(target, from, duration, delay = 0, peak) {
+      if (!target) return;
+      const frames = [{ opacity: .68, transform: from }];
+      if (peak) frames.push({ opacity: 1, transform: peak, offset: .68 });
+      frames.push({ opacity: 1, transform: 'none' });
+      animate(target, frames, { duration, delay, fill: 'backwards' });
+    }
+    switch (node.id) {
+      case 'menu':
+        reveal(node.querySelector('#menu-content'), initial ? 'translateY(12px)' : `translateX(${sign * 10}px)`, 340);
+        break;
+      case 'dish-detail-view':
+        reveal(node.querySelector('#dish-detail-content'), 'translateY(22px)', 440);
+        break;
+      case 'shopping-view':
+        reveal(node.querySelector('#shopping-content'), 'translateY(-13px)', 430, 0, 'translateY(2px)');
+        break;
+      case 'review-view': {
+        const stats = node.querySelectorAll('.stat-card');
+        stats.forEach((card, index) => {
+          const order = sign > 0 ? index : stats.length - 1 - index;
+          reveal(card, 'translateY(10px) scale(.92)', 320, order * 55);
+        });
+        reveal(node.querySelector('#reviews'), `translateX(${sign * 12}px)`, 380, 65);
+        break;
+      }
+    }
   }
 
   function filter(container, { direction = 1 } = {}) {
