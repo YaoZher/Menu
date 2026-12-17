@@ -10,13 +10,23 @@
   <link rel="stylesheet" href="/assets/simple.css">
   <link rel="stylesheet" href="/assets/motion.css">
   <link rel="stylesheet" href="/assets/expressive.css">
+  <link rel="stylesheet" href="/assets/kitchen-scenes.css">
   <script type="module" src="/assets/login.js"></script>
 </head>
 <body class="login-page">
   <header class="site-header wrap"><a class="brand" href="/"><img src="/assets/mark.svg" width="38" height="38" alt=""><span>菜单</span></a><a class="subtle-link" href="/">返回菜单</a></header>
   <main class="login-main">
     <section class="login-card" aria-labelledby="login-title">
-      <h2 id="login-title">厨师登录</h2>
+      <h2 id="login-title">厨师登录
+        <svg class="chef-hat" viewBox="0 0 92 42" aria-hidden="true" focusable="false">
+          <g class="toque" stroke="#2c5a49" stroke-linejoin="round" stroke-width="2.3">
+            <path fill="#fff8db" d="M34 36 31 24Q19 22 23 12 26 5 35 10 44-4 55 9 67 6 68 17 68 24 59 25L57 36Z"/>
+            <path fill="#8dbb95" d="M33 30Q46 27 58 30L57 36H34Z"/>
+            <path d="m39 21 1 4m6-6v6m7-4-1 4" fill="none" stroke-linecap="round"/>
+          </g>
+          <path class="hat-spark" fill="#e9a641" d="M12 17Q13 24 20 25 13 26 12 33 11 26 4 25 11 24 12 17M79 4Q80 13 89 14 80 15 79 24 78 15 69 14 78 13 79 4"/>
+        </svg>
+      </h2>
       <p class="notice" id="login-notice" hidden>登录已过期，请重新登录。</p>
       <form id="login-form">
         <div class="form-stack">

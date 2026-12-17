@@ -72,3 +72,27 @@
   from { transform: translateY(3px) scaleY(.5); }
   to { transform: translateY(-3px); }
 }
+
+#login-title { display: flex; justify-content: space-between; align-items: center; }
+.chef-hat { width: 76px; height: 34px; pointer-events: none; overflow: hidden; }
+.toque, .hat-spark { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .login-card { animation: kitchen-light 520ms var(--motion-ease); }
+  .toque { animation: hat-landing 720ms 60ms ease-out backwards; }
+  .hat-spark { animation: hat-glint 550ms 440ms backwards; }
+}
+@keyframes kitchen-light {
+  from { transform: translateY(8px); opacity: .65; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes hat-landing {
+  0% { transform: translateY(-36px) rotate(-28deg); }
+  46% { transform: translateY(3px) rotate(9deg) scale(1.08,.85); }
+  72% { transform: translateY(-3px) rotate(-4deg); }
+  100% { transform: none; }
+}
+@keyframes hat-glint {
+  from { opacity: 0; transform: scale(.4); }
+  60% { opacity: 1; transform: scale(1.08); }
+  to { transform: none; }
+}
