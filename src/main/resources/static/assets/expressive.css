@@ -133,6 +133,68 @@
 @supports not (translate: -50% -50%) {
   .garden-item { transform: translate(-50%, -50%) !important; }
 }
+.garden-flight {
+  position: absolute;
+  left: clamp(22px, 25vw - 286px, 132px);
+  bottom: 37%;
+  width: 30px;
+  height: 24px;
+  pointer-events: none;
+}
+.garden-banner .garden-flight {
+  left: 25%;
+  bottom: 78%;
+  width: min(6vw, 20cqh);
+  height: min(5vw, 16cqh);
+}
+.garden-butterfly {
+  position: absolute;
+  width: 10%;
+  height: 55%;
+  left: 45%;
+  top: 24%;
+  background: #553f2e;
+  border-radius: 50%;
+  transform: rotate(24deg);
+}
+.garden-butterfly::before, .garden-butterfly::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  width: 480%;
+  height: 200%;
+  left: 50%;
+  transform-origin: left;
+  background: url('./butterfly-wing.svg') center / contain no-repeat;
+}
+.garden-butterfly::before { scale: -1 1; }
+@supports not (scale: -1 1) {
+  .garden-flight { display: none; }
+}
+@media (max-width: 1230px) {
+  .menu-backdrop .garden-flight { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garden-flight { animation: garden-flight 11s ease-in-out infinite; }
+  .garden-banner .garden-flight { animation-duration: 9s; }
+  .garden-butterfly::before, .garden-butterfly::after {
+    animation: garden-flutter .36s ease-in-out infinite alternate;
+  }
+  .garden-paused .garden-flight, .garden-paused .garden-butterfly::before,
+  .garden-paused .garden-butterfly::after { animation-play-state: paused; }
+}
+@keyframes garden-flight {
+  0%, 100% { transform: translate(-53%, 36%) rotate(7deg); }
+  18% { transform: translate(4%, -15%) rotate(-16deg); }
+  36% { transform: translate(79%, 46%) rotate(16deg); }
+  52% { transform: translate(100%, 24%) rotate(-33deg); }
+  73% { transform: translate(10%, 82%) rotate(-62deg); }
+  90% { transform: translate(-65%, 61%) rotate(-38deg); }
+}
+@keyframes garden-flutter {
+  from { transform: scaleX(.3) skewY(-12deg); }
+  to { transform: scaleX(1); }
+}
 .garden-steam {
   fill: none;
   stroke: #57826c;

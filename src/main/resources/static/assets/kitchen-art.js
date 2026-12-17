@@ -6,6 +6,12 @@ function group(className) {
   return node;
 }
 
+function butterfly() {
+  const flight = group('garden-flight');
+  flight.append(group('garden-butterfly'));
+  return flight;
+}
+
 function illustration(name) {
   const svg = document.createElementNS(svgNS, 'svg');
   svg.setAttribute('viewBox', '0 0 200 200');
@@ -107,6 +113,7 @@ export function createKitchenArt() {
     ['tomato', 19, 83, 37, 12], ['flower', 28, 60, 11, 6], ['seeds', 38, 74, 10, -4],
     ['leaf', 9, 22, 13, -38], ['seeds', 23, 42, 9, 4], ['flower', 45, 96, 9, 13]
   ]);
+  backdrop.append(butterfly());
   document.body.prepend(backdrop);
 
   // Attach the panorama to the scrolling header so it leaves the screen with the hero.
@@ -129,6 +136,7 @@ export function createKitchenArt() {
       ['flower', 50, 50, 0, 0], ['flower', 50, 50, 0, 0],
       ['bowl', 50, 50, 0, 0]
     ]);
+    banner.append(butterfly());
     hero.append(banner, ribbon);
   }
   const focus = [north.querySelector('[data-art="citrus"]'), south.querySelector('[data-art="tomato"]')];
@@ -157,7 +165,7 @@ export function createKitchenArt() {
       let order = 0;
       for (const item of parent.children) {
         const motif = item.dataset.art;
-        if (motif === 'bank' || (!initial && focus.includes(item))) continue;
+        if (!motif || motif === 'bank' || (!initial && focus.includes(item))) continue;
         const sprout = motif === 'herb' || motif === 'leaf';
         const transform = sprout ? 'rotate(' + (sign * 36) + 'deg) scale(.4)'
           : 'translate(' + (sign * 24) + '%, 46%) rotate(' + (-sign * 45) + 'deg) scale(.3)';
