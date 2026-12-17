@@ -31,3 +31,21 @@
   83% { transform: translateY(-2px) rotate(-2deg); }
   100% { transform: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .recipe-sheet { animation: unfold-recipe 410ms var(--motion-ease) backwards; }
+  .pencil { animation: write-recipe 780ms ease-in-out backwards; }
+  .pencil-line { stroke-dasharray: 28; animation: draw-recipe 430ms 340ms ease-in-out backwards; }
+}
+@keyframes unfold-recipe {
+  from { transform: rotate(-28deg) scaleX(.2); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes write-recipe {
+  0% { transform: translate(16px,-18px) rotate(30deg); opacity: 0; }
+  42% { transform: translate(-18px,2px) rotate(-5deg); opacity: 1; }
+  59% { transform: translate(-13px,-2px); }
+  76% { transform: translate(-7px,3px) rotate(6deg); }
+  100% { transform: none; }
+}
+@keyframes draw-recipe { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
