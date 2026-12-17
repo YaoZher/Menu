@@ -20,6 +20,13 @@ const compositions = {
   login: [[-5, 6, 4, 1.05], [5, -6, 0, 1.16], [0, 4, 0, 1.08]]
 };
 
+// Travel is vertical for the basket, horizontal for the notebook, radial for the cloche.
+const sceneMoves = {
+  shopping: [680, [0, -5, -3, .025, .06], [0, 1.5, 1, -.01, .02]],
+  review: [630, [6, 0, -6, -.035, -.04]],
+  detail: [640, [0, -2, 3, .09, .10]]
+};
+
 // Offsets from the resting composition: x, y, rotation, scale and light.
 // Short actions return to rest. Only navigation and filters change the resting pose.
 const effects = {
@@ -150,7 +157,8 @@ export function createBackgroundMotion() {
     else if (canAnimate) art.react(kind, direction, animate);
     initialized = true;
     if (canAnimate) {
-      const [duration, ...steps] = initial ? [820] : effects[kind];
+      const move = navigation ? sceneMoves[view] : null;
+      const [duration, ...steps] = initial ? [820] : move || effects[kind];
       const peaks = steps.map(step => poses(step, direction));
       const entrance = initial ? poses([4, 3, 7, -.045], direction) : null;
       layers.forEach((layer, index) => {

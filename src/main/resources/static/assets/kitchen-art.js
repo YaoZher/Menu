@@ -64,7 +64,27 @@ const reviews = {
   APPROVED: ['pod', 'citrus'], REJECTED: ['tomato', 'carrot'], ALL: ['mushroom', 'pod']
 };
 
-function changeIngredient(item, name, direction, animate, delay) {
+// Corner ingredients echo the small illustration in the corresponding toolbar.
+function arrival(view, direction) {
+  const pose = (x, y, angle, scale, opacity, offset) => ({
+    translate: (x * direction) + '% ' + y + '%', rotate: (angle * direction) + 'deg',
+    scale: String(scale), opacity, offset
+  });
+  const rest = pose(0, 0, 0, 1, 1, 1);
+  switch (view) {
+    case 'shopping':
+      return [pose(8, -78, -24, .76, 0, 0), pose(0, 7, 4, '1.05 .93', 1, .57),
+        pose(0, -4, -2, 1, 1, .79), rest];
+    case 'review':
+      return [pose(55, 0, -17, '.15 1', 0, 0), pose(-3, 0, 2, '1.05 1', 1, .72), rest];
+    case 'detail':
+      return [pose(0, 6, 6, 1.48, 0, 0), pose(0, -2, -2, .95, 1, .72), rest];
+    default:
+      return [pose(55, 42, 64, .44, 0, 0), pose(0, -5, -6, 1.06, 1, .68), rest];
+  }
+}
+
+function changeIngredient(item, name, direction, animate, delay, view = 'menu') {
   if (item.dataset.art === name) return;
   const old = item.firstElementChild;
   item.dataset.art = name;
@@ -80,11 +100,10 @@ function changeIngredient(item, name, direction, animate, delay) {
   animate(old, [{ opacity: 1 }, {
     opacity: 0, translate: (-direction * 50) + '% -28%', rotate: (-direction * 50) + 'deg', scale: '.4'
   }], { duration: 255, easing: 'ease-in' }, () => old.remove());
-  animate(svg, [
-    { opacity: 0, translate: (direction * 55) + '% 42%', rotate: (direction * 64) + 'deg', scale: '.44' },
-    { opacity: 1, translate: '0 -5%', rotate: (-direction * 6) + 'deg', scale: '1.06', offset: .68 },
-    { opacity: 1, translate: '0 0', rotate: '0deg', scale: '1' }
-  ], { duration: 620, delay, fill: 'backwards', easing: 'cubic-bezier(.24,.55,.31,1)' });
+  animate(svg, arrival(view, direction), {
+    duration: 620, delay, fill: 'backwards',
+    easing: view === 'shopping' ? 'ease-in-out' : 'cubic-bezier(.24,.55,.31,1)'
+  });
 }
 
 export function createKitchenArt() {
@@ -149,7 +168,7 @@ export function createKitchenArt() {
     if (view === 'menu' && Object.hasOwn(categories, category)) drawings = categories[category];
     if (view === 'review' && Object.hasOwn(reviews, key)) drawings = reviews[key];
     focus.forEach((item, i) => changeIngredient(item, drawings[i], i ? -direction : direction,
-      animate, 70 + i * 85));
+      animate, 70 + i * 85, view));
     if (centre && view === 'menu') {
       const compact = ribbon.classList.contains('is-compact');
       changeIngredient(centre, drawings[2], direction, !compact && banner.clientHeight ? animate : null, 50);
