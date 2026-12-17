@@ -49,3 +49,26 @@
   100% { transform: none; }
 }
 @keyframes draw-recipe { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
+
+.serving-lid { transform: rotate(26deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .serving-dish { animation: serve-meal 470ms 160ms var(--motion-ease) backwards; }
+  .serving-lid { animation: lift-lid 760ms cubic-bezier(.46,0,.21,1) backwards; }
+  .serving-steam { animation: meal-steam 2.5s .46s ease-in-out infinite backwards; }
+}
+@keyframes serve-meal {
+  from { opacity: 0; transform: scale(.55); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lift-lid {
+  0%, 13% { transform: translate(-29px, 1px) rotate(0) scale(2, 1.37); }
+  53% { transform: translate(-11px,-12px) rotate(16deg) scale(1.35,1); }
+  84% { transform: translate(1px, 1px) rotate(30deg); }
+  100% { transform: rotate(26deg); }
+}
+@keyframes meal-steam {
+  0%, 100% { opacity: 0; }
+  42% { opacity: .88; }
+  from { transform: translateY(3px) scaleY(.5); }
+  to { transform: translateY(-3px); }
+}

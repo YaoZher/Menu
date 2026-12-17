@@ -72,7 +72,23 @@
     </div>
   </main>
   <main class="wrap app-view dish-detail-view dish-detail-main" id="dish-detail-view" aria-label="菜品详情" tabindex="-1" hidden>
-    <div class="detail-toolbar"><button type="button" class="text-button" id="detail-back">← 菜单</button></div>
+    <div class="detail-toolbar"><button type="button" class="text-button" id="detail-back">← 菜单</button>
+      <svg class="kitchen-scene serving" viewBox="0 0 168 54" aria-hidden="true" focusable="false">
+        <use href="/assets/kitchen.svg#sprigs" width="168" height="54"/>
+        <g class="serving-dish">
+          <use href="/assets/kitchen.svg#bowl" x="54" y="2" width="44" height="44"/>
+          <path class="serving-steam" d="M67 15q3-2 0-5t1-6m6 10q4-3 1-5t1-5" stroke="#62927b" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </g>
+        <path fill="#d39846" d="M48 41h66q-5 6-11 6H61q-9 0-13-6"/>
+        <g class="serving-lid">
+          <path fill="#bde0ba" stroke="#285a4a" stroke-width="2" d="M95 36Q95 17 105 16T115 36Z"/>
+          <path fill="#69a080" d="M105 17q9 1 9 18h-10q6-7 1-18"/>
+          <path d="M98 28q0-5 4-7" stroke="#fff5d5" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="105" cy="14" r="3.5" fill="#e4a249"/>
+          <path d="M93 36h24" stroke="#285a4a" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
     <div id="dish-detail-content" aria-live="polite"></div>
   </main>
   <main class="shopping-main wrap app-view" id="shopping-view" aria-labelledby="shopping-heading" tabindex="-1" hidden>
