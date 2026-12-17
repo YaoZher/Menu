@@ -143,4 +143,27 @@
     <path fill="#c9523f" d="M84 37C88 13 120 15 119 38 111 49 91 46 84 37"/>
     <path fill="#ffb372" d="M89 34Q96 19 107 27Z"/>
   </symbol>
+  <symbol id="sprigs" viewBox="0 0 168 54">
+    <path fill="#deead2" d="M21 41Q41 36 55 29T85 11Q99 12 115 28T152 41Z"/>
+    <g stroke="#769d76" stroke-linecap="round" fill="none" stroke-width="1.7">
+      <path d="M8 42H47M118 42H158M43 41Q29 37 22 23M122 41Q139 34 142 23"/>
+    </g>
+    <path fill="#549271" d="M27 31Q15 29 16 18 26 20 27 31M33 37Q25 38 21 34 26 31 33 37M135 33Q134 21 144 18 145 27 135 33M128 38Q136 31 145 35 139 40 128 38"/>
+    <path fill="#8eb567" d="M33 36Q29 24 34 19 42 28 33 36M40 38Q37 29 46 25 47 33 40 38M125 39Q119 27 127 22 131 33 125 39"/>
+    <g fill="#dd9a43">
+      <circle cx="43" cy="15" r="2.3"/><circle cx="53" cy="21" r="1.5"/><circle cx="14" cy="34" r="1.5"/>
+      <path d="M116 9Q117 15 123 16 117 17 116 23 115 17 109 16 115 15 116 9"/>
+    </g>
+    <ellipse cx="84" cy="46" rx="44" ry="3.5" fill="#cbd7bb"/>
+  </symbol>
+  <symbol id="basket" viewBox="0 0 68 54">
+    <path fill="#af6034" d="M4 25H64L58 42Q57 47 51 47H17Q11 47 10 42Z"/>
+    <path fill="#e59b4c" d="M7 26H61L55 41Q54 44 49 44H18Q14 44 13 41Z"/>
+    <g fill="none" stroke="#a96736" stroke-width="2" stroke-linecap="round">
+      <path d="M12 33H58M14 39H55M18 30 22 44M28 30 30 44M40 30 38 44M50 30 46 44"/>
+    </g>
+    <path stroke="#926338" stroke-width="2" fill="#f9ca76" d="M5 23H63Q67 23 66 27L65 29H3Q0 23 5 23Z"/>
+    <path fill="none" stroke="#25584a" stroke-width="4" stroke-linecap="round" d="M14 26Q34 -13 54 26"/>
+    <g fill="#fff7c6"><circle cx="14" cy="26" r="1.6"/><circle cx="54" cy="26" r="1.6"/></g>
+  </symbol>
 </svg>

@@ -1,0 +1,33 @@
+/* These small illustrations only occupy free space in an existing toolbar. */
+.kitchen-scene {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 180px;
+  height: 44px;
+  margin-left: auto;
+  pointer-events: none;
+  overflow: hidden;
+}
+.kitchen-scene use, .kitchen-scene g {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .market-haul { animation: basket-arrive 650ms cubic-bezier(.19,.77,.29,1) backwards; }
+  .market-crop { animation: produce-drop 480ms 140ms cubic-bezier(.33,0,.59,1) backwards; }
+  .market-crop:nth-child(2) { animation-delay: 220ms; }
+  .market-crop:nth-child(3) { animation-delay: 310ms; }
+}
+@keyframes basket-arrive {
+  0% { transform: translateX(80px) rotate(13deg); opacity: 0; }
+  63% { transform: translateX(-4px) rotate(-5deg); opacity: 1; }
+  83% { transform: translateX(2px) rotate(2deg); }
+  100% { transform: none; }
+}
+@keyframes produce-drop {
+  0% { transform: translateY(-36px) rotate(-30deg); }
+  66% { transform: translateY(4px) rotate(5deg); }
+  83% { transform: translateY(-2px) rotate(-2deg); }
+  100% { transform: none; }
+}

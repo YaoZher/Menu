@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="/assets/motion.css">
   <link rel="stylesheet" href="/assets/ordering.css">
   <link rel="stylesheet" href="/assets/expressive.css">
+  <link rel="stylesheet" href="/assets/kitchen-scenes.css">
   <link rel="stylesheet" href="/assets/menu-sort.css">
   <link rel="stylesheet" href="/assets/dish-editor.css">
   <link rel="stylesheet" href="/assets/menu-catalog.css">
@@ -75,7 +76,18 @@
     <div id="dish-detail-content" aria-live="polite"></div>
   </main>
   <main class="shopping-main wrap app-view" id="shopping-view" aria-labelledby="shopping-heading" tabindex="-1" hidden>
-    <div class="page-heading"><h1 id="shopping-heading">待采购 <span id="shopping-count" class="page-count">0</span></h1><button type="button" class="icon-button" id="refresh-shopping" aria-label="刷新待采购" title="刷新"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#refresh"/></svg></button></div>
+    <div class="page-heading"><h1 id="shopping-heading">待采购 <span id="shopping-count" class="page-count">0</span></h1>
+      <svg class="kitchen-scene market" viewBox="0 0 168 54" aria-hidden="true" focusable="false">
+        <use href="/assets/kitchen.svg#sprigs" width="168" height="54"/>
+        <g class="market-haul">
+          <use class="market-crop" href="/assets/kitchen.svg#carrot" x="86" y="0" width="33" height="33"/>
+          <use class="market-crop" href="/assets/kitchen.svg#tomato" x="54" y="8" width="27" height="27"/>
+          <use class="market-crop" href="/assets/kitchen.svg#pod" x="71" y="5" width="29" height="29"/>
+          <use href="/assets/kitchen.svg#basket" x="50" width="68" height="54"/>
+        </g>
+      </svg>
+      <button type="button" class="icon-button" id="refresh-shopping" aria-label="刷新待采购" title="刷新"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#refresh"/></svg></button>
+    </div>
     <div id="shopping-content" aria-live="polite" aria-busy="false"></div>
   </main>
   <main class="chef-main wrap app-view" id="review-view" aria-label="审核" tabindex="-1" hidden>
