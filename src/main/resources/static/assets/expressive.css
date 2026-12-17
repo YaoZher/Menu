@@ -45,7 +45,7 @@
   opacity: 0;
   pointer-events: none;
 }
-.garden-banner { display: none; }
+.garden-banner, .garden-ribbon { display: none; }
 @media (max-width: 1170px) {
   .garden-frame { opacity: .37; }
   .menu-backdrop .garden-accent { filter: opacity(.42); }
@@ -91,7 +91,42 @@
   .garden-banner [data-art="tomato"], .garden-banner [data-art="citrus"] { --limit: 48cqh; }
   .garden-banner .garden-centre { --limit: 86cqh; }
   .garden-banner .garden-accent { width: clamp(14px, 4vw, 21px); }
+  /* The last 24px stay above the navigation when the panorama scrolls away. */
+  .garden-ribbon {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--hero-compact);
+    overflow: hidden;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    background: linear-gradient(90deg, #d7e8d7, #fff6dd 50%, #d7e8d7);
+    transition: visibility .2s, opacity .2s;
+  }
+  .garden-ribbon.is-compact { opacity: 1; visibility: visible; }
+  .garden-ribbon .garden-item { width: 23px; }
+  .garden-ribbon .garden-item:nth-child(1) { margin-left: -38px; }
+  .garden-ribbon .garden-item:nth-child(2) { margin-left: 38px; }
+  .garden-ribbon .garden-item:nth-child(3) { margin-left: -62px; width: 14px; }
+  .garden-ribbon .garden-item:nth-child(4) { margin-left: 62px; width: 14px; }
+  .garden-ribbon .garden-accent { width: 13px; }
+  .garden-ribbon:not(.is-compact) .garden-item svg,
+  .garden-ribbon:not(.is-compact) .garden-steam { animation-play-state: paused; }
+  .menu-page .garden-frame { opacity: .07; }
 }
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+    .garden-banner::before, .garden-banner::after {
+      animation: garden-depth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px calc(var(--hero-expanded) - var(--hero-compact));
+    }
+    .garden-banner::before { --drift: 38%; }
+    .garden-banner::after { --drift: 14%; }
+  }
+}
+@keyframes garden-depth { to { transform: translateY(var(--drift)); } }
 @supports not (mask-composite: intersect) {
   .menu-backdrop .garden-frame { opacity: .07; }
 }

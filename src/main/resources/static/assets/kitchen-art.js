@@ -112,6 +112,7 @@ export function createKitchenArt() {
   // Attach the panorama to the scrolling header so it leaves the screen with the hero.
   const hero = document.querySelector('.menu-hero');
   const banner = group('garden-banner');
+  const ribbon = group('garden-ribbon');
   if (hero) {
     banner.inert = true;
     arrange(banner, [
@@ -122,10 +123,17 @@ export function createKitchenArt() {
       ['flower', 6, 74, 8, -8], ['flower', 94, 72, 8, 20],
       ['bowl', 50, 51, 29, -3]
     ]);
-    hero.append(banner);
+    ribbon.inert = true;
+    arrange(ribbon, [
+      ['herb', 50, 50, 0, 53], ['herb', 50, 50, 0, -148],
+      ['flower', 50, 50, 0, 0], ['flower', 50, 50, 0, 0],
+      ['bowl', 50, 50, 0, 0]
+    ]);
+    hero.append(banner, ribbon);
   }
   const focus = [north.querySelector('[data-art="citrus"]'), south.querySelector('[data-art="tomato"]')];
   const centre = banner.querySelector('[data-art="bowl"]');
+  const miniature = ribbon.querySelector('[data-art="bowl"]');
   centre?.classList.add('garden-centre');
   function select(view, key, direction, animate) {
     const category = String(key).split(':')[0];
@@ -135,7 +143,9 @@ export function createKitchenArt() {
     focus.forEach((item, i) => changeIngredient(item, drawings[i], i ? -direction : direction,
       animate, 70 + i * 85));
     if (centre && view === 'menu') {
-      changeIngredient(centre, drawings[2], direction, banner.clientHeight ? animate : null, 50);
+      const compact = ribbon.classList.contains('is-compact');
+      changeIngredient(centre, drawings[2], direction, !compact && banner.clientHeight ? animate : null, 50);
+      changeIngredient(miniature, drawings[2], direction, compact ? animate : null, 0);
     }
   }
   function enter(view, direction, animate, initial) {
@@ -169,18 +179,20 @@ export function createKitchenArt() {
     const toss = ['shopping-add', 'editor-add', 'recipe'].includes(kind);
     if (!filter && !drop && !bloom && !toss) return;
     const inBanner = visible && banner.clientHeight > 0 && banner.getBoundingClientRect().bottom > 68;
-    const parent = inBanner ? banner : backdrop;
+    const compact = ribbon.classList.contains('is-compact') && ribbon.clientHeight > 0;
+    const parent = compact ? ribbon : inBanner ? banner : backdrop;
     const fromLeft = drop || (filter && direction < 0);
     const side = fromLeft ? 1 : -1;
-    const travel = inBanner ? banner.clientWidth * .25 : Math.min(innerWidth * .12, 145);
-    const height = inBanner ? 36 : 62;
+    const travel = compact ? ribbon.clientWidth * .18 : inBanner ? banner.clientWidth * .21 : Math.min(innerWidth * .12, 145);
+    const height = compact ? 3 : inBanner ? Math.min(36, banner.clientHeight * .27) : 62;
     const spin = filter ? 135 : drop ? -95 : 65;
     const sprites = bloom ? ['flower', 'leaf', 'flower'] : ['leaf', 'seeds', 'leaf'];
     sprites.forEach((name, i) => {
       const node = illustration(name);
       node.classList.add('garden-accent');
-      node.style.left = (fromLeft ? (inBanner ? 21 : 5) : (inBanner ? 79 : 95)) + '%';
-      node.style.top = (inBanner ? 59 : drop ? 72 : 33) + '%';
+      const inset = compact ? 15 : inBanner ? 21 : 5;
+      node.style.left = (fromLeft ? inset : 100 - inset) + '%';
+      node.style.top = (compact ? 50 : inBanner ? 59 : drop ? 72 : 33) + '%';
       parent.append(node);
       const dx = side * travel * (.58 + i * .21);
       const dy = height * (i === 1 ? 1.25 : .83);
@@ -201,14 +213,16 @@ export function createKitchenArt() {
   const sync = () => {
     backdrop.classList.toggle('garden-paused', document.hidden);
     banner.classList.toggle('garden-paused', document.hidden || !visible);
+    ribbon.classList.toggle('garden-paused', document.hidden);
   };
   // The sticky header can remain on screen even after its illustration is fully clipped.
   let observer;
   if (hero && 'IntersectionObserver' in window) {
     observer = new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio > 0;
+      visible = entry.intersectionRatio >= .001;
+      ribbon.classList.toggle('is-compact', entry.boundingClientRect.height > 0 && entry.intersectionRatio < .25);
       sync();
-    }, { threshold: .001 });
+    }, { threshold: [.001, .25] });
     observer.observe(banner);
   }
   document.addEventListener('visibilitychange', sync);
@@ -217,6 +231,7 @@ export function createKitchenArt() {
     observer?.disconnect();
     document.removeEventListener('visibilitychange', sync);
     banner.remove();
+    ribbon.remove();
     backdrop.remove();
   }
   return { backdrop, layers: [north, south, glow], enter, select, react, destroy };
