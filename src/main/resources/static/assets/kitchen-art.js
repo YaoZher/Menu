@@ -115,13 +115,12 @@ export function createKitchenArt() {
   if (hero) {
     banner.inert = true;
     arrange(banner, [
-      ['bank', 11, 67, 78, 180], ['bank', 94, 14, 75, 0],
-      ['herb', 10, 33, 30, 32], ['herb', 91, 62, 32, 200],
-      ['citrus', 9, 79, 24, -22], ['tomato', 90, 11, 25, -23],
-      ['leaf', 33, 71, 10, 83], ['leaf', 65, 29, 9, -19],
-      ['seeds', 35, 23, 7, 20], ['seeds', 70, 78, 7, -10],
-      ['flower', 22, 62, 9, -8], ['flower', 77, 39, 8, 20],
-      ['bowl', 50, 51, 29, -4]
+      ['herb', 9, 47, 29, -26], ['herb', 91, 47, 29, -69],
+      ['citrus', 16, 68, 19, -22], ['tomato', 84, 66, 20, 9],
+      ['leaf', 30, 74, 8, 74], ['leaf', 70, 72, 8, -3],
+      ['seeds', 27, 38, 6, 20], ['seeds', 74, 44, 6, -10],
+      ['flower', 6, 74, 8, -8], ['flower', 94, 72, 8, 20],
+      ['bowl', 50, 51, 29, -3]
     ]);
     hero.append(banner);
   }

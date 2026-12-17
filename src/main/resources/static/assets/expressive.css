@@ -63,10 +63,33 @@
     pointer-events: none;
     overflow: hidden;
     container-type: size;
-    background: linear-gradient(116deg, #e5f0db, #fff6df 50%, #e0edd8);
-    mask-image: linear-gradient(#000 86%, transparent);
+    background: linear-gradient(#f9efd5, #fff8df 45%, #eff2da);
+    mask-image: linear-gradient(#000 89%, transparent);
   }
-  .garden-banner .garden-centre { width: min(29%, 90cqh); }
+  .garden-banner::before, .garden-banner::after {
+    content: "";
+    position: absolute;
+  }
+  .garden-banner::before {
+    width: min(34%, 92cqh);
+    aspect-ratio: 1;
+    top: 6%;
+    left: 50%;
+    translate: -50%;
+    border-radius: 50%;
+    background: linear-gradient(#ffda82, #fff1bb 65%);
+    box-shadow: 0 0 0 6px #fff7d980, 0 0 36px #ffcc6455;
+  }
+  .garden-banner::after {
+    inset: 0;
+    background: url('./garden-hills.svg') center / 100% 100% no-repeat;
+  }
+  .garden-banner > * { z-index: 1; }
+  /* A wide, short phone can have just 100px for the whole landscape. */
+  .garden-banner .garden-item { width: min(var(--size), var(--limit, 22cqh)); }
+  .garden-banner [data-art="herb"] { --limit: 69cqh; }
+  .garden-banner [data-art="tomato"], .garden-banner [data-art="citrus"] { --limit: 48cqh; }
+  .garden-banner .garden-centre { --limit: 86cqh; }
   .garden-banner .garden-accent { width: clamp(14px, 4vw, 21px); }
 }
 @supports not (mask-composite: intersect) {
