@@ -12,7 +12,7 @@ test('other dishes keep their existing cover even when IDs match or names overla
   }
 });
 
-test('the short ribs GLB contains triangle geometry and all textures locally', async () => {
+test('the short ribs GLB stays low-poly with all textures embedded', async () => {
   const glb = await readFile(new URL('wine-ribs.glb', assets));
   assert.equal(glb.toString('ascii', 0, 4), 'glTF');
   assert.equal(glb.readUInt32LE(4), 2);
@@ -21,8 +21,16 @@ test('the short ribs GLB contains triangle geometry and all textures locally', a
   const end = 20 + glb.readUInt32LE(12);
   const data = JSON.parse(glb.toString('utf8', 20, end));
   assert.equal(glb.toString('ascii', end + 4, end + 8), 'BIN\x00');
-  assert.ok(data.meshes.some(mesh => mesh.primitives.some(p =>
-    (p.mode ?? 4) === 4 && data.accessors[p.attributes.POSITION].count >= 3)));
+  let triangles = 0;
+  for (const mesh of data.meshes) {
+    for (const p of mesh.primitives) {
+      assert.equal(p.mode ?? 4, 4);
+      const { count } = data.accessors[p.indices ?? p.attributes.POSITION];
+      assert.equal(count % 3, 0);
+      triangles += count / 3;
+    }
+  }
+  assert.ok(triangles > 0 && triangles <= 6000, `Short ribs have ${triangles} triangles`);
   assert.ok(data.buffers.every(buffer => !buffer.uri));
   assert.ok(data.images.length > 0);
   for (const img of data.images) {
@@ -31,9 +39,14 @@ test('the short ribs GLB contains triangle geometry and all textures locally', a
   }
 });
 
-test('static dish preview ships alongside the model', async () => {
+test('static dish preview preserves transparency around the pot', async () => {
   const poster = await readFile(new URL('wine-ribs.webp', assets));
   assert.equal(poster.toString('ascii', 0, 4), 'RIFF');
   assert.equal(poster.toString('ascii', 8, 12), 'WEBP');
   assert.equal(poster.readUInt32LE(4) + 8, poster.length);
+  // Extended and lossless WebP store their alpha flags in different headers.
+  const format = poster.toString('ascii', 12, 16);
+  const alpha = (format === 'VP8X' && (poster[20] & 0x10)) ||
+    (format === 'VP8L' && (poster[24] & 0x10));
+  assert.ok(alpha, 'Expected a transparent WebP preview');
 });
