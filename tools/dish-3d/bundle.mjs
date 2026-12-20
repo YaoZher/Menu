@@ -12,7 +12,7 @@ const { outputFiles } = await build({
     contents: `
       export {
         Box3, CanvasTexture, DirectionalLight, HemisphereLight, Mesh, MeshBasicMaterial,
-        PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Scene, Vector3, WebGLRenderer
+        PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Scene, TextureLoader, WebGLRenderer
       } from 'three';
       export { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       export { OrbitControls } from 'three/addons/controls/OrbitControls.js';
