@@ -1,7 +1,6 @@
 import {
-  CanvasTexture, DirectionalLight, GLTFLoader, HemisphereLight, Mesh,
-  MeshBasicMaterial, OrbitControls, PCFSoftShadowMap, PerspectiveCamera,
-  PlaneGeometry, Scene, TextureLoader, WebGLRenderer
+  DirectionalLight, GLTFLoader, HemisphereLight, OrbitControls, PCFSoftShadowMap,
+  PerspectiveCamera, Scene, TextureLoader, WebGLRenderer
 } from './vendor/three-viewer.js';
 
 function disposeScene(scene) {
@@ -23,23 +22,6 @@ function disposeScene(scene) {
   }
 }
 
-function contactShadow() {
-  const disk = document.createElement('canvas');
-  disk.width = disk.height = 128;
-  const ctx = disk.getContext('2d');
-  const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gradient.addColorStop(0, '#251506aa');
-  gradient.addColorStop(.65, '#25150688');
-  gradient.addColorStop(.8, '#25150626');
-  gradient.addColorStop(1, '#25150600');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 128, 128);
-  const plane = new Mesh(new PlaneGeometry(4.6, 4.6),
-    new MeshBasicMaterial({ map: new CanvasTexture(disk), transparent: true, depthWrite: false }));
-  plane.rotation.x = -Math.PI / 2;
-  return plane;
-}
-
 function light(scene) {
   const key = new DirectionalLight(0xffe6ca, 2.65);
   key.position.set(-3, 5, 3);
@@ -54,7 +36,7 @@ function light(scene) {
   scene.add(key, edge, new HemisphereLight(0xfff8ef, 0xc0ac9c, 1.65));
 }
 
-// The model is authored in table coordinates, with a radius of about two units.
+// The model is centered on the Y axis with a radius of about two units.
 export async function mountDish(canvas, url, signal, onContextLost) {
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error('Model unavailable');
@@ -69,7 +51,7 @@ export async function mountDish(canvas, url, signal, onContextLost) {
   const scene = new Scene();
   scene.add(model.scene);
   const camera = new PerspectiveCamera(32, 1, .1, 40);
-  camera.position.set(2.15, 6.08, 5.96);
+  camera.position.set(2.06, 5.3, 6.42);
   let renderer, controls, observer;
   let frame = 0;
   function render() {
@@ -104,7 +86,6 @@ export async function mountDish(canvas, url, signal, onContextLost) {
     model.scene.traverse(node => {
       if (node.isMesh) node.castShadow = node.receiveShadow = true;
     });
-    scene.add(contactShadow());
     light(scene);
     renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -114,7 +95,7 @@ export async function mountDish(canvas, url, signal, onContextLost) {
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;
     controls = new OrbitControls(camera, canvas);
-    controls.target.set(0, .52, 0);
+    controls.target.set(0, .49, 0);
     controls.enablePan = false;
     controls.minDistance = 3.65;
     controls.maxDistance = 11;

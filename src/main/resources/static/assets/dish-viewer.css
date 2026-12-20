@@ -16,10 +16,7 @@
   border-radius: 15px;
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at 45% 28%, #fff7d67d, transparent 74%),
-    radial-gradient(ellipse at center, transparent 45%, #532f1938),
-    url('./models/oak.svg') center / cover, #d7ad7f;
+  background: transparent;
 }
 .dish-media .dish-detail-cover, .dish-media .dish-detail-cover:has(> .bowl-icon),
 .dish-media .model-poster, .dish-canvas {
