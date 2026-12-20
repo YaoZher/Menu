@@ -1,0 +1,12 @@
+{
+  "name": "menu-dish-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node bundle.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "three": "0.180.0"
+  }
+}
