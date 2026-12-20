@@ -28,6 +28,8 @@ export function dishMedia(dish, cover) {
     eager: true, onError: () => poster.remove()
   });
   poster.classList.add('model-poster');
+  const stage = element('div', 'model-stage');
+  stage.append(cover, poster);
   const toggle = button('查看 3D', '查看' + dish.name + '的 3D 模型');
   toggle.classList.add('model-toggle');
   const label = element('span', 'model-label');
@@ -38,7 +40,7 @@ export function dishMedia(dish, cover) {
   tools.append(less, reset, more);
   tools.hidden = true;
   label.setAttribute('role', 'status');
-  media.append(cover, poster, label, tools, toggle);
+  media.append(stage, toggle, label, tools);
 
   let session = null;
   function idle() {
@@ -75,7 +77,7 @@ export function dishMedia(dish, cover) {
     session = { controller, canvas };
     closeActive = close;
     media.dataset.model = 'loading';
-    media.prepend(canvas);
+    stage.prepend(canvas);
     label.textContent = '加载中…';
     toggle.textContent = '取消';
     toggle.setAttribute('aria-label', '取消加载');
