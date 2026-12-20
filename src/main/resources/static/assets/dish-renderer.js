@@ -96,7 +96,7 @@ export async function mountDish(canvas, url, signal, onContextLost) {
     controls?.dispose();
     disposeScene(scene);
     renderer?.dispose();
-    renderer?.forceContextLoss();
+    if (renderer && !renderer.getContext().isContextLost()) renderer.forceContextLoss();
   }
   try {
     // GLTF parsing cannot be aborted, so dispose even if navigation won the race.
