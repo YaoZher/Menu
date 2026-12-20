@@ -3,6 +3,7 @@ import { getNoteLines, insertNoteMarker, renderNoteContent } from './notes.js';
 import { ImageValidationError, prepareUploadImage, validateImageDimensions, extractVideoUrl } from './submission-input.js';
 import { createTagPicker, loadTagCatalog, matchesTagFilters, renderTagChips } from './tags.js';
 import { createDishImage } from './dish-image.js';
+import { closeDishViewer, dishMedia } from './dish-viewer.js';
 import { createMenuSorter } from './menu-sort.js';
 import { captureBackground, signalBackground } from './background-motion.js';
 
@@ -182,6 +183,7 @@ function renderDishDetail(dish) {
   const detail = $('#dish-detail-content');
   detail.setAttribute('aria-busy', 'false');
   if (!dish) {
+    closeDishViewer();
     renderedDetail = null;
     detail.replaceChildren(emptyState({ title: '菜品已移除', actionText: '返回菜单', action: () => {
       document.dispatchEvent(new CustomEvent('menu:open-menu'));
@@ -194,6 +196,7 @@ function renderDishDetail(dish) {
     updateShoppingButtons();
     return;
   }
+  closeDishViewer();
   renderedDetail = fingerprint;
   const article = element('article', 'dish-detail dish-detail-layout');
   const body = element('div', 'dish-detail-body');
@@ -221,7 +224,7 @@ function renderDishDetail(dish) {
   remove.addEventListener('click', () => openDelete(dish));
   actions.append(edit, remove, makeShoppingButton(dish));
   body.append(actions);
-  article.append(makeCover(dish, 'dish-detail-cover', true), body);
+  article.append(dishMedia(dish, makeCover(dish, 'dish-detail-cover', true)), body);
   detail.replaceChildren(article);
 }
 

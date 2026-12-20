@@ -8,6 +8,7 @@ export function element(tag, className, text) {
   return node;
 }
 const actionPaths = {
+  cube: 'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10',
   plus: 'M12 5v14M5 12h14',
   edit: 'm14 5 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14ZM4 20h16',
   trash: 'M3 6h18M9 6V3h6v3M5 6l1 14h12l1-14M10 10v6M14 10v6',
