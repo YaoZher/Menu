@@ -51,7 +51,7 @@ export async function mountDish(canvas, url, signal, onContextLost) {
   const scene = new Scene();
   scene.add(model.scene);
   const camera = new PerspectiveCamera(32, 1, .1, 40);
-  camera.position.set(2.06, 5.3, 6.42);
+  camera.position.set(3.28, 5.49, 5.77);
   let renderer, controls, observer;
   let frame = 0;
   function render() {
