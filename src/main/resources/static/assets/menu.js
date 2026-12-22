@@ -224,7 +224,7 @@ function renderDishDetail(dish) {
   remove.addEventListener('click', () => openDelete(dish));
   actions.append(edit, remove, makeShoppingButton(dish));
   body.append(actions);
-  article.append(dishMedia(dish, makeCover(dish, 'dish-detail-cover', true)), body);
+  article.append(dishMedia(dish, () => makeCover(dish, 'dish-detail-cover', true)), body);
   detail.replaceChildren(article);
 }
 

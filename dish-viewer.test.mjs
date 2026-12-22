@@ -8,7 +8,7 @@ const assets = new URL('./src/main/resources/static/assets/models/', import.meta
 test('other dishes keep their existing cover even when IDs match or names overlap', () => {
   const cover = {};
   for (const name of ['土豆烧牛肉', '红酒炖牛肋条配意面', '牛肋条']) {
-    assert.equal(dishMedia({ id: 1, name }, cover), cover);
+    assert.equal(dishMedia({ id: 1, name }, () => cover), cover);
   }
 });
 
