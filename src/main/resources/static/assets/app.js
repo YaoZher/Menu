@@ -1,11 +1,10 @@
 import { $, api, writeApi, configureDialogs, toast, authExpired, setButtonPending } from './common.js';
-import { initializeMenu, refreshMenu, openDishEditor, showDishDetail, updateSortingVisibility } from './menu.js';
+import { initializeMenu, refreshMenu, openDishEditor, showDishDetail, leaveDishDetail, updateSortingVisibility } from './menu.js';
 import { initializeReviews, loadReviews } from './chef.js';
 import { initializeShopping, loadShopping, addToShopping, isInShopping, clearShoppingState } from './shopping.js';
 import { createNavigationMotion } from './navigation-motion.js';
 import { createBackgroundMotion, captureBackground, signalBackground } from './background-motion.js';
 import { createInterfaceMotion, createFilterMotion } from './interface-motion.js';
-import { closeDishViewer } from './dish-viewer.js';
 
 const views = {
   menu: { path: '/', node: $('#menu'), title: '菜单' },
@@ -48,7 +47,7 @@ function showView(name, { historyMode = 'push', refresh = true, focus = true, di
   const path = name === 'detail' ? `/dish/${selectedDishId}` : next.path;
   const previousView = activeView;
   const changed = previousView !== name || (name === 'detail' && activeDishId !== selectedDishId);
-  if (changed && previousView === 'detail') closeDishViewer();
+  if (changed && previousView === 'detail') leaveDishDetail();
   const direction = Math.sign(viewOrder.indexOf(name) - viewOrder.indexOf(activeView)) || 1;
   const previousKey = activeView === 'detail' ? `/dish/${activeDishId}` : activeView;
   scrollPositions.set(previousKey, window.scrollY);

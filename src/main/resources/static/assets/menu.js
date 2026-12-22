@@ -228,6 +228,14 @@ function renderDishDetail(dish) {
   detail.replaceChildren(article);
 }
 
+export function leaveDishDetail() {
+  // Ignore pending loads and rebuild the viewer on the next visit, even for the same dish.
+  detailSequence++;
+  detailDishId = null;
+  renderedDetail = null;
+  closeDishViewer();
+}
+
 export async function showDishDetail(id) {
   detailDishId = id;
   const sequence = ++detailSequence;
