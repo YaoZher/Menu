@@ -76,3 +76,18 @@
   from { transform: translate(-4%, -6%); }
   to { transform: translate(5%, 6%); }
 }
+
+.wash-menu { --landscape: url("./scenery/menu.svg"); }
+@media (prefers-reduced-motion: no-preference) {
+  .wash-menu::after { animation: rolling-fields 22s ease-in-out infinite alternate; }
+}
+@keyframes rolling-fields {
+  from { transform: translate(-4%, 1%); }
+  55% { transform: translate(1%, -3%) rotate(-1.5deg); }
+  to { transform: translate(5%, 3%); }
+}
+@media (max-width: 700px) {
+  .wash-menu::after { opacity: .65; inset-inline: -32%; }
+}
+.menu-page .dish-body .tag-chip { color: #506346; }
+.menu-page .dish-body .dish-notes { color: #535e4c; }
