@@ -85,4 +85,48 @@
     <use href="#daisy" transform="translate(446 111) rotate(-12) scale(.87)"/>
     <g fill="#edaa3d"><circle cx="168" cy="92" r="3"/><circle cx="184" cy="98" r="2.5"/><circle cx="478" cy="101" r="3"/></g>
   </symbol>
+  <!-- Produce lands between the back handle and the woven front of the basket. -->
+  <symbol id="handle" viewBox="0 0 640 144">
+    <ellipse cx="320" cy="77" rx="78" ry="17" fill="#865530"/>
+    <path fill="none" stroke="#865230" stroke-width="12" d="M263 82Q275 14 320 15T378 82"/>
+    <path fill="none" stroke="#e7ac55" stroke-width="7" d="M263 82Q275 14 320 15T378 82"/>
+    <path fill="none" stroke="#fff1b3" stroke-width="2" stroke-linecap="round" d="M274 46Q290 13 320 13M333 15l7 2"/>
+  </symbol>
+  <symbol id="loaf" viewBox="0 0 640 144">
+    <path d="M339 89Q350 53 376 23C394 4 412 20 402 40L371 91Z" fill="#d57f35" stroke="#914f29" stroke-width="2.6"/>
+    <path d="M352 67Q385 9 400 23 391 7 375 28l-28 42" fill="#ffdd81"/>
+    <path fill="#f9ba55" d="M349 76Q370 31 390 20 408 15 396 40L367 86Z"/>
+    <path fill="none" stroke-linecap="round" stroke="#ffefb7" stroke-width="6" d="M377 30q10-1 13 6m-23 6q9-1 14 6m-23 7q12 0 15 6"/>
+    <path fill="#458452" d="M294 77q-21-38 2-48 14 0 12 28 1-33 18-34 18 8-1 37 13-19 26-14 10 11-12 33Z"/>
+    <path fill="none" stroke="#b2d479" stroke-linecap="round" stroke-width="3" d="m319 71 8-33m-22 27-6-22m25 29 18-18"/>
+  </symbol>
+  <symbol id="roots" viewBox="0 0 640 144">
+    <path fill="#357657" d="M268 53q-35-3-39-23 17-4 31 9-19-22-8-30 12 1 17 29 1-18 14-18 5 13-15 33"/>
+    <path fill="#ef8039" stroke="#b75e2a" stroke-width="2.4" d="M258 61Q252 51 273 40 284 35 291 46L316 94 279 91Z"/>
+    <path fill="#ffa84c" d="M259 58q-1-9 20-16l22 44-20 1Z"/>
+    <path stroke="#ffefb2" fill="none" stroke-width="3" stroke-linecap="round" d="m266 56 9-6m-2 17 6-4m8-3 6-3"/>
+    <path fill="#a9bf50" stroke="#568446" stroke-width="2" d="M343 91Q367 49 409 51 391 93 343 91Z"/>
+    <path d="m357 79 37-20" stroke="#f1e9a1" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="tomatoes" viewBox="0 0 640 144">
+    <path fill="#e4593d" stroke="#a44130" stroke-width="2.5" d="M289 69Q290 50 312 55C344 42 356 76 334 92L296 87Z"/>
+    <path fill="#ff9367" d="M295 73q2-17 17-15 10 8-9 15Z"/>
+    <path fill="#316647" d="m313 56-13-9 11 2q-1-9 8-10l-2 11 14-3-10 9 10 6-15-2-6 9-1-10-12 1Z"/>
+    <path fill="#548151" d="M258 85q-27 0-28-24 29 2 28 24"/>
+    <circle cx="264" cy="74" r="15" fill="#ed603e" stroke="#a74531" stroke-width="2"/>
+    <path d="m261 61-6-6 8 3 11-5-6 9 6 5-11-3-8 5Z" fill="#265948"/>
+    <path stroke="#fff1c7" stroke-width="3" fill="none" stroke-linecap="round" d="M296 68q1-4 5-5m-47 11 2-4"/>
+  </symbol>
+  <symbol id="wicker" viewBox="0 0 640 144">
+    <path d="M244 78Q320 87 396 78L380 119Q378 126 365 127Q320 132 275 127 264 126 261 119Z" stroke="#854b2d" stroke-width="3" fill="#d38b47"/>
+    <path d="M251 84Q314 93 382 84L368 121Q339 128 266 120Z" fill="#f7b65a"/>
+    <g stroke-width="3.2" stroke-linecap="round" fill="none">
+      <path stroke="#aa6338" d="M255 98q66 8 130 0m-127 12q62 8 124 0M265 84l12 40m8-38 8 39m8-39 5 41m14-39v39m19-41-4 41m24-41-9 39m27-39-12 38"/>
+      <path stroke="#ffdd88" d="m272 91 1 5m18-3 1 5m12-4 1 5m18-5v5m13 6-1 5m20-5-1 4m17-16-2 5m-89 8 1 5"/>
+    </g>
+    <path stroke="#885031" stroke-width="2.5" fill="#f7c370" d="M244 71Q319 79 396 71 405 71 400 82 320 90 240 82 235 71 244 71Z"/>
+    <path stroke="#fff1b4" stroke-width="2.5" fill="none" stroke-linecap="round" d="M245 74q48 5 94 4m8 0h7"/>
+    <path fill="#316150" d="M309 92h23l-1 19q-11 7-22 0Z"/>
+    <path fill="#fff4c5" d="M314 97q9 1 7 9-6 0-7-9m7 12q-2-10 7-11-1 9-7 11"/>
+  </symbol>
 </svg>

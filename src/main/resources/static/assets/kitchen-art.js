@@ -107,7 +107,7 @@ function changeIngredient(item, name, direction, animate, delay, view = 'menu') 
 }
 
 // A single 640 × 144 landscape. Keep the fields visible as the subject changes.
-function desktopScene() {
+function desktopScene(subject = []) {
   const scene = group('desktop-scene');
   scene.setAttribute('aria-hidden', 'true');
   scene.inert = true;
@@ -127,6 +127,7 @@ function desktopScene() {
   layer('spray', 'field-sprig', 70, 37, 130, 91);
   layer('wheat', 'field-sprig field-right', 455, 32, 132, 92);
   layer('ground');
+  for (const part of subject) layer(...part);
   scene.append(svg, butterfly());
   return scene;
 }
@@ -189,6 +190,7 @@ export function createKitchenArt() {
   centre?.classList.add('garden-centre');
   const menu = document.querySelector('#menu');
   const desktop = window.matchMedia('(min-width: 701px)');
+  const landscapes = [];
   let centreDish;
   function installLandscape() {
     if (!desktop.matches || !menu) return;
@@ -197,6 +199,13 @@ export function createKitchenArt() {
     centreDish = scene.querySelector('.garden-item');
     centreDish.classList.add('garden-centre');
     menu.prepend(scene);
+    landscapes.push(scene);
+    const market = desktopScene([
+      ['handle', 'basket-arrive'], ['loaf', 'basket-fill'], ['roots', 'basket-fill basket-second'],
+      ['tomatoes', 'basket-fill basket-last'], ['wicker', 'basket-arrive']
+    ]);
+    document.querySelector('.market').before(market);
+    landscapes.push(market);
     desktop.removeEventListener('change', installLandscape);
   }
   installLandscape();
@@ -297,7 +306,7 @@ export function createKitchenArt() {
   function destroy() {
     observer?.disconnect();
     desktop.removeEventListener('change', installLandscape);
-    centreDish?.parentElement.remove();
+    landscapes.forEach(scene => scene.remove());
     document.removeEventListener('visibilitychange', sync);
     banner.remove();
     ribbon.remove();

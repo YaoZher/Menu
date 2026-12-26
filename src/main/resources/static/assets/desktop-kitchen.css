@@ -20,7 +20,17 @@
   .field-sun { transform-origin: 303px 123px; }
   .field-sprig { transform-origin: 186px 116px; }
   .field-right { transform-origin: 457px 116px; }
-  .menu-page[data-view="menu"] .menu-backdrop .garden-flight { display: none; }
+  .menu-page:is([data-view="menu"], [data-view="shopping"]) .menu-backdrop .garden-flight { display: none; }
+  .shopping-main { padding-top: 8px; }
+  .page-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 16px;
+  }
+  .page-heading > * { grid-area: 1 / 1; }
+  .page-heading .kitchen-scene { display: none; }
+  .page-heading h1 { justify-self: start; }
+  .page-heading .icon-button { justify-self: end; }
   .menu-page #menu { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
   #menu > .desktop-scene, #menu > .menu-sort-actions { grid-area: 1 / 1; margin-bottom: 12px; }
   #menu > .menu-sort-actions { align-self: center; justify-self: end; }
@@ -50,4 +60,19 @@
   35% { transform: translate(54%, -20%) rotate(-12deg); }
   66% { transform: translate(3%, 36%) rotate(-64deg); }
   86% { transform: translate(-28%, 22%) rotate(-42deg); }
+}
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .basket-arrive { animation: unpack-basket .56s var(--motion-ease) backwards; }
+  .basket-fill { animation: fill-basket .53s .12s ease-in-out backwards; transform-origin: 320px 78px; }
+  .basket-second { animation-delay: .21s; }
+  .basket-last { animation-delay: .3s; }
+}
+@keyframes unpack-basket {
+  from { transform: translateX(57px); opacity: 0; }
+  78% { transform: translateX(-3px); }
+}
+@keyframes fill-basket {
+  from { transform: translateY(-42px) rotate(-11deg); opacity: 0; }
+  60% { transform: translateY(6px) rotate(2deg); opacity: 1; }
+  80% { transform: translateY(-3px); }
 }
