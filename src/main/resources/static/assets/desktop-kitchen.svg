@@ -233,4 +233,39 @@
     <use href="#twig" transform="translate(594 62) scale(-.73 .7)"/>
     <ellipse fill="#335a4d" opacity=".25" cx="318" cy="121" rx="112" ry="10"/>
   </symbol>
+  <symbol id="kitchen-counter" viewBox="0 0 640 144">
+    <defs>
+      <linearGradient id="wood">
+        <stop stop-color="#e7b470" stop-opacity="0"/><stop offset=".23" stop-color="#d9a45f"/>
+        <stop offset=".77" stop-color="#c78a51"/><stop offset="1" stop-color="#c78a51" stop-opacity="0"/>
+      </linearGradient>
+      <pattern id="tile" width="36" height="26" patternUnits="userSpaceOnUse">
+        <rect width="34" height="24" rx="3" fill="#fff6df"/>
+        <path fill="#f0cb97" d="M5 12 17 4 29 12 17 20Z"/><circle cx="17" cy="12" r="4" fill="#fdf7db"/>
+      </pattern>
+    </defs>
+    <path fill="url(#tile)" opacity=".7" d="M94 113V70Q202 27 298 56T529 65V113Z"/>
+    <path fill="url(#wood)" d="M38 94H600l24 26Q302 148 14 120Z"/>
+    <path d="M101 117H559M152 123H382" stroke="#99502e" opacity=".51" stroke-width="2"/>
+    <g transform="rotate(-12 184 94)" stroke-linejoin="round">
+      <path fill="#d98e48" stroke="#875433" stroke-width="3" d="M143 97V56q0-9 10-9h21V23a10 10 0 0 1 20 0v24h22q8 0 8 9v41Z"/>
+      <path fill="#f1b765" d="M149 93V55H218V93Z"/>
+      <circle cx="184" cy="24" r="4.8" fill="#fff5d4"/>
+      <path d="M156 62h47m-42 6h16m12 7h20m-50 8h25" stroke="#ce8b51" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path fill="#257152" d="M438 108V66q0-9 12-18V25h18v23q12 8 12 18v42Z"/>
+    <path fill="#7aab53" d="M444 104V65l10-12V30h6v27q-9 4-9 12v35Z"/>
+    <rect x="449" y="21" width="20" height="10" rx="2" fill="#a96332"/>
+    <path fill="#ffe7a5" d="M440 67h38v26h-38Z"/>
+    <path fill="#578339" d="M459 88q-16-1-13-14 12 2 13 14m1 0q-2-16 12-17 1 14-12 17"/>
+    <path fill="#c17440" d="M399 109q-2-9 5-13l4-18q-7-3-8-13-1-16 15-16t16 16q-1 10-9 13l4 18q7 4 5 13Z"/>
+    <path stroke="#7d4936" stroke-width="6" d="M403 79h24m-26 21h28"/>
+    <path fill="#ee924d" d="M408 69q-6-11 7-15Z"/>
+    <use href="#twig" transform="translate(78 71) scale(.53)"/>
+    <use href="#twig" transform="translate(555 68) scale(-.6 .58)"/>
+    <circle cx="154" cy="100" r="19" fill="#d9492a"/><circle cx="186" cy="104" r="15" fill="#f47c37"/>
+    <path fill="#37764e" d="m143 79 10 5 12-4-7 9-9 1zm34 10 9 3 8-4-6 9Z"/>
+    <path fill="#fff6d0" d="M480 111q2-16 12-16l12-13-2 12q19 16-1 24Z"/>
+    <ellipse fill="#82421e" opacity=".24" cx="317" cy="120" rx="100" ry="7"/>
+  </symbol>
 </svg>

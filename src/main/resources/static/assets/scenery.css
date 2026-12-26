@@ -103,3 +103,16 @@
 @media (max-width: 700px) {
   .wash-shopping::after { inset-inline: -54%; }
 }
+
+.wash-detail { --landscape: url("./scenery/detail.svg"); }
+@media (prefers-reduced-motion: no-preference) {
+  .wash-detail::after { animation: warm-steam 10s ease-in-out infinite alternate; }
+}
+@keyframes warm-steam {
+  0% { transform: translate(-1%, 6%) scaleX(.97); opacity: .65; }
+  54% { transform: translate(2%, 0) scaleX(1.04); opacity: 1; }
+  100% { transform: translate(-2%, -6%); opacity: .78; }
+}
+@media (max-width: 700px) {
+  .wash-detail::after { opacity: .77; inset-inline: -14%; }
+}

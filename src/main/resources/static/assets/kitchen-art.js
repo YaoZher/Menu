@@ -231,7 +231,7 @@ export function createKitchenArt() {
       ['.notebook', null, [
         ['book', 'recipe-book'], ['ink', 'recipe-ink'], ['pencil', 'recipe-pencil']
       ]],
-      ['.serving', null, [
+      ['.serving', 'kitchen-counter', [
         ['stew'], ['lid', 'stew-lid'], ['steam', 'stew-steam', 347, 24, 16, 40],
         ['steam', 'stew-steam steam-high', 371, 12, 18, 45]
       ]]
