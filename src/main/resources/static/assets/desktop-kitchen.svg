@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-  <!-- The horizon is shared by every desktop scene. The open centre holds the changing subject. -->
+  <!-- Shared artboard for the five header illustrations. -->
   <defs>
     <linearGradient id="light" x2="0" y2="1">
       <stop stop-color="#ffcf66"/><stop offset="1" stop-color="#fff1b8"/>
@@ -203,5 +203,34 @@
   <symbol id="shine" viewBox="0 0 640 144" fill="#f3a52c">
     <path d="M216 54q0 14 14 16-14 2-14 17-2-15-15-17 13-2 15-16m192-45q2 14 14 16-12 1-14 15-2-14-14-15 12-2 14-16"/>
     <circle cx="231" cy="44" r="4"/><circle cx="412" cy="55" r="4"/>
+  </symbol>
+  <symbol id="market-fair" viewBox="0 0 640 144">
+    <defs>
+      <linearGradient id="counter">
+        <stop stop-color="#43a793" stop-opacity="0"/><stop offset=".3" stop-color="#43a793"/>
+        <stop offset=".7" stop-color="#3c8f70"/><stop offset="1" stop-color="#3c8f70" stop-opacity="0"/>
+      </linearGradient>
+      <g id="stall" stroke-linejoin="round">
+        <path fill="#fff3c8" d="M8 30h130v62H8Z"/>
+        <path fill="#784e35" d="M5 30h5v64H5Zm126 0h5v64h-5Z"/>
+        <path fill="#db844d" d="M0 32 17 3H123L140 32v6q-10 15-20 0-10 15-20 0-10 15-20 0-10 15-20 0-10 15-20 0-10 15-20 0-10 15-20 0Z"/>
+        <path fill="#f5aa5c" d="M0 32 17 3H123L140 32Z"/>
+        <path fill="#fff9db" d="M20 32 32 3h15l-7 29v6q-10 15-20 0Zm40 0 2-29h16l2 29v6q-10 15-20 0Zm40 0L93 3h15l12 29v6q-10 15-20 0Z"/>
+        <path fill="#dfbc79" d="M0 68h140v24H0Z"/>
+        <path fill="#9a603e" d="M0 68h140v5H0Zm5 11h130v3H5Z"/>
+        <path fill="#528554" d="M14 68q-3-17 12-10 15-17 19 0 20-1 14 10M90 68q-8-26 11-13 1-17 10-4 20-4 12 17"/>
+        <g fill="#e46c39"><circle cx="62" cy="61" r="8"/><circle cx="78" cy="60" r="9"/><circle cx="69" cy="51" r="7"/></g>
+      </g>
+    </defs>
+    <path fill="#c8e6d2" d="M35 111Q79 41 120 82C196 13 266 46 304 61Q403 10 541 87Q589 74 609 111Z"/>
+    <ellipse fill="url(#counter)" cx="320" cy="116" rx="312" ry="16"/>
+    <path d="M206 29Q314 83 440 26" fill="none" stroke="#617753" stroke-width="2"/>
+    <path fill="#ee7b56" d="m218 35 19 7-14 13zm206-1-19 7 16 13Z"/>
+    <path fill="#eeb744" d="m239 43 20 5-15 14zm162 0-22 6 17 12Z"/>
+    <use href="#stall" transform="translate(88 24)"/>
+    <use href="#stall" transform="translate(538 37) scale(-.88 .86)"/>
+    <use href="#twig" transform="translate(31 66) scale(.68)"/>
+    <use href="#twig" transform="translate(594 62) scale(-.73 .7)"/>
+    <ellipse fill="#335a4d" opacity=".25" cx="318" cy="121" rx="112" ry="10"/>
   </symbol>
 </svg>

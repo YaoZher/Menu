@@ -106,8 +106,8 @@ function changeIngredient(item, name, direction, animate, delay, view = 'menu') 
   });
 }
 
-// A single 640 × 144 landscape. Keep the fields visible as the subject changes.
-function desktopScene(subject = []) {
+// The subject and its setting share a 640 × 144 artboard.
+function desktopScene(subject = [], setting) {
   const scene = group('desktop-scene');
   scene.setAttribute('aria-hidden', 'true');
   scene.inert = true;
@@ -121,14 +121,19 @@ function desktopScene(subject = []) {
     for (const [key, value] of Object.entries({ x, y, width, height })) use.setAttribute(key, value);
     svg.append(use);
   }
-  layer('sun', 'field-sun');
-  layer('clouds', 'field-clouds');
-  layer('fields');
-  layer('spray', 'field-sprig', 70, 37, 130, 91);
-  layer('wheat', 'field-sprig field-right', 455, 32, 132, 92);
-  layer('ground');
+  if (setting) {
+    layer(setting, 'scene-setting');
+  } else {
+    layer('sun', 'field-sun');
+    layer('clouds', 'field-clouds');
+    layer('fields');
+    layer('spray', 'field-sprig', 70, 37, 130, 91);
+    layer('wheat', 'field-sprig field-right', 455, 32, 132, 92);
+    layer('ground');
+  }
   for (const part of subject) layer(...part);
-  scene.append(svg, butterfly());
+  scene.append(svg);
+  if (!setting) scene.append(butterfly());
   return scene;
 }
 
@@ -215,26 +220,26 @@ export function createKitchenArt() {
       menu.prepend(scene);
       landscapes.push(scene);
     }
-    const subjects = {
-      '#login-title': [
+    const subjects = [
+      ['#login-title', null, [
         ['toque', 'field-toque'], ['shine', 'toque-glints']
-      ],
-      '.market': [
+      ]],
+      ['.market', 'market-fair', [
         ['handle', 'basket-arrive'], ['loaf', 'basket-fill'], ['roots', 'basket-fill basket-second'],
         ['tomatoes', 'basket-fill basket-last'], ['wicker', 'basket-arrive']
-      ],
-      '.notebook': [
+      ]],
+      ['.notebook', null, [
         ['book', 'recipe-book'], ['ink', 'recipe-ink'], ['pencil', 'recipe-pencil']
-      ],
-      '.serving': [
+      ]],
+      ['.serving', null, [
         ['stew'], ['lid', 'stew-lid'], ['steam', 'stew-steam', 347, 24, 16, 40],
         ['steam', 'stew-steam steam-high', 371, 12, 18, 45]
-      ]
-    };
-    for (const [selector, parts] of Object.entries(subjects)) {
+      ]]
+    ];
+    for (const [selector, setting, parts] of subjects) {
       const host = document.querySelector(selector);
       if (!host) continue;
-      const landscape = desktopScene(parts);
+      const landscape = desktopScene(parts, setting);
       host.before(landscape);
       landscapes.push(landscape);
     }

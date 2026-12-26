@@ -126,3 +126,9 @@
   from { transform: scale(.7); opacity: 0; }
   63% { transform: scale(1.06); opacity: 1; }
 }
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .scene-setting { transform-origin: 320px 115px; animation: unfold-setting .72s var(--motion-ease) backwards; }
+}
+@keyframes unfold-setting {
+  from { transform: scaleX(.62) translateY(9px); opacity: 0; }
+}

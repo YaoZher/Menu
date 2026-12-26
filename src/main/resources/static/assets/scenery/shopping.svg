@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <defs>
+    <pattern id="gingham" width="76" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <path fill="#3aa88c" opacity=".16" d="M0 0h38v76H0Z"/>
+      <path fill="#3fa2a6" opacity=".14" d="M0 0h76v38H0Z"/>
+      <path stroke="#fff" opacity=".45" d="M5 0v76M0 32h76"/>
+    </pattern>
+    <linearGradient id="linen">
+      <stop stop-color="#56beae" stop-opacity=".35"/>
+      <stop offset=".58" stop-color="#c6e5ed" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#609bc6" stop-opacity=".39"/>
+    </linearGradient>
+    <path id="fold" d="M0 514C420 907 733 715 1013 567S1290 289 1440 315V900H0Z"/>
+  </defs>
+  <path fill="url(#linen)" d="M0 0H1440V109C953 96 786 29 383 171Q87 276 0 504Z"/>
+  <use href="#fold" fill="#fffef8" opacity=".32"/>
+  <use href="#fold" fill="url(#gingham)"/>
+  <path fill="url(#linen)" d="M0 480Q344 496 529 709T1440 760V900H0Z"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M-10 523C420 936 743 728 1025 577S1304 301 1446 334" stroke="#fff" stroke-width="4" stroke-dasharray="12 12" opacity=".87"/>
+    <path d="M0 446C159 94 867 49 1090 108" stroke="#439c9d" stroke-width="2" stroke-dasharray="7 11" opacity=".23"/>
+    <path d="M0 500Q344 516 529 727T1440 780" stroke="#fff" stroke-width="3" opacity=".69"/>
+  </g>
+</svg>
