@@ -1,0 +1,53 @@
+.desktop-scene { display: none; }
+@media (min-width: 701px) {
+  .desktop-scene {
+    display: block;
+    position: relative;
+    width: min(100% - 272px, clamp(430px, 44vw, 650px), max(380px, 63vh));
+    aspect-ratio: 640 / 144;
+    margin-inline: auto;
+    pointer-events: none;
+    user-select: none;
+  }
+  .desktop-scene > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .desktop-scene .garden-flight {
+    left: 63%;
+    bottom: 61%;
+    width: 8%;
+    height: 31%;
+  }
+  .desktop-scene .garden-butterfly { transform: rotate(32deg); }
+  .field-sun { transform-origin: 303px 123px; }
+  .field-sprig { transform-origin: 186px 116px; }
+  .field-right { transform-origin: 457px 116px; }
+  .menu-page[data-view="menu"] .menu-backdrop .garden-flight { display: none; }
+  .menu-page #menu { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
+  #menu > .desktop-scene, #menu > .menu-sort-actions { grid-area: 1 / 1; margin-bottom: 12px; }
+  #menu > .menu-sort-actions { align-self: center; justify-self: end; }
+  .desktop-scene .garden-centre { transform-origin: center bottom; }
+  .desktop-scene .garden-centre:not([data-art="bowl"]) { width: 17%; }
+}
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .field-sun { animation: field-sunrise .8s var(--motion-ease) backwards; }
+  .field-clouds { animation: field-breeze 11s ease-in-out infinite alternate; }
+  .field-sprig { animation: field-unfurl .66s .09s var(--motion-ease) backwards; }
+  .field-right { animation-delay: .17s; }
+  .desktop-scene .garden-centre { animation: field-serve .65s .12s var(--motion-ease) backwards; }
+  .desktop-scene .garden-flight { animation: field-flight 9s ease-in-out infinite; }
+  .desktop-scene .garden-butterfly::before, .desktop-scene .garden-butterfly::after { animation-duration: .48s; }
+}
+@keyframes field-sunrise {
+  from { opacity: 0; transform: translateY(28px) scale(.74); }
+}
+@keyframes field-breeze { from { transform: translateX(-10px); } to { transform: translateX(18px); } }
+@keyframes field-unfurl { from { transform: rotate(-15deg) scale(.42); opacity: 0; } }
+@keyframes field-serve {
+  from { transform: translateY(12px) scale(.72); opacity: 0; }
+  68% { transform: translateY(-2px) scale(1.04); }
+}
+@keyframes field-flight {
+  0%,100% { transform: translate(-14%, 2%) rotate(-8deg); }
+  35% { transform: translate(54%, -20%) rotate(-12deg); }
+  66% { transform: translate(3%, 36%) rotate(-64deg); }
+  86% { transform: translate(-28%, 22%) rotate(-42deg); }
+}

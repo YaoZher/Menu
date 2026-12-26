@@ -106,6 +106,31 @@ function changeIngredient(item, name, direction, animate, delay, view = 'menu') 
   });
 }
 
+// A single 640 × 144 landscape. Keep the fields visible as the subject changes.
+function desktopScene() {
+  const scene = group('desktop-scene');
+  scene.setAttribute('aria-hidden', 'true');
+  scene.inert = true;
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', '0 0 640 144');
+  svg.setAttribute('focusable', 'false');
+  function layer(name, className = '', x = 0, y = 0, width = 640, height = 144) {
+    const use = document.createElementNS(svgNS, 'use');
+    use.setAttribute('href', '/assets/desktop-kitchen.svg#' + name);
+    use.setAttribute('class', className);
+    for (const [key, value] of Object.entries({ x, y, width, height })) use.setAttribute(key, value);
+    svg.append(use);
+  }
+  layer('sun', 'field-sun');
+  layer('clouds', 'field-clouds');
+  layer('fields');
+  layer('spray', 'field-sprig', 70, 37, 130, 91);
+  layer('wheat', 'field-sprig field-right', 455, 32, 132, 92);
+  layer('ground');
+  scene.append(svg, butterfly());
+  return scene;
+}
+
 export function createKitchenArt() {
   const backdrop = group('menu-backdrop menu-backdrop-expressive');
   backdrop.setAttribute('aria-hidden', 'true');
@@ -162,6 +187,20 @@ export function createKitchenArt() {
   const centre = banner.querySelector('[data-art="bowl"]');
   const miniature = ribbon.querySelector('[data-art="bowl"]');
   centre?.classList.add('garden-centre');
+  const menu = document.querySelector('#menu');
+  const desktop = window.matchMedia('(min-width: 701px)');
+  let centreDish;
+  function installLandscape() {
+    if (!desktop.matches || !menu) return;
+    const scene = desktopScene();
+    arrange(scene, [[centre.dataset.art, 50, 48, 20.5, 0]]);
+    centreDish = scene.querySelector('.garden-item');
+    centreDish.classList.add('garden-centre');
+    menu.prepend(scene);
+    desktop.removeEventListener('change', installLandscape);
+  }
+  installLandscape();
+  if (!desktop.matches && menu) desktop.addEventListener('change', installLandscape);
   function select(view, key, direction, animate) {
     const category = String(key).split(':')[0];
     let drawings = ingredients[view];
@@ -170,6 +209,7 @@ export function createKitchenArt() {
     focus.forEach((item, i) => changeIngredient(item, drawings[i], i ? -direction : direction,
       animate, 70 + i * 85, view));
     if (centre && view === 'menu') {
+      if (centreDish) changeIngredient(centreDish, drawings[2], direction, desktop.matches ? animate : null, 40);
       const compact = ribbon.classList.contains('is-compact');
       changeIngredient(centre, drawings[2], direction, !compact && banner.clientHeight ? animate : null, 50);
       changeIngredient(miniature, drawings[2], direction, compact ? animate : null, 0);
@@ -256,6 +296,8 @@ export function createKitchenArt() {
   sync();
   function destroy() {
     observer?.disconnect();
+    desktop.removeEventListener('change', installLandscape);
+    centreDish?.parentElement.remove();
     document.removeEventListener('visibilitychange', sync);
     banner.remove();
     ribbon.remove();

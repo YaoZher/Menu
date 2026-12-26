@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The horizon is shared by every desktop scene. The open centre holds the changing subject. -->
+  <defs>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#ffcf66"/><stop offset="1" stop-color="#fff1b8"/>
+    </linearGradient>
+    <linearGradient id="grass">
+      <stop stop-color="#acc999" stop-opacity="0"/><stop offset=".21" stop-color="#a3c290"/>
+      <stop offset=".68" stop-color="#95bf90"/><stop offset="1" stop-color="#bad796" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="meadow">
+      <stop stop-color="#d5d995" stop-opacity="0"/><stop offset=".3" stop-color="#efe2a2"/>
+      <stop offset=".74" stop-color="#dfe39b"/><stop offset="1" stop-color="#a6c993" stop-opacity="0"/>
+    </linearGradient>
+    <path id="petal" d="M0 0C-10-6-5-18 1-16S6-5 0 0"/>
+    <g id="daisy" fill="#fffdf1">
+      <use href="#petal"/><use href="#petal" transform="rotate(60)"/>
+      <use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+      <circle r="5" fill="#eba340"/><circle cx="-1" cy="-1" r="2.5" fill="#ffcf65"/>
+    </g>
+    <g id="twig" stroke-linecap="round">
+      <path fill="#34765d" d="M61 49C68 12 36 10 31 1Q29 35 61 49M85 68Q81 34 102 22 113 54 85 68M27 34Q3 33 0 9 26 11 27 34"/>
+      <path fill="#88ac64" d="M37 45Q11 28 2 46 21 57 37 45M69 59Q39 51 29 66 47 80 69 59M62 40Q56 16 74 9 87 30 62 40"/>
+      <path fill="#4b926e" d="M92 71Q65 63 58 77 76 87 92 71M45 49Q18 40 11 51 23 67 45 49"/>
+      <path fill="none" stroke="#375e43" stroke-width="2.1" d="M123 81Q53 67 18 25M66 60Q60 44 64 33M83 67L89 54"/>
+      <path fill="none" stroke="#f4f0b5" stroke-width="1.5" d="M57 42 41 17m9 13-8-2m11 7 1-6M87 56 98 34M20 26l-9-8m56 12 5-12M45 64l15-3"/>
+    </g>
+  </defs>
+  <symbol id="sun" viewBox="0 0 640 144">
+    <path fill="#fff1b8" opacity=".43" d="M233 77a70 70 0 1 1 140 0Z"/>
+    <path fill="url(#light)" d="M242 77a61 61 0 1 1 122 0Z"/>
+    <path fill="none" stroke="#eab353" stroke-linecap="round" stroke-width="2.4" d="M230 55l-9-3m16-13-15-9m28-5-6-8m122 18 14-10m-7 24 7-3"/>
+  </symbol>
+  <symbol id="clouds" viewBox="0 0 640 144">
+    <path fill="#fffdf0" d="M161 52q5-10 22-9c7-23 43-22 50 1q17-1 24 8zm43-10q6-8 16-5-9-10-16 5M353 33q3-7 14-8c4-12 28-14 33 1q14-1 18 7Z"/>
+    <path stroke="#fffdf0" stroke-width="3" stroke-linecap="round" d="M148 57h38m50 0h34m100-18h33m8 0h20"/>
+    <path fill="none" stroke="#719575" stroke-width="2" stroke-linecap="round" d="M159 29q6-1 9 4 1-6 8-7m-35 15q5 0 8 4 0-5 6-6"/>
+  </symbol>
+  <symbol id="fields" viewBox="0 0 640 144">
+    <path fill="#c7dbb6" d="M96 103Q206 23 295 81C389 46 369 39 454 67L558 110Z"/>
+    <path fill="url(#grass)" d="M4 112C99 98 109 54 214 78S338 94 421 69 537 110 637 112L536 119H116Z"/>
+    <path fill="url(#meadow)" d="M0 114C105 110 159 56 292 98S434 83 535 90Q596 112 640 114L500 122H131Z"/>
+    <path fill="none" stroke="#fff8d2" stroke-width="2" stroke-linecap="round" d="M80 106Q176 68 251 96M139 105Q184 81 238 97M374 89Q452 65 551 101M388 80q71-20 106 1"/>
+    <g fill="#689e79">
+      <path d="M120 103q-12-12-1-33 17 16 1 33m13-4q-9-9 0-21 12 14 0 21m356-14q-7-16 2-29 12 17-2 29m13 5q-7-12 2-21 9 17-2 21"/>
+      <path d="M160 111Q227 65 315 111 384 70 472 112Z"/>
+    </g>
+    <g transform="translate(432 56)">
+      <path fill="#fff6ce" d="M1 15 17 2l16 13v13L1 29Z"/>
+      <path fill="#f7d88e" d="M32 15H51V29H32Z"/>
+      <path fill="#b36236" d="M37 0h5v13h-5Z"/>
+      <path fill="#df7750" d="M17 1h22l16 15H32Z"/>
+      <path fill="none" stroke="#9f5134" stroke-width="2.8" stroke-linecap="round" d="M-2 16 17 1l17 15h20"/>
+      <path fill="#416950" d="M13 29v-8a4 4 0 0 1 8 0v8m18-9h6v5h-6Z"/><circle cx="17" cy="12" r="2.2" fill="#d39f46"/>
+    </g>
+    <path fill="url(#grass)" d="M4 116Q76 96 186 110C269 126 391 62 513 91Q560 106 635 115Q518 133 322 128T4 116"/>
+    <path fill="#638960" opacity=".23" d="M103 119C171 111 473 109 533 118Q483 132 335 131T103 119Z"/>
+    <path fill="none" stroke="#5e9264" stroke-width="2" stroke-linecap="round" d="M48 116h55m-79 0h11m517 0h41m12 0h12"/>
+    <path fill="none" stroke="#ffface" stroke-width="2" stroke-linecap="round" d="M148 114h16m254-12q24-9 44-7m38 16h30"/>
+  </symbol>
+  <symbol id="spray" viewBox="0 0 132 92">
+    <use href="#twig" x="5" y="5"/>
+    <use href="#daisy" transform="translate(44 51) rotate(27) scale(.74)"/>
+    <use href="#daisy" transform="translate(105 66) rotate(4) scale(.49)"/>
+    <path fill="#e5a341" d="M28 9q-10 1-12-8 12-2 12 8m52 11q-3-12 6-14 3 11-6 14m35 37q1-13 11-12-3 11-11 12"/>
+  </symbol>
+  <symbol id="wheat" viewBox="0 0 132 92">
+    <path fill="#579268" d="M16 83Q9 50 32 35q6 28-16 48m28-14q11-38 41-35-8 27-41 35m37-11q12-23 42-19-14 24-42 19"/>
+    <path fill="#92af5b" d="M27 80q29-30 54-9-20 19-54 9m52-18q20-20 44-6-19 17-44 6"/>
+    <g fill="none" stroke="#44704e" stroke-linecap="round" stroke-width="2.2">
+      <path d="M2 86Q53 76 100 26M46 71Q64 42 62 18M63 63l27-6"/>
+      <path stroke="#f3ebaa" stroke-width="1.6" d="m18 70 10-26m25 16 21-21m24 10 14-6M43 76l26-3"/>
+    </g>
+    <path fill="#ebae48" d="M80 46q-5-9 1-17 4 10-1 17m3-2q8-10 18-7-5 9-18 7m6-9q-7-10 1-17 4 10-1 17m4-3q8-10 18-6-4 8-18 6m4-7q-4-9 3-17 4 10-3 17m3-4q2-13 17-17-3 14-17 17M59 29q-15-1-15-16 11 6 15 16m3-6Q50 11 60 1q8 10 2 22m2 8q-1-14 12-18-1 11-12 18"/>
+    <use href="#daisy" transform="translate(86 59) rotate(16) scale(.92)"/>
+    <use href="#daisy" transform="translate(39 64) rotate(-18) scale(.53)"/>
+  </symbol>
+  <symbol id="ground" viewBox="0 0 640 144">
+    <ellipse cx="320" cy="126" rx="112" ry="9" fill="#729461" opacity=".28"/>
+    <path fill="#436f53" d="M251 120Q226 78 197 96q13 27 54 24m152-2q7-36 48-28-15 29-48 28M192 116q-26-28-39-9 10 13 39 9m276-6q19-20 39-11-8 18-39 11"/>
+    <path fill="#87ad58" d="M248 119q-52-16-55 4 26 12 55-4m164 0q29-23 49-6-19 15-49 6"/>
+    <path fill="none" stroke="#e5e9ae" stroke-linecap="round" stroke-width="2" d="M210 100q18 5 33 17m170-4 25-17m-20 21 25-4m-275-3 12 3"/>
+    <use href="#daisy" transform="translate(216 113) rotate(21) scale(.77)"/>
+    <use href="#daisy" transform="translate(446 111) rotate(-12) scale(.87)"/>
+    <g fill="#edaa3d"><circle cx="168" cy="92" r="3"/><circle cx="184" cy="98" r="2.5"/><circle cx="478" cy="101" r="3"/></g>
+  </symbol>
+</svg>
