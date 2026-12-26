@@ -3,10 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node bundle.mjs"
+    "build": "node bundle.mjs",
+    "models": "node build-dishes.mjs"
   },
   "devDependencies": {
+    "@gltf-transform/core": "4.2.1",
     "esbuild": "0.25.12",
+    "pngjs": "7.0.0",
     "three": "0.180.0"
   }
 }
