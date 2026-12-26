@@ -129,7 +129,7 @@ export function emptyState({ title, message, action, actionText, symbol = 'bowl'
   const node = element('div', 'empty-state');
   if (index) node.append(element('span', 'empty-index', index));
   const illustration = element('div', 'empty-illustration');
-  illustration.append(icon(symbol, 'bowl-icon'));
+  illustration.append(icon(symbol, symbol === 'bowl' ? 'bowl-icon' : 'icon'));
   node.append(illustration, element('h3', '', title), element('p', '', message));
   if (action) {
     const button = element('button', 'button secondary', actionText);
