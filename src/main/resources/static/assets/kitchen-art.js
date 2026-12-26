@@ -253,7 +253,7 @@ export function createKitchenArt() {
     if (view === 'menu' && Object.hasOwn(categories, category)) drawings = categories[category];
     if (view === 'review' && Object.hasOwn(reviews, key)) drawings = reviews[key];
     focus.forEach((item, i) => changeIngredient(item, drawings[i], i ? -direction : direction,
-      animate, 70 + i * 85, view));
+      desktop.matches && view !== 'login' ? animate : null, 70 + i * 85, view));
     if (centre && view === 'menu') {
       if (centreDish) changeIngredient(centreDish, drawings[2], direction, desktop.matches ? animate : null, 40);
       const compact = ribbon.classList.contains('is-compact');
@@ -263,7 +263,7 @@ export function createKitchenArt() {
   }
   function enter(view, direction, animate, initial) {
     if (!animate) return;
-    const groups = [north, south];
+    const groups = desktop.matches && view !== 'login' ? [north, south] : [];
     if (view === 'menu' && banner.clientHeight) groups.push(banner);
     groups.forEach((parent, index) => {
       const sign = index === 1 ? -direction : direction;

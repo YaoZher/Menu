@@ -101,7 +101,7 @@
   to { transform: translate(2%, -4%) rotate(3deg); }
 }
 @media (max-width: 700px) {
-  .wash-shopping::after { inset-inline: -54%; }
+  .wash-shopping::after { inset: -7% -79%; opacity: .8; }
 }
 
 .wash-detail { --landscape: url("./scenery/detail.svg"); }
@@ -114,7 +114,8 @@
   100% { transform: translate(-2%, -6%); opacity: .78; }
 }
 @media (max-width: 700px) {
-  .wash-detail::after { opacity: .77; inset-inline: -14%; }
+  .wash-detail::after { inset-inline: -14%; }
+  .wash-detail { --paper: linear-gradient(154deg, #ffe5d0, #fffcf1 51%, #ffece3); }
 }
 
 .wash-review { --landscape: url("./scenery/review.svg"); }
