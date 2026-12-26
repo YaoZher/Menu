@@ -20,7 +20,7 @@
   .field-sun { transform-origin: 303px 123px; }
   .field-sprig { transform-origin: 186px 116px; }
   .field-right { transform-origin: 457px 116px; }
-  .menu-backdrop .garden-flight { display: none; }
+  .desktop-scene.garden-paused :is(use, .garden-flight, .garden-item svg) { animation-play-state: paused; }
   .login-main { margin-block: clamp(24px, 6vh, 64px); }
   .login-card .desktop-scene { width: calc(100% + 32px); margin: -10px -16px 8px; }
   #login-title { justify-content: center; }

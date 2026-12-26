@@ -51,7 +51,7 @@ const ingredients = {
   login: ['tomato', 'bowl']
 };
 
-// First two drawings sit in the corners. The third sits in the mobile header.
+// First two drawings sit in the corners. The third sits in the menu header.
 const categories = {
   主食: ['rice', 'pod', 'rice'],
   前菜: ['pod', 'citrus', 'pod'],
@@ -158,7 +158,6 @@ export function createKitchenArt() {
     ['tomato', 19, 83, 37, 12], ['flower', 28, 60, 11, 6], ['seeds', 38, 74, 10, -4],
     ['leaf', 9, 22, 13, -38], ['seeds', 23, 42, 9, 4], ['flower', 45, 96, 9, 13]
   ]);
-  backdrop.append(butterfly());
   document.body.prepend(backdrop);
 
   // Attach the panorama to the scrolling header so it leaves the screen with the hero.
@@ -225,10 +224,9 @@ export function createKitchenArt() {
       host.before(landscape);
       landscapes.push(landscape);
     }
+    for (const scene of landscapes) observer?.observe(scene);
     desktop.removeEventListener('change', installLandscape);
   }
-  installLandscape();
-  if (!desktop.matches) desktop.addEventListener('change', installLandscape);
   function select(view, key, direction, animate) {
     const category = String(key).split(':')[0];
     let drawings = ingredients[view];
@@ -305,21 +303,35 @@ export function createKitchenArt() {
     });
   }
 
+  const offscreen = new Set();
   const sync = () => {
     backdrop.classList.toggle('garden-paused', document.hidden);
     banner.classList.toggle('garden-paused', document.hidden || !visible);
     ribbon.classList.toggle('garden-paused', document.hidden);
+    for (const scene of landscapes) {
+      scene.classList.toggle('garden-paused', document.hidden || offscreen.has(scene));
+    }
   };
   // The sticky header can remain on screen even after its illustration is fully clipped.
   let observer;
-  if (hero && 'IntersectionObserver' in window) {
-    observer = new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= .001;
-      ribbon.classList.toggle('is-compact', entry.boundingClientRect.height > 0 && entry.intersectionRatio < .25);
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === banner) {
+          visible = entry.intersectionRatio >= .001;
+          ribbon.classList.toggle('is-compact', entry.boundingClientRect.height > 0 && entry.intersectionRatio < .25);
+        } else if (entry.isIntersecting) {
+          offscreen.delete(entry.target);
+        } else {
+          offscreen.add(entry.target);
+        }
+      }
       sync();
     }, { threshold: [.001, .25] });
-    observer.observe(banner);
+    if (hero) observer.observe(banner);
   }
+  installLandscape();
+  if (!desktop.matches) desktop.addEventListener('change', installLandscape);
   document.addEventListener('visibilitychange', sync);
   sync();
   function destroy() {
