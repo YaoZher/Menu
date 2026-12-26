@@ -138,6 +138,20 @@ export function createKitchenArt() {
   backdrop.inert = true;
   const glow = group('menu-backdrop-glow');
   backdrop.append(glow);
+  // Keep one resting surface and at most one outgoing surface, even on fast back/forward.
+  let surface;
+  function showSurface(view, animate) {
+    if (surface?.classList.contains('wash-' + view)) return;
+    const outgoing = surface;
+    surface = group('scene-wash wash-' + view);
+    glow.before(surface);
+    if (!animate || !outgoing) {
+      outgoing?.remove();
+      return;
+    }
+    animate(surface, [{ opacity: 0 }, { opacity: 1 }],
+      { duration: 680, easing: 'cubic-bezier(.24,.4,.2,1)' }, () => outgoing.remove());
+  }
   function corner(side, pieces) {
     const frame = group('garden-frame garden-' + side);
     const patch = group('garden-patch');
@@ -228,6 +242,7 @@ export function createKitchenArt() {
     desktop.removeEventListener('change', installLandscape);
   }
   function select(view, key, direction, animate) {
+    showSurface(view, animate);
     const category = String(key).split(':')[0];
     let drawings = ingredients[view];
     if (view === 'menu' && Object.hasOwn(categories, category)) drawings = categories[category];

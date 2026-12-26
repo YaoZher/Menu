@@ -1,0 +1,78 @@
+/* Each wash is opaque. During a route change the next one fades in over the old one. */
+.scene-wash {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--paper);
+}
+.scene-wash::before, .scene-wash::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+}
+.scene-wash::before { background: var(--light); }
+.scene-wash::after { background: var(--landscape, none) center / 100% 100% no-repeat; }
+
+/* Early morning light, cool mint, warm steam, ink on paper, and sunset. */
+.wash-menu {
+  --paper: linear-gradient(153deg, #daeee2 0%, #fbf9eb 36%, #fff9eb 55%, #ddeed8 92%);
+  --light: radial-gradient(ellipse 42% 54% at 32% 29%, #ffe6a9d9, transparent),
+    radial-gradient(ellipse 48% 54% at 82% 46%, #a6d8b29e, transparent),
+    radial-gradient(ellipse 50% 46% at 33% 80%, #fffef9, transparent);
+}
+.wash-shopping {
+  --paper: linear-gradient(118deg, #cae8e1, #edf7ec 39%, #f5fbf8 65%, #cfe8f1);
+  --light: radial-gradient(ellipse 44% 63% at 25% 34%, #fff4cfde, transparent),
+    radial-gradient(ellipse 53% 50% at 65% 79%, #a4ddcf9c, transparent),
+    radial-gradient(ellipse 38% 52% at 81% 17%, #babfe558, transparent);
+}
+.wash-detail {
+  --paper: linear-gradient(143deg, #ffebd6, #fff8eb 54%, #fbe7de 92%);
+  --light: radial-gradient(ellipse 39% 50% at 31% 54%, #fffdf2 12%, #ffe6adba 54%, transparent),
+    radial-gradient(ellipse 52% 46% at 16% 75%, #f1a783ab, transparent),
+    radial-gradient(ellipse 45% 56% at 68% 43%, #fffcf6, transparent);
+}
+.wash-review {
+  --paper: linear-gradient(142deg, #dedff6, #f5f3fc 38%, #faf8f1 60%, #dce8f6);
+  --light: radial-gradient(ellipse 36% 40% at 34% 64%, #b6cbe99e, transparent),
+    radial-gradient(ellipse 45% 56% at 72% 34%, #e6caf18f, transparent),
+    radial-gradient(ellipse 45% 51% at 13% 76%, #fcf2d8, transparent);
+}
+.wash-login {
+  --paper: linear-gradient(#f5dacf, #ffefcd 44%, #f8f6d9 67%, #cfe7d5);
+  --light: radial-gradient(ellipse 42% 45% at 47% 36%, #fffee9, transparent),
+    radial-gradient(ellipse 45% 60% at 78% 43%, #ffc29994, transparent),
+    radial-gradient(ellipse 40% 39% at 13% 37%, #ffdf9e, transparent);
+}
+
+/* Compose motion from translations. Gradients remain rasterized at a fixed size. */
+@media (prefers-reduced-motion: no-preference) {
+  .scene-wash::before { animation: daylight 15s ease-in-out infinite alternate; }
+  .wash-shopping::before { animation-name: sea-breeze; animation-duration: 13s; }
+  .wash-detail::before { animation-name: hearth; animation-duration: 9s; }
+  .wash-review::before { animation-name: ink; animation-duration: 16s; }
+  .wash-login::before { animation-name: sunset; animation-duration: 18s; }
+  .garden-paused .scene-wash::before, .garden-paused .scene-wash::after { animation-play-state: paused; }
+}
+@keyframes daylight {
+  0% { transform: translate(-7%, -3%); }
+  48% { transform: translate(3%, 5%); }
+  100% { transform: translate(7%, -4%); }
+}
+@keyframes sea-breeze {
+  from { transform: translate(7%, -6%); }
+  to { transform: translate(-6%, 6%); }
+}
+@keyframes hearth {
+  from { opacity: .74; transform: translate(-2%, 6%) scale(.97); }
+  to { opacity: 1; transform: translate(2%, -5%) scale(1.04); }
+}
+@keyframes ink {
+  from { transform: translate(-7%, 1%); }
+  to { transform: translate(7%, 2%); }
+}
+@keyframes sunset {
+  from { transform: translate(-4%, -6%); }
+  to { transform: translate(5%, 6%); }
+}
