@@ -1,10 +1,6 @@
 import { element, icon } from './common.js';
 import { createDishImage } from './dish-image.js';
-
-// Match an exact name, not a database ID that may refer to another dish on a different server.
-const models = new Map([
-  ['红酒炖牛肋条', '/assets/models/wine-ribs']
-]);
+import { dishModelPath } from './dish-models.js';
 
 let closeActive = null;
 export function closeDishViewer() {
@@ -20,7 +16,7 @@ function button(text, label) {
 }
 
 export function dishMedia(dish, createCover) {
-  const model = models.get(dish.name.trim());
+  const model = dishModelPath(dish.name);
   if (!model) return createCover();
 
   const media = element('div', 'dish-media');

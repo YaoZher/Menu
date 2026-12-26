@@ -2,18 +2,30 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { dishMedia } from './src/main/resources/static/assets/dish-viewer.js';
+import { dishModelPath } from './src/main/resources/static/assets/dish-models.js';
 
 const assets = new URL('./src/main/resources/static/assets/models/', import.meta.url);
 
 test('other dishes keep their existing cover even when IDs match or names overlap', () => {
   const cover = {};
-  for (const name of ['土豆烧牛肉', '红酒炖牛肋条配意面', '牛肋条']) {
+  for (const name of ['土豆烧牛肉盖饭', '红酒炖牛肋条配意面', '牛肋条', '../wine-ribs', 'toString']) {
     assert.equal(dishMedia({ id: 1, name }, () => cover), cover);
   }
 });
 
-test('the short ribs GLB stays low-poly with all textures embedded', async () => {
-  const glb = await readFile(new URL('wine-ribs.glb', assets));
+const dishes = [
+  '托斯卡纳煎鸡胸', '泰式香茅猪颈肉', '可乐鸡翅', '土豆烧牛肉', '法式苹果炖牛排',
+  '勃艮第红酒炖牛肉', '麻辣虾滑', '仰望星空糖葫芦', '红薯山茶花', '奇异果拌饭',
+  '香飘飘火锅', '菠菜莲子八爪粥', '老北京鸡肉卷', '醋溜蛋挞', '水煮菜'
+];
+
+test('each dish has its own model and the old short ribs name still works', () => {
+  assert.equal(new Set(dishes.map(dishModelPath)).size, dishes.length);
+  assert.equal(dishModelPath(' 红酒炖牛肋条 '), dishModelPath('勃艮第红酒炖牛肉'));
+});
+
+async function checkModel(slug) {
+  const glb = await readFile(new URL(slug + '.glb', assets));
   assert.equal(glb.toString('ascii', 0, 4), 'glTF');
   assert.equal(glb.readUInt32LE(4), 2);
   assert.equal(glb.readUInt32LE(8), glb.length);
@@ -30,17 +42,17 @@ test('the short ribs GLB stays low-poly with all textures embedded', async () =>
       triangles += count / 3;
     }
   }
-  assert.ok(triangles > 0 && triangles <= 6000, `Short ribs have ${triangles} triangles`);
+  assert.ok(triangles > 0 && triangles <= 6000, `${slug} has ${triangles} triangles`);
   assert.ok(data.buffers.every(buffer => !buffer.uri));
   assert.ok(data.images.length > 0);
   for (const img of data.images) {
     assert.equal(img.uri, undefined);
     assert.ok(data.bufferViews[img.bufferView].byteLength > 0);
   }
-});
+}
 
-test('static dish preview preserves transparency around the pot', async () => {
-  const poster = await readFile(new URL('wine-ribs.webp', assets));
+async function checkPoster(slug) {
+  const poster = await readFile(new URL(slug + '.webp', assets));
   assert.equal(poster.toString('ascii', 0, 4), 'RIFF');
   assert.equal(poster.toString('ascii', 8, 12), 'WEBP');
   assert.equal(poster.readUInt32LE(4) + 8, poster.length);
@@ -49,4 +61,14 @@ test('static dish preview preserves transparency around the pot', async () => {
   const alpha = (format === 'VP8X' && (poster[20] & 0x10)) ||
     (format === 'VP8L' && (poster[24] & 0x10));
   assert.ok(alpha, 'Expected a transparent WebP preview');
-});
+}
+
+for (const name of dishes) {
+  test(name + ' has a self-contained low-poly GLB and a transparent WebP', async () => {
+    const path = dishModelPath(name);
+    assert.match(path, /^\/assets\/models\/[a-z-]+$/);
+    const slug = path.split('/').at(-1);
+    await checkModel(slug);
+    await checkPoster(slug);
+  });
+}
