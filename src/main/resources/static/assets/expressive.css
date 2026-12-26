@@ -30,9 +30,7 @@
 [data-scene="review"] .garden-frame { height: 55%; opacity: .5; }
 [data-scene="detail"] .garden-north { translate: 4% 14%; }
 [data-scene="detail"] .garden-south { translate: -5% -18%; }
-[data-scene="login"] .garden-frame { width: min(23vw, 310px); opacity: .8; }
-[data-scene="login"] .garden-north { right: 6%; }
-[data-scene="login"] .garden-south { left: 7%; }
+.login-page .garden-frame { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .garden-frame { transition: translate .86s var(--motion-ease), opacity .5s; }
 }
@@ -58,11 +56,9 @@
 .garden-banner, .garden-ribbon { display: none; }
 @media (max-width: 1170px) {
   .menu-backdrop .garden-accent { filter: opacity(.42); }
-  .login-page .garden-frame { opacity: .46; }
 }
 @media (max-width: 700px) {
   .menu-page .menu-hero { position: relative; overflow: hidden; }
-  .login-page .garden-frame { opacity: .17; }
   .garden-banner {
     display: block;
     position: absolute;

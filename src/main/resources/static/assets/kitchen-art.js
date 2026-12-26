@@ -221,7 +221,7 @@ export function createKitchenArt() {
       landscapes.push(scene);
     }
     const subjects = [
-      ['#login-title', null, [
+      ['#login-title', 'chefs-mark', [
         ['toque', 'field-toque'], ['shine', 'toque-glints']
       ]],
       ['.market', 'market-fair', [

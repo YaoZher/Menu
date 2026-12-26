@@ -132,3 +132,15 @@
 @media (max-width: 700px) {
   .wash-review::after { inset-inline: -33%; }
 }
+
+.wash-login { --landscape: url("./scenery/login.svg"); }
+@media (prefers-reduced-motion: no-preference) {
+  .wash-login::after { animation: peaceful-valley 24s ease-in-out infinite alternate; }
+}
+@keyframes peaceful-valley {
+  from { transform: translate(-3%, 1%) scale(1.02); }
+  to { transform: translate(2%, -2%) scale(1.06); }
+}
+@media (max-width: 700px) {
+  .wash-login::after { inset: auto -26% 0; height: 49%; }
+}
