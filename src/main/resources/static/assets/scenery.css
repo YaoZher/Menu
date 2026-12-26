@@ -116,3 +116,19 @@
 @media (max-width: 700px) {
   .wash-detail::after { opacity: .77; inset-inline: -14%; }
 }
+
+.wash-review { --landscape: url("./scenery/review.svg"); }
+@media (prefers-reduced-motion: no-preference) {
+  .wash-review::after { animation: page-flip 1.05s var(--motion-ease) both, paper-drift 18s 1.05s ease-in-out infinite alternate; }
+}
+@keyframes page-flip {
+  from { transform: translate(8%, 5%) rotate(4deg); opacity: .1; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes paper-drift {
+  from { translate: 0 0; }
+  to { translate: -3% 4%; }
+}
+@media (max-width: 700px) {
+  .wash-review::after { inset-inline: -33%; }
+}

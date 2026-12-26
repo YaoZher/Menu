@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="26" height="26">
+      <circle cx="3" cy="3" r="1.7" fill="#7779bc" opacity=".25"/>
+    </pattern>
+    <linearGradient id="fold" x2=".8" y2="1">
+      <stop stop-color="#c2c7f2" stop-opacity=".66"/>
+      <stop offset=".6" stop-color="#bbc4e8" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#a4b2d9" stop-opacity=".64"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".3" y2="1">
+      <stop stop-color="#fff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".69"/>
+    </linearGradient>
+    <path id="page" d="M669 960 1440 331V960Z"/>
+  </defs>
+  <g transform="rotate(-10 720 450)">
+    <path d="M-100-200H1700V180H-100Z" fill="url(#fold)"/>
+    <path d="M-100-200H1700V157H-100Z" fill="url(#dots)"/>
+    <path d="M-100 145H1700" stroke="#fffcf3" stroke-width="4"/>
+    <path d="M-100 171H1700" stroke="#8480ab" stroke-width="2" opacity=".27"/>
+  </g>
+  <path fill="url(#paper)" d="M0 455 622 900H0Z"/>
+  <path fill="url(#fold)" d="M0 596 573 900H0Z"/>
+  <use href="#page" fill="url(#fold)"/>
+  <use href="#page" fill="url(#dots)"/>
+  <path d="M885 900 1440 511V900Z" fill="url(#paper)"/>
+  <path d="M858 900 1440 478M0 560 640 900" fill="none" stroke="#fff" stroke-width="3" opacity=".73"/>
+  <g transform="rotate(-18 1156 805)" fill="none" stroke="#8f8ac7" opacity=".28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1000 825q63-13 111-46c33-23-118 154-40 91s161-195 107-170-115 177-17 120q102-72 69-67t-4 37q18 1 60-37m-167 89 137-42"/>
+  </g>
+</svg>

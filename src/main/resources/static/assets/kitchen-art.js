@@ -228,7 +228,7 @@ export function createKitchenArt() {
         ['handle', 'basket-arrive'], ['loaf', 'basket-fill'], ['roots', 'basket-fill basket-second'],
         ['tomatoes', 'basket-fill basket-last'], ['wicker', 'basket-arrive']
       ]],
-      ['.notebook', null, [
+      ['.notebook', 'recipe-desk', [
         ['book', 'recipe-book'], ['ink', 'recipe-ink'], ['pencil', 'recipe-pencil']
       ]],
       ['.serving', 'kitchen-counter', [

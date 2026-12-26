@@ -268,4 +268,38 @@
     <path fill="#fff6d0" d="M480 111q2-16 12-16l12-13-2 12q19 16-1 24Z"/>
     <ellipse fill="#82421e" opacity=".24" cx="317" cy="120" rx="100" ry="7"/>
   </symbol>
+  <symbol id="recipe-desk" viewBox="0 0 640 144">
+    <defs>
+      <linearGradient id="desk">
+        <stop stop-color="#8494bf" stop-opacity="0"/>
+        <stop offset=".3" stop-color="#8a92b9" stop-opacity=".6"/>
+        <stop offset=".69" stop-color="#9ca3d7" stop-opacity=".65"/>
+        <stop offset="1" stop-color="#9d83b5" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="320" cy="114" rx="290" ry="16" fill="url(#desk)"/>
+    <g transform="rotate(-12 196 88)" stroke-linejoin="round">
+      <path fill="#8696ba" d="M121 51h144v59H121Z"/>
+      <path fill="#fffeee" stroke="#848fb8" stroke-width="3" d="M121 45H267V102H121Z"/>
+      <path d="M134 53v41m8-36h30m-30 10h61m-61 10h40" fill="none" stroke="#9c9dcb" stroke-width="3"/>
+      <path fill="none" stroke="#4d6f7a" stroke-linecap="round" stroke-width="3" d="M143 62V38q-4-14-14-1v22q2 8 8 2V41"/>
+    </g>
+    <path fill="#51457a" d="M174 113V68L271 58V104Z"/>
+    <path fill="#9993cc" stroke="#51457a" stroke-width="3" d="M174 73V57L267 49V63Z"/>
+    <path fill="#ececf9" d="M178 75 270 65V97L178 108Z"/>
+    <path d="m182 84 70-8m-57 15 20-2m-31 12 40-4" stroke="#c0b3d6" stroke-width="3"/>
+    <g transform="rotate(10 457 77)">
+      <path fill="#f6f1dd" stroke="#586d76" stroke-width="3" d="M396 43h112v65H396Z"/>
+      <path fill="#99aec9" d="M396 43h112v14H396Z"/>
+      <path stroke="#516480" stroke-width="6" stroke-linecap="round" d="M412 37v11m81-11v11"/>
+      <circle cx="449" cy="82" r="20" fill="#4d926e"/>
+      <path fill="none" stroke="#fff9d7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="m438 82 8 8 14-17"/>
+    </g>
+    <g stroke="#503c36" stroke-width="2.5" stroke-linejoin="round">
+      <path fill="#b9623b" d="M496 99q30-4 17-25-12-21 9-24 22 1 9 24t18 25v7h-53Z"/>
+      <path fill="#e38552" d="M492 99h61v13h-61Z"/>
+      <path fill="#563b58" d="M494 112h58v6h-58Z"/>
+    </g>
+    <path fill="#efa452" d="m93 74 6 14 14 6-14 5-6 15-5-15-15-5 15-6ZM559 31l3 10 10 4-10 3-3 10-4-10-9-3 9-4Z"/>
+  </symbol>
 </svg>
