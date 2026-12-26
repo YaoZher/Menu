@@ -191,4 +191,17 @@
     <path fill="#234f45" d="M338 99l4-13 8 8Zm43-58 6-6 17 15-6 6Z"/>
     <path fill="none" stroke="#fff4c9" stroke-width="3" stroke-linecap="round" d="m355 74 23-22"/>
   </symbol>
+  <symbol id="toque" viewBox="0 0 640 144" stroke-linejoin="round">
+    <path fill="#fff9dc" stroke="#244f40" stroke-width="4" d="M270 81C226 78 230 10 282 29 297-3 343 2 356 27 401 10 418 70 371 81L366 123Q325 130 276 123Z"/>
+    <path fill="#ede2b3" d="M242 49Q250 76 278 70L288 104L275 109L272 79Q244 75 242 49M350 34Q388 20 388 53Q384 75 360 69L352 103L366 106L370 79C414 69 395 11 355 30Z"/>
+    <path fill="none" stroke-linecap="round" stroke-width="5" stroke="#fffef6" d="M258 41q10-7 20-1m19-9q11-16 31-10"/>
+    <path fill="none" stroke-linecap="round" stroke-width="4" stroke="#bba772" d="M294 65q4 7 5 17m21-23v19m25-13-4 16"/>
+    <path fill="#397955" stroke="#244f40" stroke-width="4" d="M272 98Q315 87 369 97L366 123Q320 132 276 123Z"/>
+    <path fill="none" stroke="#99bd77" stroke-linecap="round" stroke-width="3" d="M282 104l18-3m43 0 15 2"/>
+    <path fill="#ffd56e" d="M320 119Q301 115 305 102 318 102 320 119M322 119Q320 102 337 100 337 115 322 119"/>
+  </symbol>
+  <symbol id="shine" viewBox="0 0 640 144" fill="#f3a52c">
+    <path d="M216 54q0 14 14 16-14 2-14 17-2-15-15-17 13-2 15-16m192-45q2 14 14 16-12 1-14 15-2-14-14-15 12-2 14-16"/>
+    <circle cx="231" cy="44" r="4"/><circle cx="412" cy="55" r="4"/>
+  </symbol>
 </svg>

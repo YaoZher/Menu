@@ -193,14 +193,19 @@ export function createKitchenArt() {
   const landscapes = [];
   let centreDish;
   function installLandscape() {
-    if (!desktop.matches || !menu) return;
-    const scene = desktopScene();
-    arrange(scene, [[centre.dataset.art, 50, 48, 20.5, 0]]);
-    centreDish = scene.querySelector('.garden-item');
-    centreDish.classList.add('garden-centre');
-    menu.prepend(scene);
-    landscapes.push(scene);
+    if (!desktop.matches) return;
+    if (menu && centre) {
+      const scene = desktopScene();
+      arrange(scene, [[centre.dataset.art, 50, 48, 20.5, 0]]);
+      centreDish = scene.querySelector('.garden-item');
+      centreDish.classList.add('garden-centre');
+      menu.prepend(scene);
+      landscapes.push(scene);
+    }
     const subjects = {
+      '#login-title': [
+        ['toque', 'field-toque'], ['shine', 'toque-glints']
+      ],
       '.market': [
         ['handle', 'basket-arrive'], ['loaf', 'basket-fill'], ['roots', 'basket-fill basket-second'],
         ['tomatoes', 'basket-fill basket-last'], ['wicker', 'basket-arrive']
@@ -223,7 +228,7 @@ export function createKitchenArt() {
     desktop.removeEventListener('change', installLandscape);
   }
   installLandscape();
-  if (!desktop.matches && menu) desktop.addEventListener('change', installLandscape);
+  if (!desktop.matches) desktop.addEventListener('change', installLandscape);
   function select(view, key, direction, animate) {
     const category = String(key).split(':')[0];
     let drawings = ingredients[view];

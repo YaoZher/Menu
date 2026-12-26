@@ -20,7 +20,11 @@
   .field-sun { transform-origin: 303px 123px; }
   .field-sprig { transform-origin: 186px 116px; }
   .field-right { transform-origin: 457px 116px; }
-  .menu-page .menu-backdrop .garden-flight { display: none; }
+  .menu-backdrop .garden-flight { display: none; }
+  .login-main { margin-block: clamp(24px, 6vh, 64px); }
+  .login-card .desktop-scene { width: calc(100% + 32px); margin: -10px -16px 8px; }
+  #login-title { justify-content: center; }
+  #login-title .chef-hat { display: none; }
   .shopping-main, .chef-main, #dish-detail-view { padding-top: 8px; }
   :is(.page-heading, .chef-heading, .detail-toolbar) {
     display: grid;
@@ -108,4 +112,17 @@
   47% { transform: translate(-20px,-3px) rotate(-3deg); }
   63% { transform: translate(-12px,6px) rotate(5deg); }
   81% { transform: translate(-3px,2px); }
+}
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .field-toque { transform-origin: 320px 125px; animation: toque-land .76s ease-out backwards; }
+  .toque-glints { transform-origin: 320px 54px; animation: toque-shine .55s .42s ease-out backwards; }
+}
+@keyframes toque-land {
+  from { transform: translateY(-21px) rotate(-9deg); opacity: 0; }
+  52% { transform: scale(1.05, .88); opacity: 1; }
+  75% { transform: scale(.98, 1.04); }
+}
+@keyframes toque-shine {
+  from { transform: scale(.7); opacity: 0; }
+  63% { transform: scale(1.06); opacity: 1; }
 }
