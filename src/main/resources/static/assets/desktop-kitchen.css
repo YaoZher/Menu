@@ -20,16 +20,16 @@
   .field-sun { transform-origin: 303px 123px; }
   .field-sprig { transform-origin: 186px 116px; }
   .field-right { transform-origin: 457px 116px; }
-  .menu-page:is([data-view="menu"], [data-view="shopping"]) .menu-backdrop .garden-flight { display: none; }
-  .shopping-main { padding-top: 8px; }
-  .page-heading {
+  .menu-page:is([data-view="menu"], [data-view="shopping"], [data-view="detail"]) .menu-backdrop .garden-flight { display: none; }
+  .shopping-main, #dish-detail-view { padding-top: 8px; }
+  :is(.page-heading, .detail-toolbar) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     margin-bottom: 16px;
   }
-  .page-heading > * { grid-area: 1 / 1; }
-  .page-heading .kitchen-scene { display: none; }
-  .page-heading h1 { justify-self: start; }
+  :is(.page-heading, .detail-toolbar) > * { grid-area: 1 / 1; }
+  :is(.page-heading, .detail-toolbar) .kitchen-scene { display: none; }
+  .page-heading h1, #detail-back { justify-self: start; }
   .page-heading .icon-button { justify-self: end; }
   .menu-page #menu { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
   #menu > .desktop-scene, #menu > .menu-sort-actions { grid-area: 1 / 1; margin-bottom: 12px; }
@@ -75,4 +75,21 @@
   from { transform: translateY(-42px) rotate(-11deg); opacity: 0; }
   60% { transform: translateY(6px) rotate(2deg); opacity: 1; }
   80% { transform: translateY(-3px); }
+}
+.stew-lid { transform-origin: 252px 68px; transform: rotate(-12deg); }
+.stew-steam { opacity: .6; }
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .stew-lid { animation: simmer-lift .94s cubic-bezier(.39, 0, .21, 1) backwards; }
+  .stew-steam { animation: simmer-steam 2.85s .45s ease-in-out infinite backwards; }
+  .stew-steam.steam-high { animation-delay: 1.3s; }
+}
+@keyframes simmer-lift {
+  0%, 22% { transform: none; }
+  68% { transform: rotate(-15deg); }
+  86% { transform: rotate(-11deg); }
+}
+@keyframes simmer-steam {
+  0% { opacity: 0; transform: translate(-3px, 8px); }
+  39% { opacity: .7; }
+  100% { opacity: 0; transform: translate(6px, -13px); }
 }

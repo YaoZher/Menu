@@ -129,4 +129,37 @@
     <path fill="#316150" d="M309 92h23l-1 19q-11 7-22 0Z"/>
     <path fill="#fff4c5" d="M314 97q9 1 7 9-6 0-7-9m7 12q-2-10 7-11-1 9-7 11"/>
   </symbol>
+  <symbol id="stew" viewBox="0 0 640 144">
+    <path d="M263 75h-30q-14 0-10 11 5 13 42 13m111 0q37 0 42-13 4-11-10-11h-32" fill="none" stroke="#21493c" stroke-width="9"/>
+    <path d="M257 74h-25m151 0h25" fill="none" stroke="#74ac86" stroke-linecap="round" stroke-width="3"/>
+    <path d="M250 69Q320 54 390 69L385 103Q383 126 361 127Q320 131 279 127 257 126 254 101Z" fill="#34735c" stroke="#173f37" stroke-width="3"/>
+    <path fill="#1e5042" d="M258 106Q316 121 369 88l18-7-4 22q-1 19-21 22-37 5-84 0-15-1-20-19"/>
+    <path fill="#70a87d" d="M264 80q8 3 31 2 5 14-19 17-10 1-12-19"/>
+    <path fill="#fbda83" stroke="#254c3a" stroke-width="2.5" d="M248 68Q316 58 392 68L391 76Q321 86 249 76Z"/>
+    <ellipse cx="320" cy="69" rx="67" ry="7" fill="#8d4823"/>
+    <ellipse cx="320" cy="71" rx="58" ry="4.5" fill="#f6ab4e"/>
+    <path fill="#cc4d2e" d="M319 71q3-15 15-13 11 3 9 13M358 71q5-12 17-6l3 5"/>
+    <path fill="#7ca046" d="M350 72q-17-3-13-14 14 4 13 14 2-15 18-17-1 13-18 17"/>
+    <g fill="none" stroke-linecap="round" stroke-width="3.3">
+      <path stroke="#fff4c3" d="m268 85 2 10m2 5 1 2"/>
+      <path stroke="#e2be72" stroke-width="2" d="M267 115q49 8 105 0"/>
+      <path stroke="#86ae7b" d="M366 89h10m-12 5h8"/>
+    </g>
+    <g fill="#fce7a2">
+      <path d="M319 109q-16-3-16-14 12 1 16 14m1-8q-10-10 1-16 8 9-1 16m2 9q3-14 17-15-3 12-17 15"/>
+      <circle cx="297" cy="104" r="2.3"/><circle cx="343" cy="104" r="2.3"/>
+    </g>
+  </symbol>
+  <symbol id="lid" viewBox="0 0 640 144">
+    <path stroke="#204b3f" stroke-width="3" fill="#83b68b" d="M254 65Q259 41 320 40 381 41 386 65Z"/>
+    <path fill="#397b60" d="M293 57Q348 59 355 46 380 50 384 63H284Z"/>
+    <path stroke="#fff7ce" stroke-linecap="round" stroke-width="4" fill="none" d="M269 55q5-6 24-9m8-1 2-.4"/>
+    <rect x="247" y="61" width="146" height="9" rx="4.5" fill="#41805f" stroke="#1b483b" stroke-width="3"/>
+    <path stroke="#ebc274" stroke-width="2" d="M251 66h138"/>
+    <path fill="#ec9e43" stroke="#824e2a" stroke-width="2.5" d="M310 41l1-7q-10-2-5-9 4-6 23-3 13 6 0 12l2 7Z"/>
+    <path fill="none" stroke="#ffe9a5" stroke-width="3" stroke-linecap="round" d="M311 28q3-4 10-3"/>
+  </symbol>
+  <symbol id="steam" viewBox="0 0 18 44">
+    <path fill="none" stroke="#417964" stroke-width="4.2" stroke-linecap="round" d="M10 40C22 25-5 22 8 5"/>
+  </symbol>
 </svg>

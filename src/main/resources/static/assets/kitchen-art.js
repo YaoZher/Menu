@@ -200,12 +200,23 @@ export function createKitchenArt() {
     centreDish.classList.add('garden-centre');
     menu.prepend(scene);
     landscapes.push(scene);
-    const market = desktopScene([
-      ['handle', 'basket-arrive'], ['loaf', 'basket-fill'], ['roots', 'basket-fill basket-second'],
-      ['tomatoes', 'basket-fill basket-last'], ['wicker', 'basket-arrive']
-    ]);
-    document.querySelector('.market').before(market);
-    landscapes.push(market);
+    const subjects = {
+      '.market': [
+        ['handle', 'basket-arrive'], ['loaf', 'basket-fill'], ['roots', 'basket-fill basket-second'],
+        ['tomatoes', 'basket-fill basket-last'], ['wicker', 'basket-arrive']
+      ],
+      '.serving': [
+        ['stew'], ['lid', 'stew-lid'], ['steam', 'stew-steam', 347, 24, 16, 40],
+        ['steam', 'stew-steam steam-high', 371, 12, 18, 45]
+      ]
+    };
+    for (const [selector, parts] of Object.entries(subjects)) {
+      const host = document.querySelector(selector);
+      if (!host) continue;
+      const landscape = desktopScene(parts);
+      host.before(landscape);
+      landscapes.push(landscape);
+    }
     desktop.removeEventListener('change', installLandscape);
   }
   installLandscape();
