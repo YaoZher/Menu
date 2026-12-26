@@ -152,25 +152,25 @@ export function createKitchenArt() {
     animate(surface, [{ opacity: 0 }, { opacity: 1 }],
       { duration: 680, easing: 'cubic-bezier(.24,.4,.2,1)' }, () => outgoing.remove());
   }
-  function corner(side, pieces) {
+  function borderHerbs(side, pieces) {
     const frame = group('garden-frame garden-' + side);
     const patch = group('garden-patch');
-    arrange(frame, [['bank', 50, 50, 100, side === 'north' ? 0 : 180]]);
     arrange(patch, pieces);
     frame.append(patch);
     backdrop.append(frame);
     return patch;
   }
 
-  const north = corner('north', [
-    ['herb', 57, 9, 47, -151], ['leaf', 92, 47, 23, 119],
-    ['citrus', 88, 27, 37, -21], ['flower', 71, 35, 11, 12], ['seeds', 64, 47, 10, 12],
-    ['leaf', 44, 27, 12, 11], ['seeds', 34, 16, 9, 32], ['flower', 94, 66, 8, 0]
+  // Scatter the ingredients along two different arcs, leaving the content column clear.
+  const north = borderHerbs('north', [
+    ['herb', 67, 22, 73, -72], ['leaf', 35, 59, 26, 122],
+    ['citrus', 47, 34, 58, -21], ['flower', 25, 24, 20, 12],
+    ['seeds', 71, 48, 17, 19], ['leaf', 64, 80, 37, -22]
   ]);
-  const south = corner('south', [
-    ['herb', 8, 56, 46, -23], ['leaf', 25, 95, 29, 19],
-    ['tomato', 19, 83, 37, 12], ['flower', 28, 60, 11, 6], ['seeds', 38, 74, 10, -4],
-    ['leaf', 9, 22, 13, -38], ['seeds', 23, 42, 9, 4], ['flower', 45, 96, 9, 13]
+  const south = borderHerbs('south', [
+    ['leaf', 40, 10, 31, -15], ['seeds', 72, 28, 17, 9],
+    ['herb', 40, 56, 75, -29], ['tomato', 55, 67, 64, 9],
+    ['flower', 36, 77, 22, 6], ['leaf', 76, 91, 25, 54]
   ]);
   document.body.prepend(backdrop);
 
@@ -265,7 +265,7 @@ export function createKitchenArt() {
       let order = 0;
       for (const item of parent.children) {
         const motif = item.dataset.art;
-        if (!motif || motif === 'bank' || (!initial && focus.includes(item))) continue;
+        if (!motif || (!initial && focus.includes(item))) continue;
         const sprout = motif === 'herb' || motif === 'leaf';
         const transform = sprout ? 'rotate(' + (sign * 36) + 'deg) scale(.4)'
           : 'translate(' + (sign * 24) + '%, 46%) rotate(' + (-sign * 45) + 'deg) scale(.3)';

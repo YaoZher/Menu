@@ -1,4 +1,4 @@
-/* Kitchen illustrations sit outside the content column, with a faint wash inside it. */
+/* The decorative layers never intercept clicks or affect the scroll container. */
 .login-page { min-height: 100dvh; isolation: isolate; }
 .menu-backdrop-expressive {
   position: fixed;
@@ -15,18 +15,30 @@
     radial-gradient(ellipse 24% 31% at 68% 20%, #fffef688, transparent);
 }
 .garden-frame {
-  --edge: clamp(0px, 50vw - 526px, 320px);
   position: absolute;
-  width: clamp(320px, 34vw, 540px);
-  aspect-ratio: 1;
-  mask-image: linear-gradient(var(--fade), #000c, #000a max(0px, var(--edge) - 64px),
-    #0002 calc(var(--edge) + 12px), #0001 78%, transparent),
-    linear-gradient(var(--vertical), #000 65%, transparent 99%);
-  mask-composite: intersect;
+  width: clamp(112px, 42vw - 437px, 250px);
+  height: clamp(330px, 72%, 760px);
+  opacity: .69;
 }
-.garden-north { top: 0; right: 0; --fade: to left; --vertical: to bottom; }
-.garden-south { bottom: 0; left: 0; --fade: to right; --vertical: to top; }
+.garden-north { top: 8%; right: max(1%, (100vw - 1740px) / 4); }
+.garden-south { bottom: 7%; left: max(1%, (100vw - 1740px) / 4); }
 .garden-patch { position: absolute; inset: 0; }
+.garden-frame .garden-item:is([data-art="leaf"], [data-art="seeds"]) { opacity: .71; }
+/* Keep the patches loose, with a different balance on each route. */
+[data-scene="shopping"] .garden-north { translate: 2% 26%; }
+[data-scene="shopping"] .garden-south { translate: 0 -19%; }
+[data-scene="review"] .garden-frame { height: 55%; opacity: .5; }
+[data-scene="detail"] .garden-north { translate: 4% 14%; }
+[data-scene="detail"] .garden-south { translate: -5% -18%; }
+[data-scene="login"] .garden-frame { width: min(23vw, 310px); opacity: .8; }
+[data-scene="login"] .garden-north { right: 6%; }
+[data-scene="login"] .garden-south { left: 7%; }
+@media (prefers-reduced-motion: no-preference) {
+  .garden-frame { transition: translate .86s var(--motion-ease), opacity .5s; }
+}
+@media (max-width: 1290px) {
+  .menu-page .garden-frame { opacity: .12; }
+}
 .garden-item {
   position: absolute;
   width: var(--size);
@@ -45,15 +57,12 @@
 }
 .garden-banner, .garden-ribbon { display: none; }
 @media (max-width: 1170px) {
-  .garden-frame { opacity: .37; }
   .menu-backdrop .garden-accent { filter: opacity(.42); }
-  .login-page .garden-frame { opacity: .8; }
+  .login-page .garden-frame { opacity: .46; }
 }
 @media (max-width: 700px) {
   .menu-page .menu-hero { position: relative; overflow: hidden; }
-  .garden-frame { --edge: 110px; width: min(68vw, 330px); opacity: .13; }
-  .login-page .garden-frame { opacity: .32; }
-  .login-page .garden-south { --edge: 72vw; opacity: .72; }
+  .login-page .garden-frame { opacity: .17; }
   .garden-banner {
     display: block;
     position: absolute;
@@ -111,7 +120,7 @@
   .garden-ribbon .garden-accent { width: 13px; }
   .garden-ribbon:not(.is-compact) .garden-item svg,
   .garden-ribbon:not(.is-compact) .garden-steam { animation-play-state: paused; }
-  .menu-page .garden-frame { opacity: .07; }
+  .menu-page .garden-frame { opacity: .08; width: 26vw; }
 }
 @supports (animation-timeline: scroll()) {
   @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
@@ -125,9 +134,6 @@
   }
 }
 @keyframes garden-depth { to { transform: translateY(var(--drift)); } }
-@supports not (mask-composite: intersect) {
-  .menu-backdrop .garden-frame { opacity: .07; }
-}
 @supports not (translate: -50% -50%) {
   .garden-item { transform: translate(-50%, -50%) !important; }
 }
