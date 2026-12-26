@@ -157,6 +157,20 @@ export function createKitchenArt() {
     animate(surface, [{ opacity: 0 }, { opacity: 1 }],
       { duration: 680, easing: 'cubic-bezier(.24,.4,.2,1)' }, () => outgoing.remove());
   }
+  function tintMenu(category, direction, animate) {
+    const tone = Object.hasOwn(categories, category) ? category : 'all';
+    if (surface.dataset.tone === tone) return;
+    surface.dataset.tone = tone;
+    const beam = group('menu-sunbeam');
+    surface.replaceChildren(beam);
+    if (animate) {
+      animate(beam, [
+        { opacity: 0, transform: 'translateX(' + (direction * 35) + '%)' },
+        { opacity: .81, offset: .47 },
+        { opacity: .4, transform: 'none' }
+      ], { duration: 840, easing: 'cubic-bezier(.22,.5,.22,1)' });
+    }
+  }
   function borderHerbs(side, pieces) {
     const frame = group('garden-frame garden-' + side);
     const patch = group('garden-patch');
@@ -249,6 +263,7 @@ export function createKitchenArt() {
   function select(view, key, direction, animate) {
     showSurface(view, animate);
     const category = String(key).split(':')[0];
+    if (view === 'menu') tintMenu(category, direction, animate);
     let drawings = ingredients[view];
     if (view === 'menu' && Object.hasOwn(categories, category)) drawings = categories[category];
     if (view === 'review' && Object.hasOwn(reviews, key)) drawings = reviews[key];

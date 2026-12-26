@@ -145,3 +145,20 @@
 @media (max-width: 700px) {
   .wash-login::after { inset: auto -26% 0; height: 49%; }
 }
+
+/* Colour travels from the chosen filter, independently of the slowly moving hills. */
+.menu-sunbeam {
+  position: absolute;
+  inset: 0;
+  opacity: .4;
+  background: radial-gradient(ellipse 72% 62% at 53% 41%, var(--tint, #fffdef), transparent);
+}
+.wash-menu[data-tone="主食"] { --tint: #ffcf76; }
+.wash-menu[data-tone="前菜"] { --tint: #8cddca; }
+.wash-menu[data-tone="主菜"] { --tint: #f5ab86; }
+.wash-menu[data-tone="配菜"] { --tint: #b3e282; }
+.wash-menu[data-tone="汤"] { --tint: #ffd8a7; }
+.wash-menu[data-tone="水果"] { --tint: #ffa8b4; }
+@media (max-width: 700px) {
+  .menu-sunbeam { top: var(--sticky-menu-height); }
+}
