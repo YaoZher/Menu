@@ -162,4 +162,33 @@
   <symbol id="steam" viewBox="0 0 18 44">
     <path fill="none" stroke="#417964" stroke-width="4.2" stroke-linecap="round" d="M10 40C22 25-5 22 8 5"/>
   </symbol>
+  <symbol id="book" viewBox="0 0 640 144" stroke-linejoin="round">
+    <path d="M257 30Q259 24 266 25l94-9q8-1 9 6l8 90q0 8-8 8l-96 10q-7 0-8-9Z" fill="#387659" stroke="#254d42" stroke-width="3"/>
+    <rect x="274" y="24" width="101" height="105" rx="8" fill="#295b4d" stroke="#204739" stroke-width="3"/>
+    <path fill="#f6b755" d="M375 43h5q4 0 4 4v12q0 4-4 4h-5Z"/>
+    <rect x="277" y="21" width="94" height="101" rx="6" fill="#e9c980"/>
+    <rect x="277" y="18" width="94" height="100" rx="6" fill="#fff8de" stroke="#43694f" stroke-width="2.7"/>
+    <path fill="#f3e6b4" d="M280 25q4 7 16 7h72v-8q0-4-5-4h-76Z"/>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#2a5444" stroke-width="6" d="M291 13v13m16-13v13m16-13v13m16-13v13m16-13v13"/>
+      <path stroke="#efb657" stroke-width="3" d="M292 13v9m16-9v9m16-9v9m16-9v9m16-9v9"/>
+      <path stroke="#d8d9a8" stroke-width="2" d="M289 63h64M289 87h61"/>
+      <path stroke="#94af80" stroke-width="4" d="M314 49h35m-35 25h24"/>
+      <path stroke="#347559" stroke-width="4" d="m290 48 5 5 9-11m-14 32 5 5 9-11"/>
+    </g>
+    <path d="M291 93h12v12h-12Z" fill="#dde9ca" stroke="#84a670" stroke-width="2"/>
+    <path fill="#dc764a" d="M284 114h13v22l-7-5-6 5Z"/>
+    <path d="M354 118l16-16h-11q-6 0-6 6Z" fill="#d5d5a8" stroke="#739272" stroke-width="2"/>
+  </symbol>
+  <symbol id="ink" viewBox="0 0 640 144">
+    <path d="M313 101q7-15 12-3t14-1" stroke="#337456" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="pencil" viewBox="0 0 640 144" stroke-linejoin="round">
+    <path fill="#ffe7ad" stroke="#593f2b" stroke-width="2.5" d="M340 97l5-21 47-45q9-3 16 14l-47 46Z"/>
+    <path fill="#eda134" d="M347 76l43-42 14 13-44 42-1-9Z"/>
+    <path fill="#ffd565" d="M347 76l44-42 6 5-40 41Z"/>
+    <path fill="#eb8057" d="M388 38l6-6q8 1 13 12l-6 6Z"/>
+    <path fill="#234f45" d="M338 99l4-13 8 8Zm43-58 6-6 17 15-6 6Z"/>
+    <path fill="none" stroke="#fff4c9" stroke-width="3" stroke-linecap="round" d="m355 74 23-22"/>
+  </symbol>
 </svg>
