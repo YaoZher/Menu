@@ -48,6 +48,22 @@ Three.js 仅在进入有模型的菜品详情页时加载。改名后同步更�
 
 圆点行是材料，`//` 行是步骤，其他行是普通备注。待采购按菜品列出材料，可连续打勾，展开“做法”备菜。勾选立即更新，保存失败时提示并回滚；修改原料后同步更新，未变动原料保留勾选。
 
+## 本机开发与发布
+
+在开发工作区执行一次以下 PowerShell 命令，启用本机开发模式。标记和测试数据均由 Git 忽略。
+
+~~~powershell
+New-Item -ItemType Directory -Path .\data\development -Force
+New-Item -ItemType File -Path .\data\development\enabled -Force
+.\start-menu.cmd
+~~~
+
+若在同一台电脑维护生产站，请让开发工作区保持在支持该标记的分支，使用单独目录运行发布版本。
+
+开发模式使用前端 http://127.0.0.1:34456/ 和后端 127.0.0.1:12234，拒绝公网域名及带 Cloudflare 标头的请求。请勿将开发端口配置到隧道。开发库为 `data/development/menu-dev.mv.db`，厨师密码单独加密保存，也可用环境变量 `MENU_DEV_CHEF_PASSWORD`。开发会话名为 `MENU_DEV_SESSION`。修改代码后，停止开发实例，重新构建并启动。
+
+在 `dev` 上按独立改动提交并推送。测试通过后再合并至 `main`，按选定的提交构建和发布。发布前离线备份正式数据库，保留旧版程序，发布后检查菜单、登录和模型。切换程序版本时保留生产配置、密码和数据。
+
 ## 部署与数据
 
 `menu.yaozher.com → cloudflared → 127.0.0.1:34455 前端 → 127.0.0.1:12233 后端`。Cloudflare 的 Service URL 使用 `http://127.0.0.1:34455`。
