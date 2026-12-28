@@ -121,6 +121,7 @@ function run() {
   if (localOnly) {
     const db = fileURLToPath(new URL('./data/development/menu-dev', import.meta.url)).replaceAll('\\', '/');
     Object.assign(javaEnv, {
+      MENU_DEV_MODE: '1',
       SERVER_PORT: String(backendPort),
       MENU_DATA_PATH: db,
       SPRING_DATASOURCE_URL: 'jdbc:h2:file:' + db + ';DB_CLOSE_ON_EXIT=FALSE',
