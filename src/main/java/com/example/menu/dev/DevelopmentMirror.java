@@ -38,7 +38,7 @@ public final class DevelopmentMirror {
         if (!backups.isAbsolute() || !backups.toRealPath().equals(backups.normalize())) {
             throw new IOException("Expected an absolute backup directory without links");
         }
-        refresh(dev, backups, db -> {});
+        refresh(dev, backups, db -> DevelopmentMedia.apply(db, Path.of("tools", "dev-media")));
     }
 
     @FunctionalInterface
