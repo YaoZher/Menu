@@ -5,7 +5,7 @@ import { once } from 'node:events';
 import { spawn, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { createFrontendServer } from './frontend-server.mjs';
+import { createFrontendServer, developmentPorts } from './frontend-server.mjs';
 
 async function listen(server, t) {
   server.listen(0, '127.0.0.1');
@@ -198,4 +198,24 @@ test('CLI preserves Java failure exit status and closes its listening frontend',
   assert.equal(result.code, 1);
   assert.match(result.stdout, /Frontend:/);
   await assert.rejects(requestTo(port));
+});
+
+test('development defaults to its own ports and refuses either production port', () => {
+  assert.deepEqual(developmentPorts({}), { backendPort: 12234, frontendPort: 34456 });
+  for (const port of ['12233', '34455']) {
+    assert.throws(() => developmentPorts({ FRONTEND_PORT: port }), /production port/);
+    assert.throws(() => developmentPorts({ PORT: port }), /production port/);
+  }
+});
+
+test('local development does not forward public hosts or Cloudflare requests', async t => {
+  let hits = 0;
+  const backend = http.createServer((req, res) => { hits++; res.end('local'); });
+  const backendPort = await listen(backend, t);
+  const port = await listen(createFrontendServer({ backendPort, localOnly: true }), t);
+  for (const headers of [{ Host: 'menu.yaozher.com' }, { 'CF-Ray': 'test' }, { 'CF-Connecting-IP': '192.0.2.1' }]) {
+    assert.equal((await requestTo(port, { headers })).status, 403);
+  }
+  assert.equal(hits, 0);
+  assert.equal((await requestTo(port)).body, 'local');
 });

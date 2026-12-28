@@ -3,7 +3,7 @@ import { isIP } from 'node:net';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, statSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HOP_HEADERS = new Set([
   'connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization',
@@ -50,9 +50,24 @@ function portNumber(value, name) {
   return port;
 }
 
-export function createFrontendServer({ backendPort = 12233, upstreamTimeoutMs = 30_000 } = {}) {
+export function developmentPorts(env) {
+  const backendPort = portNumber(env.PORT || 12234, 'Backend port');
+  const frontendPort = portNumber(env.FRONTEND_PORT || 34456, 'Frontend port');
+  if ([backendPort, frontendPort].some(port => port === 12233 || port === 34455)) {
+    throw new Error('Development cannot use a production port.');
+  }
+  return { backendPort, frontendPort };
+}
+
+export function createFrontendServer({ backendPort = 12233, upstreamTimeoutMs = 30_000, localOnly = false } = {}) {
   const port = portNumber(backendPort, 'Backend port');
   return http.createServer((request, response) => {
+    if (localOnly && (!/^(?:127\.0\.0\.1|localhost)(?::\d+)?$/i.test(request.headers.host || '')
+        || 'cf-ray' in request.headers || 'cf-connecting-ip' in request.headers || 'cf-visitor' in request.headers)) {
+      response.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+      response.end('Local development only.');
+      return;
+    }
     if (!request.url?.startsWith('/')) {
       response.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
       response.end('Invalid request target.');
@@ -97,9 +112,26 @@ function run() {
     if (!isAbsolute(options.tmp)) throw new Error('--tmp must be an absolute directory path.');
     mkdirSync(options.tmp, { recursive: true });
   }
-  const backendPort = portNumber(process.env.PORT || 12233, 'PORT');
-  const frontendPort = portNumber(process.env.FRONTEND_PORT || 34455, 'FRONTEND_PORT');
-  const server = createFrontendServer({ backendPort });
+  const localOnly = existsSync(new URL('./data/development/enabled', import.meta.url));
+  const { backendPort, frontendPort } = localOnly ? developmentPorts(process.env) : {
+    backendPort: portNumber(process.env.PORT || 12233, 'PORT'),
+    frontendPort: portNumber(process.env.FRONTEND_PORT || 34455, 'FRONTEND_PORT'),
+  };
+  const javaEnv = { ...process.env, PORT: String(backendPort), SERVER_ADDRESS: '127.0.0.1' };
+  if (localOnly) {
+    const db = fileURLToPath(new URL('./data/development/menu-dev', import.meta.url)).replaceAll('\\', '/');
+    Object.assign(javaEnv, {
+      SERVER_PORT: String(backendPort),
+      MENU_DATA_PATH: db,
+      SPRING_DATASOURCE_URL: 'jdbc:h2:file:' + db + ';DB_CLOSE_ON_EXIT=FALSE',
+      SPRING_DATASOURCE_USERNAME: 'sa',
+      SPRING_DATASOURCE_PASSWORD: '',
+      MENU_DB_PASSWORD: '',
+      SERVER_SERVLET_SESSION_COOKIE_NAME: 'MENU_DEV_SESSION',
+      COOKIE_SECURE: 'false',
+    });
+  }
+  const server = createFrontendServer({ backendPort, localOnly });
   let child;
   let stopping = false;
   let forceTimer;
@@ -128,7 +160,7 @@ function run() {
     child = spawn('java', [
       '-Xms64m', '-Xmx384m', `-Djava.io.tmpdir=${options.tmp}`, `-Djdk.net.unixdomain.tmpdir=${options.tmp}`,
       '-jar', options.jar,
-    ], { stdio: 'inherit', windowsHide: true, env: { ...process.env, PORT: String(backendPort), SERVER_ADDRESS: '127.0.0.1' } });
+    ], { stdio: 'inherit', windowsHide: true, env: javaEnv });
     child.on('error', error => { console.error(`Java failed: ${error.message}`); stop(1); });
     child.on('exit', (code, signal) => {
       if (forceTimer) clearTimeout(forceTimer);
