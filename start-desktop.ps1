@@ -1,11 +1,21 @@
 ﻿param([switch]$NoBrowser, [switch]$ResetPassword)
 
 $ErrorActionPreference = 'Stop'
-$menuUrl = 'http://127.0.0.1:34455/'
+$menuDevDir = Join-Path $PSScriptRoot 'data\development'
+$menuIsDev = Test-Path -LiteralPath (Join-Path $menuDevDir 'enabled') -PathType Leaf
+$menuBackendPort = if ($menuIsDev) { 12234 } else { 12233 }
+$menuFrontendPort = if ($menuIsDev) { 34456 } else { 34455 }
+$menuUrl = "http://127.0.0.1:$menuFrontendPort/"
 $menuJar = Join-Path $PSScriptRoot 'target\menu-1.0.0.jar'
 $menuFrontendScript = Join-Path $PSScriptRoot 'frontend-server.mjs'
 $menuPasswordFile = Join-Path $env:LOCALAPPDATA 'YaoZherMenu\chef-password.dpapi'
 $menuLegacyPasswordFile = Join-Path $env:LOCALAPPDATA 'YaoZherMenu\admin-password.dpapi'
+$menuPriorPath = $env:PATH
+if ($menuIsDev) {
+    $menuPasswordFile = Join-Path $menuDevDir 'chef-password.dpapi'
+    $menuLegacyPasswordFile = $menuPasswordFile
+    $env:PATH = (Join-Path $menuDevDir 'runtime') + ';' + $env:PATH
+}
 $menuBrowserJob = $null
 $menuOriginalPort = $env:PORT
 $menuOriginalFrontendPort = $env:FRONTEND_PORT
@@ -31,7 +41,7 @@ try {
         if (-not $NoBrowser) { Start-Process -FilePath $menuUrl }
         exit 0
     }
-    foreach ($menuPortToCheck in @(12233, 34455)) {
+    foreach ($menuPortToCheck in @($menuBackendPort, $menuFrontendPort)) {
         $menuProbe = New-Object Net.Sockets.TcpClient
         $menuPortBusy = $false
         try { $menuProbe.Connect('127.0.0.1', $menuPortToCheck); $menuPortBusy = $true }
@@ -49,7 +59,11 @@ try {
         if ($LASTEXITCODE -ne 0) { throw '构建失败，请查看上方错误信息。' }
     }
 
-    if (-not $env:MENU_CHEF_PASSWORD -and $env:MENU_ADMIN_PASSWORD) { $env:MENU_CHEF_PASSWORD = $env:MENU_ADMIN_PASSWORD }
+    if ($menuIsDev) {
+        $env:MENU_CHEF_PASSWORD = $env:MENU_DEV_CHEF_PASSWORD
+    } elseif (-not $env:MENU_CHEF_PASSWORD -and $env:MENU_ADMIN_PASSWORD) {
+        $env:MENU_CHEF_PASSWORD = $env:MENU_ADMIN_PASSWORD
+    }
     $menuSavedPasswordFile = if (Test-Path -LiteralPath $menuPasswordFile) { $menuPasswordFile } else { $menuLegacyPasswordFile }
     if ($ResetPassword -or [string]::IsNullOrEmpty($env:MENU_CHEF_PASSWORD)) {
         if (-not $ResetPassword -and (Test-Path -LiteralPath $menuSavedPasswordFile)) {
@@ -84,11 +98,11 @@ try {
         }
     }
 
-    $env:PORT = '12233'
-    $env:FRONTEND_PORT = '34455'
+    $env:PORT = [string]$menuBackendPort
+    $env:FRONTEND_PORT = [string]$menuFrontendPort
     $menuUsername = if ($env:MENU_CHEF_USERNAME) { $env:MENU_CHEF_USERNAME } else { 'chef' }
     Write-Host ('本地审核：' + $menuUrl + 'chef  账号：' + $menuUsername)
-    Write-Host ('本地前端：' + $menuUrl + '  后端：http://127.0.0.1:12233/')
+    Write-Host ('本地前端：' + $menuUrl + '  后端：http://127.0.0.1:' + $menuBackendPort + '/')
     Write-Host '启动后请保留此窗口；按 Ctrl+C 停止网站。'
 
     if (-not $NoBrowser) {
@@ -115,6 +129,7 @@ try {
         Stop-Job -Job $menuBrowserJob -ErrorAction SilentlyContinue
         Remove-Job -Job $menuBrowserJob -Force -ErrorAction SilentlyContinue
     }
+    $env:PATH = $menuPriorPath
     $env:PORT = $menuOriginalPort
     $env:FRONTEND_PORT = $menuOriginalFrontendPort
     $env:MENU_CHEF_PASSWORD = $menuOriginalPassword
