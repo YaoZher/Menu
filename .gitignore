@@ -7,3 +7,15 @@
 hs_err_*
 /output/
 /菜单网站迁移包_20261122/
+
+# Machine-local databases, deployment tools, credentials and generated files
+/db/
+/backups/
+/work/
+/outputs/
+/.mvn/maven.config
+*.mv.db
+*.trace.db
+*.dpapi
+password.txt
+node_modules/
