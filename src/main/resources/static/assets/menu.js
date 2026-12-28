@@ -1,3 +1,4 @@
+import { videoLabel } from './video-label.js';
 import { $, element, icon, api, writeApi, safeVideoUrl, safeImageUrl, toast, showError, loading, emptyState, setDialogBusy, setButtonPending, authExpired } from './common.js';
 import { getNoteLines, insertNoteMarker, renderNoteContent } from './notes.js';
 import { ImageValidationError, prepareUploadImage, validateImageDimensions, extractVideoUrl } from './submission-input.js';
@@ -209,8 +210,8 @@ function renderDishDetail(dish) {
   if (video) {
     const link = element('a', 'video-link');
     link.href = video; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', `观看${dish.name}的视频（新窗口打开）`);
-    link.append(icon('play'), element('span', '', '视频'));
+    link.setAttribute('aria-label', `观看${dish.name}的${videoLabel(video)}（新窗口打开）`);
+    link.append(icon('play'), element('span', '', videoLabel(video)));
     body.append(link);
   }
   const actions = element('div', 'dish-detail-actions');

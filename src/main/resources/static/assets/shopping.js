@@ -1,3 +1,4 @@
+import { videoLabel } from './video-label.js';
 import { $, element, icon, api, writeApi, safeVideoUrl, toast, loading, emptyState, setButtonPending, authExpired } from './common.js';
 import { getNoteLines, renderNoteContent } from './notes.js';
 import { OptimisticCheckQueue } from './optimistic-checks.js';
@@ -213,9 +214,9 @@ function shoppingCard(entry) {
     const notes = renderNoteContent({ noteLines: preparation });
     if (notes) details.append(notes);
     if (video) {
-      const link = element('a', 'video-link', '视频');
+      const link = element('a', 'video-link', videoLabel(video));
       link.href = video; link.target = '_blank'; link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label', `观看${entry.dish.name}的视频（新窗口打开）`);
+      link.setAttribute('aria-label', `观看${entry.dish.name}的${videoLabel(video)}（新窗口打开）`);
       details.append(link);
     }
     details.addEventListener('toggle', () => { if (details.open) expanded.add(entry.id); else expanded.delete(entry.id); });

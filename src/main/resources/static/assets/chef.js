@@ -1,3 +1,4 @@
+import { videoLabel } from './video-label.js';
 import { $, element, icon, api, writeApi, safeVideoUrl, safeImageUrl, dateText, toast, showError, loading, emptyState, setButtonPending, setDialogBusy, authExpired } from './common.js';
 import { renderNoteContent } from './notes.js';
 import { renderTagChips } from './tags.js';
@@ -51,8 +52,8 @@ function snapshot(data, side, operation) {
   if (video) {
     const link = element('a', 'video-link');
     link.href = video; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    link.append(icon('play'), element('span', '', '视频 ↗'));
-    link.setAttribute('aria-label', `查看${data.name}的视频（新窗口打开）`);
+    link.append(icon('play'), element('span', '', videoLabel(video) + ' ↗'));
+    link.setAttribute('aria-label', `查看${data.name}的${videoLabel(video)}（新窗口打开）`);
     panel.append(link);
   }
   return panel;
