@@ -42,6 +42,7 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain security(HttpSecurity http, ObjectMapper mapper,
+            @Value("${server.servlet.session.cookie.name:JSESSIONID}") String sessionCookie,
             @Value("${app.rate-limit.enabled:true}") boolean rateLimitEnabled) throws Exception {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.POST, "/api/submissions", "/api/shopping", "/api/chef/login", "/api/chef/logout").permitAll()
@@ -54,7 +55,7 @@ public class SecurityConfig {
                 .successHandler((request, response, auth) -> json(mapper, response, 200, Map.of("username", auth.getName())))
                 .failureHandler((request, response, error) -> json(mapper, response, 401, Map.of("message", "账号或密码不正确"))));
         http.logout(logout -> logout.logoutUrl("/api/chef/logout")
-                .invalidateHttpSession(true).deleteCookies("JSESSIONID")
+                .invalidateHttpSession(true).deleteCookies(sessionCookie)
                 .logoutSuccessHandler((request, response, auth) -> json(mapper, response, 200, Map.of("message", "已退出登录"))));
         http.exceptionHandling(errors -> errors
                 .authenticationEntryPoint((request, response, error) -> {
