@@ -9,10 +9,14 @@ import java.util.UUID;
 public final class MenuViews {
     private MenuViews() { }
 
-    public record DishView(Long id, String name, String imageUrl, String videoUrl, String notes, List<NoteLine> noteLines,
+    public record DishView(Long id, String name, String imageUrl, String modelUrl, String videoUrl, String notes, List<NoteLine> noteLines,
                            List<TagRef> tags, long version, Instant updatedAt) {
         public static DishView from(Dish dish) {
-            return new DishView(dish.getId(), dish.getName(), MenuViews.imageUrl(dish.getImageId()),
+            return from(dish, null);
+        }
+
+        public static DishView from(Dish dish, String modelUrl) {
+            return new DishView(dish.getId(), dish.getName(), MenuViews.imageUrl(dish.getImageId()), modelUrl,
                     dish.getVideoUrl(), dish.getNotes(), dish.getNoteLines(), dish.getTags(), dish.getVersion(), dish.getUpdatedAt());
         }
     }

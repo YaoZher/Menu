@@ -163,6 +163,44 @@ class MenuIntegrationTest {
         mvc.perform(multipart("/api/submissions").param("operation", "DELETE").param("dishId", "oops").with(csrf())).andExpect(status().isBadRequest());
     }
 
+    @Test void modelSurvivesChefCoverReplacementAndApprovedRenames() throws Exception {
+        String model = "/assets/models/apple-steak.glb";
+        JsonNode dish = published("法式苹果炖牛排");
+        assertThat(dish.path("modelUrl").asText()).isEqualTo(model);
+        mvc.perform(get(model)).andExpect(status().isOk());
+
+        mvc.perform(multipart("/api/chef/dishes")
+                .file(new MockMultipartFile("image", "dish.png", "image/png", pngImage()))
+                .param("operation", "UPDATE").param("dishId", dish.path("id").asText())
+                .param("expectedVersion", dish.path("version").asText())
+                .param("name", "法式苹果炖猪排").param("imageAction", "REPLACE").with(chef()).with(csrf()))
+                .andExpect(status().isOk());
+        dish = findDish("法式苹果炖猪排");
+        assertThat(dish.path("imageUrl").asText()).startsWith("/media/");
+        assertThat(dish.path("modelUrl").asText()).isEqualTo(model);
+
+        long request = submit(change("UPDATE", dish).param("name", "苹果慢炖").param("imageAction", "REMOVE"));
+        assertThat(findDish("苹果慢炖")).isNull();
+        approve(request, 200);
+        dish = findDish("苹果慢炖");
+        assertThat(dish.path("imageUrl").isNull()).isTrue();
+        assertThat(dish.path("modelUrl").asText()).isEqualTo(model);
+        approve(submit(change("UPDATE", dish).param("name", "苹果慢炖（新版）")), 200);
+        assertThat(findDish("苹果慢炖（新版）").path("modelUrl").asText()).isEqualTo(model);
+        assertThat(published("苹果慢炖").path("modelUrl").isNull()).isTrue();
+    }
+
+    @Test void unapprovedNamesAndPartialMatchesDoNotAttachModels() throws Exception {
+        String name = "可乐鸡翅盖饭";
+        JsonNode dish = published(name);
+        assertThat(dish.path("modelUrl").isNull()).isTrue();
+        long request = submit(change("UPDATE", dish).param("name", "可乐鸡翅"));
+        assertThat(findDish(name).path("modelUrl").isNull()).isTrue();
+        mvc.perform(post("/api/chef/submissions/{id}/reject", request).with(chef()).with(csrf())
+                .contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isOk());
+        assertThat(findDish(name).path("modelUrl").isNull()).isTrue();
+    }
+
     @Test void pendingImagesArePrivateAndPublishedImagesAreReadable() throws Exception {
         String name = "带图-" + System.nanoTime();
         long id = submit(create(name).file(new MockMultipartFile("image", "dish.png", "image/png", pngImage()))

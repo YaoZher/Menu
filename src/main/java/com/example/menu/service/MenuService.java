@@ -19,14 +19,17 @@ public class MenuService {
     private final ShoppingService shopping;
     private final TagService tags;
     private final MenuOrderService ordering;
+    private final DishModels models;
 
-    public MenuService(DishRepository dishes, SubmissionRepository submissions, ImageService images, ShoppingService shopping, TagService tags, MenuOrderService ordering) {
+    public MenuService(DishRepository dishes, SubmissionRepository submissions, ImageService images,
+                       ShoppingService shopping, TagService tags, MenuOrderService ordering, DishModels models) {
         this.dishes = dishes;
         this.submissions = submissions;
         this.images = images;
         this.shopping = shopping;
         this.tags = tags;
         this.ordering = ordering;
+        this.models = models;
     }
 
     @Transactional(readOnly = true) // 只读事务：这个事务预期只读取数据。
@@ -42,10 +45,9 @@ public class MenuService {
 
     public List<DishView> listMenu() {
         // 查询菜单
-        return ordering.listDishes() // 从数据库查询所有菜品；设置手动顺序后保持该顺序，否则按更新时间和 ID 倒序排列。
-        .stream()
-        .map(DishView::from) // 将 Dish 实体转换为 DishView 响应对象。
-        .toList();
+        var menu = ordering.listDishes(); // 从数据库查询所有菜品；设置手动顺序后保持该顺序，否则按更新时间和 ID 倒序排列。
+        var modelUrls = models.forMenu(menu);
+        return menu.stream().map(dish -> DishView.from(dish, modelUrls.get(dish.getId()))).toList();
     }
 
     @Transactional
