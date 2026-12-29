@@ -197,7 +197,6 @@ function renderDishDetail(dish) {
     updateShoppingButtons();
     return;
   }
-  closeDishViewer();
   renderedDetail = fingerprint;
   const article = element('article', 'dish-detail dish-detail-layout');
   const body = element('div', 'dish-detail-body');

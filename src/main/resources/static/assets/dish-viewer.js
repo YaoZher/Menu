@@ -1,9 +1,9 @@
 import { element, icon } from './common.js';
 import { dishModelUrl } from './dish-models.js';
 
-let closeActive = null;
+let active = null;
 export function closeDishViewer() {
-  closeActive?.();
+  active?.close();
 }
 
 function button(text, label) {
@@ -16,7 +16,15 @@ function button(text, label) {
 
 export function dishMedia(dish, createCover) {
   const model = dishModelUrl(dish);
-  if (!model) return createCover();
+  // Saving changes the version and may replace the cover, but the camera belongs to the model.
+  if (dish.id != null && active?.id === dish.id && active.model === model) {
+    active.rename(dish.name);
+    return active.media;
+  }
+  if (!model) {
+    closeDishViewer();
+    return createCover();
+  }
 
   const media = element('div', 'dish-media');
   const stage = element('div', 'model-stage');
@@ -32,11 +40,17 @@ export function dishMedia(dish, createCover) {
   media.append(stage, label, tools, retry);
 
   let session = null;
+  let dishName = dish.name;
+  function rename(name) {
+    dishName = name;
+    session.canvas.setAttribute('aria-label', name + '三维模型，方向键旋转，加减键缩放');
+  }
+
   function close() {
     if (!session) return;
     const { controller, canvas, timer } = session;
     session = null;
-    closeActive = null;
+    active = null;
     clearTimeout(timer);
     controller.abort();
     canvas.remove();
@@ -52,9 +66,9 @@ export function dishMedia(dish, createCover) {
     const { signal } = controller;
     const canvas = element('canvas', 'dish-canvas');
     canvas.tabIndex = 0;
-    canvas.setAttribute('aria-label', dish.name + '三维模型，方向键旋转，加减键缩放');
     session = { controller, canvas };
-    closeActive = close;
+    rename(dishName);
+    active = { id: dish.id, model, media, close, rename };
     media.dataset.model = 'loading';
     retry.hidden = true;
     label.textContent = '加载 3D…';

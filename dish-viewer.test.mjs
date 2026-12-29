@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { dishMedia } from './src/main/resources/static/assets/dish-viewer.js';
+import { closeDishViewer, dishMedia } from './src/main/resources/static/assets/dish-viewer.js';
 import { dishModelUrl } from './src/main/resources/static/assets/dish-models.js';
 
 const catalog = JSON.parse(await readFile(new URL('./src/main/resources/dish-models.json', import.meta.url), 'utf8'));
@@ -21,6 +21,44 @@ test('the server selects the GLB independently of the edited name and cover', ()
       assert.equal(dishModelUrl({ name, modelUrl, imageUrl }), modelUrl);
     }
   }
+});
+
+test('editing the same model retains its canvas without ever inserting an image', t => {
+  const originalDocument = globalThis.document;
+  const canvases = [];
+  globalThis.document = {
+    createElement(tag) {
+      assert.notEqual(tag, 'img');
+      const node = {
+        dataset: {}, addEventListener() {}, append() {}, removeAttribute() {},
+        setAttribute(key, value) { this[key] = value; },
+        remove() { this.removed = true; }
+      };
+      if (tag === 'canvas') canvases.push(node);
+      return node;
+    }
+  };
+  t.after(() => {
+    closeDishViewer();
+    if (originalDocument === undefined) delete globalThis.document;
+    else globalThis.document = originalDocument;
+  });
+  const cover = () => assert.fail('a modeled dish must not request the cover');
+  const dish = { id: 7, name: '原名', imageUrl: '/media/a', modelUrl: '/assets/models/apple-steak.glb' };
+  const first = dishMedia(dish, cover);
+  assert.equal(dishMedia({ ...dish, name: '新菜名', imageUrl: '/media/b', version: 2 }, cover), first);
+  assert.equal(canvases.length, 1);
+  assert.match(canvases[0]['aria-label'], /^新菜名/);
+  assert.equal(dishMedia({ ...dish, imageUrl: null }, cover), first);
+  assert.notEqual(dishMedia({ ...dish, id: 8 }, cover), first);
+  assert.ok(canvases[0].removed);
+  dishMedia({ ...dish, id: 8, modelUrl: '/assets/models/cola-wings.glb' }, cover);
+  assert.ok(canvases[1].removed);
+  assert.equal(dishMedia({ ...dish, modelUrl: null }, () => 'photo'), 'photo');
+  assert.ok(canvases[2].removed);
+  closeDishViewer();
+  assert.notEqual(dishMedia(dish, cover), first);
+  closeDishViewer();
 });
 
 test('missing or unsafe models never trigger a guessed or external request', () => {
