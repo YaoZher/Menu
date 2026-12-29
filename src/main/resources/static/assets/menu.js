@@ -415,7 +415,7 @@ export function openDishEditor(dish = null) {
   tagEditor.setSelection(dish?.tags || []);
   $('#notes-count').textContent = `${$('#dish-notes').value.length} / 2000`;
   $('#dish-submit').textContent = chefMode ? '保存' : '提交审核';
-  setImagePreview(safeImageUrl(dish?.imageUrl), '当前图片');
+  setImagePreview(safeImageUrl(dish?.imageUrl), '当前封面');
   dishDialog.showModal();
   signalBackground(dish ? 'editor-edit' : 'editor-add');
   $('#dish-name').focus();

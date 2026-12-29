@@ -1,6 +1,5 @@
 import { element, icon } from './common.js';
-import { createDishImage } from './dish-image.js';
-import { dishModelPath } from './dish-models.js';
+import { dishModelUrl } from './dish-models.js';
 
 let closeActive = null;
 export function closeDishViewer() {
@@ -16,18 +15,11 @@ function button(text, label) {
 }
 
 export function dishMedia(dish, createCover) {
-  const model = dishModelPath(dish.name);
+  const model = dishModelUrl(dish);
   if (!model) return createCover();
 
   const media = element('div', 'dish-media');
   const stage = element('div', 'model-stage');
-  // Keep the first frame transparent even when the dish has an uploaded photo.
-  const poster = createDishImage(model + '.webp', dish.name + ' · 3D 示意', {
-    eager: true, onError: () => poster.replaceWith(createCover())
-  });
-  poster.classList.add('model-poster');
-  stage.append(poster);
-
   const label = element('span', 'model-label');
   label.setAttribute('role', 'status');
   const tools = element('div', 'model-controls');
@@ -71,14 +63,14 @@ export function dishMedia(dish, createCover) {
       if (signal.aborted) return;
       close();
       media.dataset.model = 'fallback';
-      label.textContent = '静态预览';
+      label.textContent = '3D 模型暂时无法显示';
       retry.hidden = false;
     }
     session.timer = setTimeout(fail, 20000);
     try {
       const { mountDish } = await import('./dish-renderer.js');
       if (signal.aborted) return;
-      const viewer = await mountDish(canvas, model + '.glb', signal, fail);
+      const viewer = await mountDish(canvas, model, signal, fail);
       if (signal.aborted) return;
       clearTimeout(session.timer);
       session.viewer = viewer;

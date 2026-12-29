@@ -2,14 +2,32 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { dishMedia } from './src/main/resources/static/assets/dish-viewer.js';
-import { dishModelPath } from './src/main/resources/static/assets/dish-models.js';
+import { dishModelUrl } from './src/main/resources/static/assets/dish-models.js';
 
+const catalog = JSON.parse(await readFile(new URL('./src/main/resources/dish-models.json', import.meta.url), 'utf8'));
 const assets = new URL('./src/main/resources/static/assets/models/', import.meta.url);
 
 test('other dishes keep their existing cover even when IDs match or names overlap', () => {
   const cover = {};
   for (const name of ['土豆烧牛肉盖饭', '红酒炖牛肋条配意面', '牛肋条', '../wine-ribs', 'toString']) {
     assert.equal(dishMedia({ id: 1, name }, () => cover), cover);
+  }
+});
+
+test('the server selects the GLB independently of the edited name and cover', () => {
+  const modelUrl = '/assets/models/apple-steak.glb';
+  for (const name of ['法式苹果炖牛排', '法式苹果炖猪排', '苹果慢炖']) {
+    for (const imageUrl of [null, '/media/old', '/media/new']) {
+      assert.equal(dishModelUrl({ name, modelUrl, imageUrl }), modelUrl);
+    }
+  }
+});
+
+test('missing or unsafe models never trigger a guessed or external request', () => {
+  const cover = {};
+  for (const modelUrl of [undefined, null, '/assets/models/../a.glb', '/media/abc', 'https://example.org/a.glb',
+    '//example.org/a.glb', '/assets/models/x.glb?q', '/assets/models/a.webp', ['assets/models/a.glb']]) {
+    assert.equal(dishMedia({ name: '可乐鸡翅', modelUrl }, () => cover), cover);
   }
 });
 
@@ -20,8 +38,9 @@ const dishes = [
 ];
 
 test('each dish has its own model and the old short ribs name still works', () => {
-  assert.equal(new Set(dishes.map(dishModelPath)).size, dishes.length);
-  assert.equal(dishModelPath(' 红酒炖牛肋条 '), dishModelPath('勃艮第红酒炖牛肉'));
+  assert.equal(new Set(dishes.map(name => catalog[name])).size, dishes.length);
+  assert.equal(catalog['红酒炖牛肋条'], catalog['勃艮第红酒炖牛肉']);
+  assert.equal(catalog['法式苹果炖猪排'], catalog['法式苹果炖牛排']);
 });
 
 async function checkModel(slug) {
@@ -65,9 +84,9 @@ async function checkPoster(slug) {
 
 for (const name of dishes) {
   test(name + ' has a self-contained low-poly GLB and a transparent WebP', async () => {
-    const path = dishModelPath(name);
-    assert.match(path, /^\/assets\/models\/[a-z-]+$/);
-    const slug = path.split('/').at(-1);
+    const slug = catalog[name];
+    const modelUrl = '/assets/models/' + slug + '.glb';
+    assert.equal(dishModelUrl({ modelUrl }), modelUrl);
     await checkModel(slug);
     await checkPoster(slug);
   });
