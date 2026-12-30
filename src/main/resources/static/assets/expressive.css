@@ -114,23 +114,12 @@
   .garden-ribbon .garden-item:nth-child(3) { margin-left: -62px; width: 14px; }
   .garden-ribbon .garden-item:nth-child(4) { margin-left: 62px; width: 14px; }
   .garden-ribbon .garden-accent { width: 13px; }
-  .garden-ribbon:not(.is-compact) .garden-item svg,
-  .garden-ribbon:not(.is-compact) .garden-steam { animation-play-state: paused; }
+  /* Animated SVG steam forces layout every frame, even in the 24px sticky strip. */
+  .garden-banner .garden-steam, .garden-ribbon .garden-steam,
+  .garden-ribbon .garden-item[data-art] svg { animation: none; }
   /* Keep the phone's sticky filters and the transparent 3D canvas free of duplicated food. */
   .menu-page .garden-frame { display: none; }
 }
-@supports (animation-timeline: scroll()) {
-  @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-    .garden-banner::before, .garden-banner::after {
-      animation: garden-depth linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px calc(var(--hero-expanded) - var(--hero-compact));
-    }
-    .garden-banner::before { --drift: 38%; }
-    .garden-banner::after { --drift: 14%; }
-  }
-}
-@keyframes garden-depth { to { transform: translateY(var(--drift)); } }
 @supports not (translate: -50% -50%) {
   .garden-item { transform: translate(-50%, -50%) !important; }
 }
