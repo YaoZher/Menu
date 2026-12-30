@@ -160,5 +160,7 @@
 .wash-menu[data-tone="汤"] { --tint: #ffd8a7; }
 .wash-menu[data-tone="水果"] { --tint: #ffa8b4; }
 @media (max-width: 700px) {
+  /* Keep the painted scene still on phones. Route fades and filter tints remain interactive. */
+  .scene-wash::before, .scene-wash::after { animation: none; }
   .menu-sunbeam { top: var(--sticky-menu-height); }
 }

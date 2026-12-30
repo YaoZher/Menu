@@ -58,6 +58,12 @@
   .menu-backdrop .garden-accent { filter: opacity(.42); }
 }
 @media (max-width: 700px) {
+  /* Cover the largest phone viewport without resizing the scene as browser bars slide. */
+  .menu-backdrop-expressive {
+    bottom: auto;
+    height: 100vh;
+    height: 100lvh;
+  }
   .menu-page .menu-hero { position: relative; overflow: hidden; }
   .garden-banner {
     display: block;

@@ -21,6 +21,7 @@
 
 @media (max-width: 700px) {
   .menu-page {
+    min-height: 100svh;
     --shell-height: 58px;
     --nav-top: env(safe-area-inset-top, 0px);
     --hero-expanded: 0px;
@@ -59,8 +60,9 @@
     width: 100%;
     min-height: calc(var(--shell-height) + var(--nav-top));
     padding: calc(6px + var(--nav-top)) var(--browse-right) 6px var(--browse-left);
-    background: #f6f5eff6;
-    backdrop-filter: blur(14px);
+    /* The sticky bar should not resample every dish passing behind it. */
+    background: var(--paper);
+    backdrop-filter: none;
   }
   .menu-page .site-header .brand { display: none; }
   .menu-page .site-header:has(.chef-nav[hidden]) .brand { display: inline-flex; }
@@ -107,7 +109,7 @@
     align-self: stretch;
     gap: 0;
     max-height: max(88px, calc(100vh - var(--sticky-menu-height) - 64px));
-    max-height: max(88px, calc(100dvh - var(--sticky-menu-height) - 64px));
+    max-height: max(88px, calc(100svh - var(--sticky-menu-height) - 64px));
     margin: 0;
     padding: 0;
     overflow: auto;
